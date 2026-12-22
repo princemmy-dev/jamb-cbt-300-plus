@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAMB CBT 300+ | Score 300+ in JAMB</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Arial}
+body{background:#f0fdf4;color:#111}
+.top{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.top b{color:#15803d;font-size:20px}
+.top span{font-size:12px;background:#dcfce7;color:#15803d;padding:5px 10px;border-radius:99px;font-weight:700}
+.hero{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;padding:24px 18px;border-radius:0 0 24px 24px}
+.hero h1{font-size:28px;line-height:1.1}
+.hero p{opacity:.9;margin:10px 0 16px;font-size:14px}
+.hero button{background:#fff;color:#15803d;border:none;padding:12px 20px;border-radius:99px;font-weight:800;width:100%;font-size:16px}
+.wrap{padding:16px;max-width:600px;margin:auto}
+.card{background:#fff;padding:16px;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.06);margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.free{background:#16a34a;color:#fff;border:none;padding:10px 16px;border-radius:99px;font-weight:800}
+.lock{font-size:20px}
+.premium{background:linear-gradient(90deg,#facc15,#fde047);padding:16px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.premium b{font-size:17px}
+.premium button{background:#111;color:#fff;border:none;padding:11px 14px;border-radius:99px;font-weight:800}
+input{width:100%;padding:13px;border:2px solid #e5e7eb;border-radius:12px;margin:10px 0;font-size:15px}
+.btn-green{background:#16a34a;color:#fff;border:none;padding:13px;border-radius:99px;width:100%;font-weight:800;font-size:16px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #e5e7eb;padding:14px;border-radius:14px;margin:8px 0;font-size:16px}
+.opt.sel{border-color:#16a34a;background:#dcfce7}
+.pallet{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.pallet button{padding:10px;border-radius:10px;border:1px solid #e5e7eb;background:#f9fafb;font-weight:700}
+.pallet button.done{background:#16a34a;color:#fff}
+.timer{color:#dc2626;font-weight:900;font-size:18px}
+.ad{background:#fef9c3;border:1px dashed #eab308;padding:10px;text-align:center;font-size:12px;color:#854d0e;border-radius:10px;margin:12px 0}
+.hide{display:none}
+.score-circle{width:140px;height:140px;border-radius:50%;border:10px solid #16a34a;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;margin:16px auto}
+.small{font-size:13px;color:#6b7280}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="home">
+<div class="top"><b>🎓 JAMB CBT 300+</b><span>Score 300+</span></div>
+<div class="hero"><h1>Ready to score<br>300+ in JAMB?</h1><p>Practice real JAMB-style questions with timer, like the real CBT exam.</p><button onclick="startExam()">▶ Start Free Practice</button></div>
+<div class="wrap">
+<div id="adHome" class="ad">📢 AD PLACEHOLDER — Free users see ads here<br><small>Replace with Google AdSense later</small></div>
+<div class="card"><div class="row"><div><b>📗 English</b><br><span class="small">Use of English • 20 Questions • 20 mins</span></div><button class="free" onclick="startExam()">FREE →</button></div></div>
+<div class="card"><div class="row"><div><b>🔢 Mathematics</b><br><span class="small">50 Questions • Premium</span></div><span class="lock">🔒</span></div></div>
+<div class="card"><div class="row"><div><b>🧬 Biology</b><br><span class="small">50 Questions • Premium</span></div><span class="lock">🔒</span></div></div>
+<div class="card"><div class="row"><div><b>🧪 Chemistry</b><br><span class="small">50 Questions • Premium</span></div><span class="lock">🔒</span></div></div>
+
+<div class="premium"><div><b>👑 Unlock Premium</b><br><span class="small">All subjects • No Ads • Solutions</span></div><button onclick="showPay()">₦1,000</button></div>
+
+<div class="card" id="payBox" style="display:none">
+<b>💳 How to Pay — ₦1,000</b>
+<p class="small" style="margin:8px 0">1. Transfer ₦1,000 to:<br><b>OPay: 0700-XXX-XXXX — Prince Ogwiji</b> (replace with your number)<br>2. Send receipt on WhatsApp: <b>0700-XXX-XXXX</b><br>3. I will send you your Premium Code instantly.</p>
+<p class="small">OR pay online with Paystack link (see Step 4 below)</p>
+<input id="codeInput" placeholder="Enter Premium Code e.g. JAMB-300">
+<button class="btn-green" onclick="checkCode()">Activate Premium ✅</button>
+<p id="codeMsg" class="small"></p>
+</div>
+<div class="card"><b>Have a Premium Code?</b><input id="codeInput2" placeholder="Enter code"><button class="btn-green" onclick="checkCode2()">Activate</button></div>
+<p style="text-align:center" class="small">Built by Prince Ogwiji • Port Harcourt • © 2026</p>
+</div>
+</div>
+
+<!-- EXAM -->
+<div id="exam" class="hide">
+<div class="top"><span onclick="goHome()">← Back</span><b>English</b><span class="timer" id="timer">20:00</span></div>
+<div class="wrap">
+<div id="adExam" class="ad">📢 AD — Free version</div>
+<p class="small" id="qCount">Question 1 of 20</p>
+<h2 id="qText" style="margin:10px 0;font-size:20px"></h2>
+<div id="options"></div>
+<div style="display:flex;gap:10px;margin-top:12px"><button class="btn-green" style="background:#fff;color:#111;border:2px solid #111" onclick="prevQ()">← Prev</button><button class="btn-green" onclick="nextQ()">Next →</button></div>
+<button class="btn-green" style="background:#dc2626;margin-top:10px" onclick="submitExam()">Submit Exam</button>
+<p style="margin-top:14px"><b>Question Palette</b></p>
+<div class="pallet" id="pallet"></div>
+</div>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="hide">
+<div class="top"><b>Your Result</b><span onclick="goHome()">Home</span></div>
+<div class="wrap" style="text-align:center">
+<div class="score-circle" id="scoreCircle">0%</div>
+<h2 id="scoreText"></h2>
+<p class="small" id="scoreMsg"></p>
+<div id="corrections" style="text-align:left;margin-top:16px"></div>
+<button class="btn-green" onclick="startExam()">Try Again ↻</button>
+<button class="btn-green" style="background:#facc15;color:#111;margin-top:10px" onclick="showPay()">👑 Go Premium — No Ads</button>
+</div>
+</div>
+
+<script>
+let questions=[
+{q:"Choose the word nearest in meaning to ABUNDANT: 'The school has an abundant supply of books'",o:["Scanty","Plentiful","Small","Few"],a:1},
+{q:"Choose the opposite of BRIEF",o:["Short","Long","Quick","Small"],a:1},
+{q:"Choose the correct spelling",o:["Occured","Ocurred","Occurred","Occurrred"],a:2},
+{q:"Choose the word nearest in meaning to TRANQUIL",o:["Noisy","Peaceful","Busy","Angry"],a:1},
+{q:"Which is a noun?",o:["Run","Beautiful","Happiness","Quickly"],a:2},
+{q:"Choose the opposite of ANCIENT",o:["Old","Modern","Past","Historic"],a:1},
+{q:"The boy ___ to school daily.",o:["go","goes","going","gone"],a:1},
+{q:"Choose the synonym of RAPID",o:["Slow","Fast","Lazy","Calm"],a:1},
+{q:"Plural of CHILD is",o:["Childs","Childrens","Children","Childes"],a:2},
+{q:"She is ___ than her sister.",o:["tall","taller","tallest","most tall"],a:1},
+{q:"Choose the correct sentence",o:["He don't know","He doesn't know","He do not know","He not know"],a:1},
+{q:"Opposite of BRAVE is",o:["Bold","Cowardly","Strong","Fearless"],a:1},
+{q:"Past tense of TEACH is",o:["Teached","Taught","Teaching","Teach"],a:1},
+{q:"Which word is a verb?",o:["Table","Dance","Happy","Blue"],a:1},
+{q:"Choose synonym of HAPPY",o:["Sad","Joyful","Angry","Tired"],a:1},
+{q:"He has been here ___ morning.",o:["for","since","from","at"],a:1},
+{q:"Opposite of RICH is",o:["Wealthy","Poor","Strong","Famous"],a:1},
+{q:"Choose correct spelling",o:["Neccessary","Necessary","Necesary","Neccesary"],a:1},
+{q:"The plural of MOUSE is",o:["Mouses","Mice","Mouse","Mices"],a:1},
+{q:"She ___ a song yesterday.",o:["sing","sang","sung","sings"],a:1},
+];
+let cur=0, answers=new Array(20).fill(null), timeLeft=20*60, timerInt=null, isPremium=false;
+if(localStorage.getItem("jamb300_premium")==="yes"){isPremium=true; hideAds();}
+function hideAds(){let a=document.getElementById("adHome");if(a)a.style.display="none";let b=document.getElementById("adExam");if(b)b.style.display="none";}
+function showPay(){document.getElementById("payBox").style.display="block";window.scrollTo(0,500)}
+function checkCode(){let v=document.getElementById("codeInput").value.trim().toUpperCase();activate(v,"codeMsg")}
+function checkCode2(){let v=document.getElementById("codeInput2").value.trim().toUpperCase();activate(v,null)}
+function activate(v,msgId){if(v==="JAMB-300"||v==="PRINCE-1000"){localStorage.setItem("jamb300_premium","yes");isPremium=true;hideAds();alert("Premium Activated! No Ads + All Subjects Unlocked 👑");location.reload();}else{alert("Wrong code. Pay ₦1,000 to get your code.")}}
+function goHome(){document.getElementById("exam").classList.add("hide");document.getElementById("result").classList.add("hide");document.getElementById("home").classList.remove("hide");}
+function startExam(){cur=0;answers=new Array(20).fill(null);timeLeft=20*60;document.getElementById("home").classList.add("hide");document.getElementById("result").classList.add("hide");document.getElementById("exam").classList.remove("hide");renderQ();clearInterval(timerInt);timerInt=setInterval(()=>{timeLeft--;let m=Math.floor(timeLeft/60),s=timeLeft%60;document.getElementById("timer").innerText=m+":"+(s<10?"0"+s:s);if(timeLeft<=0){clearInterval(timerInt);submitExam();}},1000);}
+function renderQ(){document.getElementById("qCount").innerText="Question "+(cur+1)+" of 20";document.getElementById("qText").innerText=questions[cur].q;let html="";questions[cur].o.forEach((opt,i)=>{html+='<button class="opt '+(answers[cur]===i?"sel":"")+'" onclick="pick('+i+')">'+String.fromCharCode(65+i)+". "+opt+'</button>';});document.getElementById("options").innerHTML=html;let p="";for(let i=0;i<20;i++){p+='<button class="'+(answers[i]!==null?"done":"")+'" onclick="jump('+i+')">'+(i+1)+'</button>';}document.getElementById("pallet").innerHTML=p;}
+function pick(i){answers[cur]=i;renderQ();}
+function jump(i){cur=i;renderQ();}
+function nextQ(){if(cur<19){cur++;renderQ();}}
+function prevQ(){if(cur>0){cur--;renderQ();}}
+function submitExam(){clearInterval(timerInt);let score=0,corr="";questions.forEach((qq,i)=>{if(answers[i]===qq.a)score++;else corr+='<div class="card"><b>Q'+(i+1)+': '+qq.q+'</b><br><span style="color:#dc2626">Your answer: '+(answers[i]!==null?qq.o[answers[i]]:"Skipped")+'</span><br><span style="color:#16a34a">Correct: '+qq.o[qq.a]+'</span></div>';});let pct=Math.round(score/20*100);document.getElementById("exam").classList.add("hide");document.getElementById("result").classList.remove("hide");document.getElementById("scoreCircle").innerText=pct+"%";document.getElementById("scoreText").innerText="You scored "+score+"/20";document.getElementById("scoreMsg").innerText=pct>=70?"Great job! You're on track for 300+ 🎉":pct>=50?"Good! Keep practicing, you can hit 300+":"Don't give up. Practice again, you will improve!";document.getElementById("corrections").innerHTML="<h3>Corrections</h3>"+corr;}
+</script>
+</body>
+</html>
