@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBT 300+ - Login</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f6f7fb;--card:#fff;--text:#111;--mut:#64748b;--line:#e5e7eb;--green:#16a34a;--green2:#22c55e}
+body{font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{background:var(--card);width:100%;max-width:440px;border-radius:24px;padding:28px 22px 20px;box-shadow:0 12px 40px rgba(0,0,0,.08);animation:fade .5s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.logo{text-align:center}
+.logo img{height:86px;width:auto;transition:transform .3s}
+.logo img:active{transform:scale(.96)}
+h1{font-size:32px;text-align:center;margin:20px 0 6px}
+.sub{text-align:center;color:var(--mut);font-size:14px}
+label{display:block;font-size:13px;font-weight:700;margin:18px 0 7px}
+.inp{position:relative}
+.inp input{width:100%;padding:14px 42px 14px 42px;border:1px solid var(--line);border-radius:12px;font-size:15px;outline:none;background:#fff;transition:.25s}
+.inp input:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(34,197,94,.14)}
+.inp .ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:17px}
+.eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;font-size:17px}
+.err{border-color:#ef4444!important;animation:shake .3s}
+.forgot{text-align:right;margin:10px 0 16px}
+.forgot a{color:var(--green);font-weight:700;font-size:13px;text-decoration:none}
+.btn{width:100%;border:0;padding:15px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn-green{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;box-shadow:0 8px 20px rgba(34,197,94,.25)}
+.btn-green:disabled{opacity:.6}
+.div{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;margin:20px 0}
+.div:before,.div:after{content:"";flex:1;height:1px;background:var(--line)}
+.btn-g{background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;color:#111}
+.link{text-align:center;color:var(--mut);font-size:13px;margin:16px 0 6px}
+.link b{color:var(--green);cursor:pointer}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#111;color:#fff;padding:12px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;transition:.35s;z-index:99}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media(min-width:768px){.card{max-width:460px;padding:32px 28px}}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo"><img src="./logo.png" alt="CBT 300+"></div>
+<h1>Welcome back</h1>
+<p class="sub">Sign in to continue your journey to 300+.</p>
+
+<label>Email</label>
+<div class="inp"><span class="ic">✉️</span><input id="email" type="email" placeholder="Enter your email address"></div>
+
+<label>Full Name</label>
+<div class="inp"><span class="ic">👤</span><input id="name" type="text" placeholder="Enter your full name"></div>
+
+<label>Password</label>
+<div class="inp"><span class="ic">🔒</span><input id="pass" type="password" placeholder="Enter your password"><button class="eye" type="button" onclick="togglePass()">👁️</button></div>
+
+<div class="forgot"><a href="#" onclick="toast('Password reset link sent to your email');return false">Forgot Password?</a></div>
+
+<button class="btn btn-green" id="createBtn" onclick="createAccount()">Create Account</button>
+
+<div class="div">or continue with</div>
+
+<button class="btn btn-g" onclick="googleLogin()"><svg width="19" height="19" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.3 1.2-3.3 0-6.1-2.2-7.1-5.2L1 17.1C3 21.2 7.1 24 12 24z"/><path fill="#FBBC05" d="M4.9 14.2c-.2-.7-.4-1.4-.4-2.2s.2-1.5.4-2.2L1 6.9C.4 8.4 0 10.1 0 12s.4 3.6 1 5.1l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C18 1.1 15.2 0 12 0 7.1 0 3 2.8 1 6.9l3.9 2.9c1-3 3.8-5.1 7.1-5.1z"/></svg> Continue with Google</button>
+
+<div class="link">Don't have an account? <b onclick="toast('Enter your details to sign in')">Sign In</b></div>
+
+<div class="foot">📍 Abuja Nigeria<br>🇳🇬 Made for Nigerian students</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+try{
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
+function togglePass(){var p=document.getElementById("pass");p.type=p.type==="password"?"text":"password"}
+function createAccount(){
+var e=document.getElementById("email"),n=document.getElementById("name"),p=document.getElementById("pass"),ok=true;
+[e,n,p].forEach(function(x){x.classList.remove("err")});
+if(!e.value||!e.value.includes("@")){e.classList.add("err");ok=false}
+if(!n.value){n.classList.add("err");ok=false}
+if(!p.value||p.value.length<4){p.classList.add("err");ok=false}
+if(!ok){toast("Fill Email, Name and Password (4+ chars)");return}
+var b=document.getElementById("createBtn");b.disabled=true;b.textContent="Creating...";
+try{localStorage.setItem("cbt_email",e.value);localStorage.setItem("cbt_name",n.value);localStorage.setItem("cbt_logged","1")}catch(err){}
+toast("Welcome, "+n.value+"! Going to Home...");
+setTimeout(function(){location.href="./home.html"},900)
+}
+function googleLogin(){
+toast("Google login — connecting...");
+setTimeout(function(){try{localStorage.setItem("cbt_name","Scholar");localStorage.setItem("cbt_logged","1")}catch(e){}location.href="./home.html"},900)
+}
+try{var s="";try{s=localStorage.getItem("cbt_email")||""}catch(e){}if(s)document.getElementById("email").value=s}catch(e){}
+}catch(e){console.log(e)}
+</script>
+</body>
+</html>
