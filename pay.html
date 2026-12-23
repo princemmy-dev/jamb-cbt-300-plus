@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CBT 300+ - Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}svg{pointer-events:none}:root{--bg:#F6F8F7;--card:#fff;--text:#111827;--mut:#6B7280;--line:#EEF1EF}[data-theme="dark"]{--bg:#0F172A;--card:#1E293B;--text:#F8FAFC;--mut:#94A3B8;--line:#334155}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);padding-bottom:88px}
+header{background:var(--card);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}header img{height:38px}.h-right{display:flex;gap:8px;align-items:center}
+.bell,.user{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;text-decoration:none;overflow:hidden}.user{background:#DCFCE7}.user img{width:100%;height:100%;object-fit:cover}.user span{position:absolute;bottom:-2px;right:-2px;width:14px;height:14px;border-radius:99px;background:#064E3B;color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;z-index:2}
+.wrap{max-width:380px;margin:0 auto;padding:12px 14px}.top-note{font-size:13px;color:var(--mut)}
+.hero{background:#064E3B;border-radius:16px;padding:20px;color:#fff;margin:10px 0}.hero h1{font-size:26px;line-height:1.2}.hero h1 span{color:#A3E635}.hero p{font-size:13px;opacity:.9;margin-top:6px}
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin:12px 0}.tab{flex:1;text-align:center;padding:10px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}.tab.on{background:#064E3B;color:#fff}
+.plan{background:var(--card);border:2px solid #16A34A;border-radius:16px;padding:16px;position:relative}.badge{position:absolute;top:-11px;right:12px;background:#16A34A;color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}.plan h3{font-size:17px}.price{font-size:30px;font-weight:800;margin:6px 0 2px}.price small{font-size:14px;color:var(--mut);font-weight:400}.plan p{font-size:12px;color:var(--mut)}.feat{font-size:13px;line-height:2.1;margin:12px 0}.feat i{color:#16A34A;font-style:normal;margin-right:8px;font-weight:800}
+.btn{width:100%;background:#064E3B;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;text-align:center;text-decoration:none;display:block}.btn:active{transform:scale(.98)}.btn.green{background:#16A34A}.btn.outline{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.free{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}.free h3{font-size:17px}.free .price{font-size:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}.card h3{font-size:14px;margin-bottom:8px}.card p{font-size:12px;color:var(--mut);line-height:1.6}.card ol{font-size:12px;color:var(--mut);line-height:1.8;padding-left:16px}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:14px;margin-bottom:10px;outline:none}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 0 8px;z-index:20}.nav{font-size:10px;text-align:center;color:#6B7280;text-decoration:none}.nav.active{color:#16A34A;font-weight:700}.nav .ic{height:22px;display:flex;align-items:center;justify-content:center}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,80px);background:#111827;color:#fff;padding:11px 16px;border-radius:999px;font-size:12px;font-weight:600;opacity:0;transition:.3s;z-index:50}.toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("cbt_theme")||"light")}catch(e){}</script></head>
+<body>
+<header><img src="./logo.png" alt="CBT 300+"><div class="h-right"><a class="bell" href="./announcements.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></a><a class="user" href="./profile.html"><span id="headerAvatar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span><span id="userInitial">S</span></a></div></header>
+<div class="wrap">
+<p class="top-note">Study faster. No interruptions.</p>
+<div class="hero"><h1>Go Premium.<br><span>Score 300+ faster.</span></h1><p>No ads. All subjects. Full explanations. Offline PDFs.</p></div>
+<div class="tabs"><div class="tab on" id="tabM" onclick="setBilling('monthly')">Monthly</div><div class="tab" id="tabY" onclick="setBilling('yearly')">Yearly • Save 20%</div></div>
+<div class="plan"><span class="badge">MOST POPULAR</span><h3>Premium</h3><div class="price" id="priceText">₦1,500 <small>/ month</small></div><p>Everything you need for 300+</p>
+<div class="feat"><i>✓</i> No Ads anywhere in the app<br><i>✓</i> All 8 subjects unlocked<br><i>✓</i> Full explanations after every question<br><i>✓</i> Offline Library PDFs<br><i>✓</i> Unlimited JAMB + WAEC mocks</div>
+<button class="btn" onclick="showPayment()">Upgrade to Premium</button></div>
+<div class="free"><h3>Free</h3><div class="price">₦0 <small>forever</small></div><p style="font-size:12px;color:var(--mut)">Start practicing today</p><div class="feat"><i>✓</i> Daily practice + 1 free mock</div><button class="btn outline" onclick="location.href='./home.html'">Continue Free</button></div>
+
+<div id="paymentSection" style="display:none">
+<div class="card"><h3>How to Pay — Manual Transfer Only</h3><ol><li>Transfer to <b>OPAY 8123476446 — Prince Ogwiji</b></li><li>Tap <b>I Have Sent It</b> / Send receipt on WhatsApp</li><li>We send you a <b>ONE-TIME code</b> on WhatsApp</li><li>Enter it below — 1 code works <b>ONCE only</b></li></ol><p style="margin-top:8px">Paying for: <b id="payForText">Premium • Monthly • ₦1,500</b></p></div>
+
+<div class="card"><h3>Step 1 — Transfer</h3>
+<p>Transfer to:</p><p style="font-size:14px;color:var(--text);line-height:1.8"><b>Bank: OPAY</b><br><b>Account Number: 8123476446</b><br><b>Account Name: Prince Ogwiji</b><br><b>Amount: <span id="transferAmt">₦1,500</span></b></p>
+<button class="btn" onclick="payTransfer()">Transfer <span id="transferBtnAmt">₦1,500</span> — Open My Bank App</button>
+<button class="btn outline" onclick="copyAcct()" style="margin-top:10px">Copy 8123476446</button></div>
+
+<div class="card"><h3>Step 2 — Send Receipt</h3><p>Send your transfer receipt so we confirm fast.</p>
+<a class="btn green" href="https://wa.me/2348000000000?text=Hi%20CBT%20300%2B%2C%20I%20just%20paid%20for%20Premium%20to%20OPAY%208123476446" target="_blank" style="margin-top:10px">Send Receipt on WhatsApp ›</a>
+<button class="btn outline" onclick="iHaveSent()" style="margin-top:10px">I Have Sent It — Get My Code</button></div>
+
+<div class="card"><h3>Step 3 — Enter ONE-TIME Code</h3><p>Code works <b>ONCE</b>. If you share it, the next person will see <b>“Code already used”</b>.</p>
+<input id="codeInput" placeholder="Enter code e.g. CBT-A7K9" autocapitalize="characters">
+<button class="btn" onclick="unlockPremium()">Unlock Premium</button></div>
+</div>
+</div>
+<div class="bottom"><a class="nav" href="./home.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-2v10h-5v-6h-4v6H5V11H3l9-8z"/></svg></div>Home</a><a class="nav" href="./announcements.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>Alerts</a><a class="nav" href="./library.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></div>Library</a><a class="nav active" href="./pay.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18h20l-2-9-5 4L12 5 9 13 4 9l-2 9z"/></svg></div>Premium</a><a class="nav" href="./profile.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>Menu</a></div>
+<div class="toast" id="toast"></div>
+<script>
+var billing="monthly";var amount=1500;
+// === ONE-TIME CODES ===
+// ADD codes you generate in Admin HERE, then Commit.
+// DELETE a code from this list AFTER it is used, then Commit again - that kills it for everyone.
+// NEVER use CBT300 again - it is deleted.
+var ONE_TIME_CODES = ["CBT-A7K9","CBT-B2M4","CBT-C8P1","CBT-D5Q7","CBT-E3X9","CBT-F6K2","CBT-G9T4","CBT-H2N8","CBT-J4V6","CBT-K8Z3"];
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
+function setBilling(b){billing=b;document.getElementById("tabM").classList.toggle("on",b==="monthly");document.getElementById("tabY").classList.toggle("on",b==="yearly");if(b==="monthly"){amount=1500;document.getElementById("priceText").innerHTML="₦1,500 <small>/ month</small>"}else{amount=14400;document.getElementById("priceText").innerHTML="₦14,400 <small>/ year</small>"}document.getElementById("payForText").textContent="Premium • "+(b==="monthly"?"Monthly":"Yearly")+" • ₦"+amount.toLocaleString();document.getElementById("transferAmt").textContent="₦"+amount.toLocaleString();document.getElementById("transferBtnAmt").textContent="₦"+amount.toLocaleString()}
+function showPayment(){document.getElementById("paymentSection").style.display="block";document.getElementById("paymentSection").scrollIntoView({behavior:"smooth"});toast("Transfer to OPAY 8123476446")}
+function copyAcct(){try{navigator.clipboard.writeText("8123476446");toast("8123476446 copied — Prince Ogwiji")}catch(e){toast("Account: 8123476446")}}
+function payTransfer(){try{navigator.clipboard.writeText("8123476446")}catch(e){}toast("8123476446 copied — opening your bank app...");setTimeout(function(){try{var a=document.createElement("a");a.href="intent://pay#Intent;scheme=bank;end";a.click()}catch(e){}toast("Pick your bank app, paste 8123476446")},600)}
+function iHaveSent(){document.getElementById("codeInput").scrollIntoView({behavior:"smooth"});document.getElementById("codeInput").focus();toast("Enter your ONE-TIME code below")}
+function unlockPremium(){
+var c=document.getElementById("codeInput").value.trim().toUpperCase();
+if(!c){toast("Enter your code");return}
+if(ONE_TIME_CODES.indexOf(c)===-1){toast("Wrong code or code already used / deleted");return}
+var used=[];try{used=JSON.parse(localStorage.getItem("cbt_used_codes")||"[]")}catch(e){}
+if(used.indexOf(c)!==-1){toast("This code has already been used");return}
+used.push(c);
+try{localStorage.setItem("cbt_used_codes",JSON.stringify(used));localStorage.setItem("cbt_premium","1");localStorage.setItem("cbt_premium_code",c);localStorage.setItem("cbt_premium_date",new Date().toISOString().slice(0,10));}catch(e){}
+toast("Code accepted! Premium unlocked — code now burned");
+setTimeout(function(){location.href="./home.html"},1200);
+}
+try{var nm=localStorage.getItem("cbt_name")||"S";document.getElementById("userInitial").textContent=nm.charAt(0).toUpperCase();var av=localStorage.getItem("cbt_avatar");if(av)document.getElementById("headerAvatar").innerHTML='<img src="'+av+'">';}catch(e){}
+</script></body></html>
