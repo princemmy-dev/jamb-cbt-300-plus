@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBT 300+ - Home</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f6f7fb;--card:#fff;--text:#111;--mut:#64748b;--line:#eef2ee}
+[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--text:#fff;--mut:#94a3b8;--line:#334155}
+body{font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:100px}
+header{background:var(--card);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header img{height:52px;width:auto}
+.h-right{display:flex;gap:10px;align-items:center}
+.bell{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;transition:transform .15s}
+.bell:active{transform:scale(.92)}
+.bell i{position:absolute;top:8px;right:9px;width:11px;height:11px;background:#22c55e;border-radius:99px;border:2px solid #fff}
+.avatar{width:44px;height:44px;border-radius:999px;background:#dcfce7;display:flex;align-items:center;justify-content:center;font-weight:800;color:#166534;cursor:pointer;border:2px solid #22c55e;font-size:18px}
+.wrap{max-width:620px;margin:0 auto;padding:12px 14px}
+.greet{display:flex;justify-content:space-between;align-items:flex-start}
+.greet small{color:var(--mut);font-size:14px}
+.greet h2{font-size:28px;margin-top:2px}
+.greet p{color:var(--mut);font-size:13px;margin-top:2px}
+.streak{background:#fef3c7;color:#92400e;padding:9px 12px;border-radius:14px;font-weight:700;font-size:13px;text-align:center;line-height:1.3}
+.hero{background:linear-gradient(135deg,#064e3b,#15803d);border-radius:20px;padding:20px;color:#fff;position:relative;overflow:hidden;margin-top:14px;cursor:pointer;transition:transform .2s}
+.hero:active{transform:scale(.98)}
+.badge{display:inline-block;background:rgba(255,255,255,.18);padding:6px 11px;border-radius:999px;font-size:11px;font-weight:700}
+.hero h1{font-size:30px;line-height:1.15;margin:12px 0 8px}
+.hero h1 span{color:#a3e635}
+.hero p{font-size:13px;opacity:.9}
+.btn-lime{border:0;background:#a3e635;color:#111;padding:11px 14px;border-radius:10px;font-weight:800;margin-top:14px;cursor:pointer;transition:transform .15s}
+.btn-lime:active{transform:scale(.95)}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.dot{width:8px;height:8px;border-radius:99px;background:#d1d5db;transition:.3s}
+.dot.on{width:24px;background:#22c55e}
+.row{display:flex;gap:12px}
+.mode{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.mode:active{transform:scale(.97);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.mode .ic{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.mode b{font-size:15px;display:block;margin-top:10px}
+.mode small{color:var(--mut);font-size:12px}
+.mode .foot{margin-top:12px;display:flex;justify-content:space-between;color:#16a34a;font-weight:700;font-size:14px}
+.subhead{display:flex;justify-content:space-between;margin:20px 0 12px}
+.subhead h3{font-size:19px}
+.subhead a{color:#16a34a;font-weight:700;text-decoration:none;font-size:14px}
+.subj{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.sub{flex:0 0 76px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;cursor:pointer;transition:transform .2s}
+.sub:active{transform:scale(.95)}
+.sub .ic{font-size:30px}
+.sub b{font-size:12px;display:block;margin-top:6px}
+.goal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;margin-top:16px;cursor:pointer}
+.ring{width:60px;height:60px;border-radius:99px;background:conic-gradient(#22c55e 25%,#e5e7eb 0);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ring div{width:46px;height:46px;background:var(--card);border-radius:99px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.bar{height:8px;background:#e5e7eb;border-radius:99px;margin-top:8px;overflow:hidden}
+.bar div{height:100%;width:25%;background:#22c55e;border-radius:99px;transition:width 1s}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-end;padding:8px 0 10px;z-index:20}
+.nav{font-size:11px;text-align:center;color:#64748b;cursor:pointer;transition:transform .15s}
+.nav:active{transform:scale(.92)}
+.nav.active{color:#16a34a;font-weight:800}
+.nav .ic{height:26px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.center{width:56px;height:56px;border-radius:999px;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 8px 20px rgba(34,197,94,.35);margin-top:-28px;border:4px solid var(--bg)}
+.theme-btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 16px;border-radius:999px;cursor:pointer}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.anim{animation:fade .5s ease both}
+@media(min-width:768px){.wrap{max-width:640px}.subj{overflow:visible;justify-content:space-between}}
+</style>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("cbt_theme")||"light")}catch(e){}</script>
+</head>
+<body>
+<header><img src="./logo.png" alt="CBT 300+"><div class="h-right"><div class="bell" onclick="location.href='./announcements.html'">🔔<i></i></div><div class="avatar" onclick="location.href='./profile.html'" id="avatar">P</div></div></header>
+
+<div class="wrap">
+<div class="greet anim"><div><small>Good morning</small><h2 id="uname">Scholar</h2><p>Ready to continue your prep?</p></div><div class="streak">🔥 12<br><span style="font-weight:400;font-size:11px">Day Streak</span></div></div>
+
+<div class="hero anim" id="slider"><span class="badge">JAMB 2025</span><h1>Ready to score<br><span>300+</span> in JAMB?</h1><p id="heroText">Practice smarter. Score higher.</p><button class="btn-lime" onclick="location.href='./exam.html?subject=English'">Start Practice →</button></div>
+
+<div class="dots"><div class="dot on" id="d0"></div><div class="dot" id="d1"></div><div class="dot" id="d2"></div></div>
+
+<div class="row anim">
+<div class="mode" onclick="location.href='./exam.html?subject=English'"><div class="ic" style="background:#dcfce7">🎓</div><b>JAMB MODE</b><small>Past Questions &amp; Mocks</small><div class="foot"><span></span><span>→</span></div></div>
+<div class="mode" onclick="location.href='./exam.html?subject=Mathematics'"><div class="ic" style="background:#dcfce7">📝</div><b>WAEC MODE</b><small>Objective Practice</small><div class="foot"><span></span><span>→</span></div></div>
+</div>
+
+<div class="subhead"><h3>Subjects</h3><a href="#" onclick="return false">See All</a></div>
+<div class="subj anim">
+<div class="sub" onclick="goSub('Mathematics')"><div class="ic" style="color:#2563eb">√x</div><b>Mathematics</b></div>
+<div class="sub" onclick="goSub('English')"><div class="ic">Abc</div><b>English</b></div>
+<div class="sub" onclick="goSub('Physics')"><div class="ic">⚛️</div><b>Physics</b></div>
+<div class="sub" onclick="goSub('Chemistry')"><div class="ic">🧪</div><b>Chemistry</b></div>
+<div class="sub" onclick="goSub('Biology')"><div class="ic">🍃</div><b>Biology</b></div>
+</div>
+
+<div class="goal anim" onclick="location.href='./exam.html?subject=English'"><div class="ring"><div>25%</div></div><div style="flex:1"><b>Daily Practice Goal</b><div style="font-size:12px;color:var(--mut);margin-top:2px">5 of 20 questions completed</div><div class="bar"><div id="barFill"></div></div></div><div style="color:#16a34a;font-weight:800">→</div></div>
+
+<div style="text-align:center;margin-top:14px"><button class="theme-btn" onclick="setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')">☀️ / 🌙 Toggle Dark / Light</button></div>
+</div>
+
+<div class="bottom">
+<div class="nav active" onclick="location.href='./home.html'"><div class="ic">🏠</div>Home</div>
+<div class="nav" onclick="location.href='./library.html'"><div class="ic">📚</div>Practice</div>
+<div class="nav" onclick="location.href='./exam.html?subject=English'"><div class="center">🎯</div></div>
+<div class="nav" onclick="location.href='./leaderboard.html'"><div class="ic">🏆</div>Leaderboard</div>
+<div class="nav" onclick="location.href='./profile.html'"><div class="ic">👤</div>Profile</div>
+</div>
+
+<script>
+try{
+var texts=["Practice smarter. Score higher.","Go Premium ₦1,000 - No Ads + All Subjects.","New in Library: JAMB English ₦500."];
+var idx=0;
+function showSlide(n){idx=n;var h=document.getElementById("heroText");if(h)h.textContent=texts[idx];for(var i=0;i<3;i++){var d=document.getElementById("d"+i);if(d)d.className=i===idx?"dot on":"dot"}}
+setInterval(function(){showSlide((idx+1)%3)},4000);
+var sx=0;var sl=document.getElementById("slider");
+if(sl){sl.addEventListener("touchstart",function(e){sx=e.touches[0].clientX});sl.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx;if(dx<-40)showSlide((idx+1)%3);if(dx>40)showSlide((idx+2)%3)})}
+try{var nm=localStorage.getItem("cbt_name")||"Scholar";document.getElementById("uname").textContent=nm;document.getElementById("avatar").textContent=nm.charAt(0).toUpperCase()}catch(e){}
+setTimeout(function(){var b=document.getElementById("barFill");if(b)b.style.width="25%"},300);
+}catch(e){console.log(e)}
+function setTheme(t){try{localStorage.setItem("cbt_theme",t);document.documentElement.setAttribute("data-theme",t)}catch(e){}}
+function goSub(s){try{localStorage.setItem("cbt_subject",s)}catch(e){}location.href="./exam.html?subject="+s}
+</script>
+</body>
+</html>
