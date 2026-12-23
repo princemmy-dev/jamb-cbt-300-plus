@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CBT 300+ - Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}:root{--bg:#F6F8F7;--card:#fff;--text:#111827;--mut:#6B7280;--line:#EEF1EF;--green:#16A34A}[data-theme="dark"]{--bg:#0F172A;--card:#1E293B;--text:#F8FAFC;--mut:#94A3B8;--line:#334155}
+body{font-family:'Inter',system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:88px;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.wrap>*{animation:slideUp .45s ease both}.wrap>*:nth-child(2){animation-delay:.05s}.wrap>*:nth-child(3){animation-delay:.1s}
+header{background:var(--card);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+header img{height:38px;width:auto}.h-right{display:flex;gap:8px;align-items:center}
+.bell{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}.bell i{position:absolute;top:7px;right:8px;width:8px;height:8px;background:#22C55E;border-radius:99px}
+.user{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:#DCFCE7;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex-shrink:0}
+.user span{position:absolute;bottom:-2px;right:-2px;width:14px;height:14px;border-radius:99px;background:#064E3B;color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff}
+.wrap{max-width:380px;margin:0 auto;padding:12px 14px}
+.title{font-size:16px;font-weight:800;margin:4px 0 2px}.sub{font-size:12px;color:var(--mut)}
+.hero{background:#064E3B;border-radius:16px;padding:16px;color:#fff;margin:12px 0;position:relative;overflow:hidden}.hero h2{font-size:20px;line-height:1.2}.hero h2 span{color:#A3E635}.hero p{font-size:12px;opacity:.9;margin-top:6px}
+.toggle{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin:12px 0}.toggle div{flex:1;text-align:center;padding:9px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer}.toggle div.on{background:#064E3B;color:#fff}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;position:relative}.plan.hot{border:2px solid #16A34A}.badge{position:absolute;top:-9px;right:12px;background:#16A34A;color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px}.plan h3{font-size:14px}.plan .price{font-size:22px;font-weight:800;margin:6px 0 2px}.plan .price small{font-size:12px;color:var(--mut);font-weight:400}.plan p{font-size:12px;color:var(--mut)}
+.feat{list-style:none;margin:10px 0}.feat li{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding:5px 0}.feat li svg{flex-shrink:0;margin-top:1px}
+.btn{width:100%;background:#064E3B;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer}.btn:active{transform:scale(.98)}.btn.outline{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.note{font-size:11px;color:var(--mut);text-align:center;margin-top:10px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,80px);background:#111827;color:#fff;padding:11px 16px;border-radius:999px;font-size:12px;font-weight:600;opacity:0;transition:.3s;z-index:50}.toast.show{transform:translate(-50%,0);opacity:1}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 0 8px;z-index:20}.nav{font-size:10px;text-align:center;color:#6B7280;cursor:pointer}.nav.active{color:#16A34A;font-weight:700}.nav .ic{height:22px;display:flex;align-items:center;justify-content:center}
+</style>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("cbt_theme")||"light")}catch(e){}</script></head>
+<body>
+<header><img src="./logo.png" alt="CBT 300+"><div class="h-right"><div class="bell" onclick="location.href='./announcements.html'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><i></i></div><div class="user" onclick="location.href='./profile.html'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg><span id="userInitial">S</span></div></div></header>
+<div class="wrap">
+<div class="title">Premium</div><div class="sub">Study faster. No interruptions.</div>
+<div class="hero"><h2>Go Premium.<br><span>Score 300+ faster.</span></h2><p>No ads. All subjects. Full explanations. Offline PDFs.</p></div>
+<div class="toggle"><div id="mBtn" class="on" onclick="setCycle('monthly')">Monthly</div><div id="yBtn" onclick="setCycle('yearly')">Yearly • Save 20%</div></div>
+<!-- PREMIUM -->
+<div class="plan hot"><span class="badge">MOST POPULAR</span><h3>Premium</h3><div class="price" id="premPrice">₦1,500 <small>/ month</small></div><p>Everything you need for 300+</p>
+<ul class="feat">
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>No Ads anywhere in the app</li>
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>All 8 subjects unlocked</li>
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Full explanations after every question</li>
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Offline Library PDFs</li>
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Unlimited JAMB + WAEC mocks</li>
+</ul>
+<button class="btn" onclick="buyPremium()">Upgrade to Premium</button>
+</div>
+<!-- FREE -->
+<div class="plan"><h3>Free</h3><div class="price">₦0 <small>forever</small></div><p>Start practicing today</p>
+<ul class="feat">
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Daily practice + 1 free mock</li>
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Leaderboard + Daily Goal</li>
+<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Small ads shown</li>
+</ul>
+<button class="btn outline" onclick="location.href='./home.html'">Continue Free</button>
+</div>
+<div class="note">Secure payment via Paystack / Flutterwave.<br>After payment, Premium activates instantly. No Ad will show.</div>
+<div id="premActive" style="display:none;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:12px;margin-top:10px;font-size:12px;color:#166534"><b>You are Premium.</b> No Ads. All subjects unlocked. Thank you.</div>
+</div>
+<div class="bottom">
+<div class="nav" onclick="location.href='./home.html'"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-2v10h-5v-6h-4v6H5V11H3l9-8z"/></svg></div>Home</div>
+<div class="nav" onclick="location.href='./announcements.html'"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>Alerts</div>
+<div class="nav" onclick="location.href='./library.html'"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></div>Library</div>
+<div class="nav active" onclick="location.href='./pay.html'"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18h20l-2-9-5 4L12 5 9 13 4 9l-2 9z"/></svg></div>Premium</div>
+<div class="nav" onclick="location.href='./profile.html'"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>Menu</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var cycle="monthly";
+function setCycle(c){cycle=c;document.getElementById("mBtn").className=c==="monthly"?"on":"";document.getElementById("yBtn").className=c==="yearly"?"on":"";document.getElementById("premPrice").innerHTML=c==="monthly"?"₦1,500 <small>/ month</small>":"₦14,400 <small>/ year • Save 20%</small>"}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
+function buyPremium(){
+// REAL PAYMENT: replace next 2 lines with your Paystack / Flutterwave link
+// Example: location.href="https://paystack.com/pay/YOUR-LINK?amount="+(cycle==="monthly"?150000:1440000);
+// DEMO - remove when real payment is live:
+try{localStorage.setItem("cbt_premium","1")}catch(e){}
+toast("Premium activated — No Ads now");
+document.getElementById("premActive").style.display="block";
+setTimeout(function(){location.href="./home.html"},1200);
+}
+try{document.getElementById("userInitial").textContent=(localStorage.getItem("cbt_name")||"S").charAt(0).toUpperCase();if(localStorage.getItem("cbt_premium")==="1"){document.getElementById("premActive").style.display="block"}}catch(e){}
+</script></body></html>
