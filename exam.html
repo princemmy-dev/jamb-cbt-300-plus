@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CBT 300+ - Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}:root{--bg:#F6F8F7;--card:#fff;--text:#111827;--mut:#6B7280;--line:#EEF1EF;--green:#16A34A}[data-theme="dark"]{--bg:#0F172A;--card:#1E293B;--text:#F8FAFC;--mut:#94A3B8;--line:#334155}
+body{font-family:'Inter',system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:88px;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+header{background:var(--card);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+header img{height:38px;width:auto}.h-right{display:flex;gap:8px;align-items:center}
+.bell{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}.bell i{position:absolute;top:7px;right:8px;width:8px;height:8px;background:#22C55E;border-radius:99px}
+.user{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:#DCFCE7;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex-shrink:0}
+.user span{position:absolute;bottom:-2px;right:-2px;width:14px;height:14px;border-radius:99px;background:#064E3B;color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff}
+.wrap{max-width:380px;margin:0 auto;padding:12px 14px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}.topbar h3{font-size:15px}.timer{background:#064E3B;color:#fff;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800}.timer.warn{background:#DC2626}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.mode{padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:700;text-align:center;cursor:pointer}.mode.on{background:#064E3B;color:#fff;border-color:#064E3B}
+.subj{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.subj::-webkit-scrollbar{display:none}.chip{flex-shrink:0;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:600;cursor:pointer}.chip.on{background:#16A34A;color:#fff;border-color:#16A34A}
+.progress{height:6px;background:#E8ECEA;border-radius:99px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:#16A34A;transition:.3s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;animation:slideUp .3s ease}.qcard small{font-size:11px;color:var(--mut)}.qcard h4{font-size:14px;line-height:1.5;margin:6px 0 12px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:11px 12px;display:flex;gap:10px;align-items:flex-start;font-size:13px;margin-bottom:8px;cursor:pointer;transition:.15s}.opt:active{transform:scale(.98)}.opt.on{border-color:#16A34A;background:#F0FDF4}.opt .letter{width:24px;height:24px;border-radius:99px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}.opt.on .letter{background:#16A34A;color:#fff}
+.opt.correct{border-color:#16A34A;background:#F0FDF4}.opt.wrong{border-color:#DC2626;background:#FEF2F2}
+.explain{background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:10px;font-size:12px;line-height:1.5;margin-top:10px}
+.navrow{display:flex;gap:8px;margin-top:12px}.btn{flex:1;padding:12px;border-radius:10px;border:0;font-weight:800;font-size:13px;cursor:pointer}.btn.prev{background:var(--card);border:1px solid var(--line);color:var(--text)}.btn.next{background:#064E3B;color:#fff}.btn.submit{background:#16A34A;color:#fff}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;justify-content:center}.dot{width:28px;height:28px;border-radius:99px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer}.dot.done{background:#DCFCE7;border-color:#16A34A;color:#166534}.dot.now{background:#064E3B;color:#fff}
+.result{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}.result .score{font-size:32px;font-weight:800}.result p{font-size:12px;color:var(--mut);margin:4px 0 10px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 0 8px;z-index:20}.nav{font-size:10px;text-align:center;color:#6B7280;cursor:pointer}.nav.active{color:#16A34A;font-weight:700}.nav .ic{height:22px;display:flex;align-items:center;justify-content:center}
+</style>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("cbt_theme")||"light")}catch(e){}</script></head>
+<body>
+<header><img src="./logo.png" alt="CBT 300+"><div class="h-right"><div class="bell" onclick="location.href='./announcements.html'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><i></i></div><div class="user" onclick="location.href='./profile.html'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg><span id="userInitial">S</span></div></div></header>
+<div class="wrap">
+<div class="topbar"><h3 id="examTitle">Maths • Practice</h3><div class="timer" id="timer">120:00</div></div>
+<div class="modes"><div class="mode on" id="modeJAMB" onclick="setMode('JAMB')">JAMB MODE • 120 Min</div><div class="mode" id="modeWAEC" onclick="setMode('WAEC')">WAEC MODE • 60 Min</div></div>
+<div class="subj" id="subjRow">
+<div class="chip on" onclick="setSubject('Maths',this)">Maths</div><div class="chip" onclick="setSubject('English',this)">English</div><div class="chip" onclick="setSubject('Physics',this)">Physics</div><div class="chip" onclick="setSubject('Biology',this)">Biology</div><div class="chip" onclick="setSubject('Chemistry',this)">Chemistry</div><div class="chip" onclick="setSubject('Economics',this)">Economics</div><div class="chip" onclick="setSubject('Government',this)">Government</div><div class="chip" onclick="setSubject('CRS',this)">CRS</div>
+</div>
+<div class="progress"><div id="progBar" style="width:10%"></div></div>
+<!-- QUESTION -->
+<div id="examBox"></div>
+<div class="dots" id="dotsBox"></div>
+<div class="navrow"><button class="btn prev" onclick="prevQ()">Prev</button><button class="btn next" onclick="nextQ()">Next</button></div>
+<div class="navrow"><button class="btn submit" onclick="submitExam()">Submit Exam</button></div>
+<!-- RESULT -->
+<div id="resultBox" style="display:none;margin-top:12px"></div>
+</div>
+<div class="bottom">
+<div class="nav" onclick="location.href='./home.html'"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-2v10h-5v-6h-4v6H5V11H3l9-8z"/></svg></div>Home</div>
+<div class="nav" onclick="location.href='./announcements.html'"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>Alerts</div>
+<div class="nav" onclick="location.href='./library.html'"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></div>Library</div>
+<div class="nav" onclick="location.href='./pay.html'"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18h20l-2-9-5 4L12 5 9 13 4 9l-2 9z"/></svg></div>Premium</div>
+<div class="nav" onclick="location.href='./profile.html'"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>Menu</div>
+</div>
+<script>
+var QUESTIONS={
+Maths:[
+{q:"If 2x + 5 = 17, find x",o:["5","6","7","8"],a:1,e:"2x = 17 - 5 = 12, so x = 6."},
+{q:"Simplify: 3² + 4²",o:["25","12","20","16"],a:0,e:"9 + 16 = 25."},
+{q:"Find 20% of 250",o:["40","50","60","25"],a:1,e:"20/100 x 250 = 50."},
+{q:"If a circle has radius 7, area = ? (π=22/7)",o:["154","44","100","77"],a:0,e:"Area = πr² = 22/7 x 49 = 154."},
+{q:"Solve: x² - 9 = 0",o:["x=3","x=±3","x=9","x=0"],a:1,e:"x²=9, so x = 3 or -3."},
+{q:"What is 15 + 15 ÷ 3 ?",o:["10","20","15","30"],a:1,e:"Division first: 15 + 5 = 20."},
+{q:"Find LCM of 6 and 8",o:["24","16","48","12"],a:0,e:"Multiples: 6,12,18,24 and 8,16,24 → 24."},
+{q:"If y = 2x + 1, find y when x=4",o:["8","9","10","7"],a:1,e:"y = 8 + 1 = 9."},
+{q:"Simplify: (a³)²",o:["a⁵","a⁶","a⁹","a²"],a:1,e:"Power rule: a^(3x2) = a⁶."},
+{q:"Convert 0.5 to fraction",o:["1/2","1/4","2/3","1/5"],a:0,e:"0.5 = 5/10 = 1/2."}],
+English:[
+{q:"Choose the correct spelling",o:["Occurence","Occurrence","Ocurrence","Occurrance"],a:1,e:"Correct spelling is Occurrence."},
+{q:"The opposite of 'brave' is",o:["Bold","Coward","Strong","Fear"],a:1,e:"Brave = fearless, opposite = coward."},
+{q:"She ___ to school daily.",o:["go","goes","going","gone"],a:1,e:"She (singular) + goes."},
+{q:"Choose the noun in: 'The cat runs fast'",o:["cat","runs","fast","the"],a:0,e:"Cat is the noun."},
+{q:"'Happy' is closest in meaning to",o:["Sad","Joyful","Angry","Tired"],a:1,e:"Happy = Joyful."},
+{q:"Which is a verb?",o:["Quickly","Run","Blue","Table"],a:1,e:"Run is an action verb."},
+{q:"Plural of 'child' is",o:["Childs","Children","Childes","Childrens"],a:1,e:"Irregular plural: Children."},
+{q:"He has ___ apple.",o:["a","an","the","some"],a:1,e:"'An' before vowel sound."},
+{q:"Past tense of 'write' is",o:["Writed","Wrote","Written","Writing"],a:1,e:"Write → Wrote."},
+{q:"Choose correct: 'They ___ playing.'",o:["is","are","am","be"],a:1,e:"They + are."}],
+Physics:[{q:"Unit of force is",o:["Joule","Newton","Watt","Volt"],a:1,e:"Force = Newton (N)."},
+{q:"Speed = ?",o:["Distance / Time","Time / Distance","Mass x Time","Force x Time"],a:0,e:"Speed = Distance ÷ Time."},
+{q:"Which is a vector?",o:["Speed","Distance","Velocity","Time"],a:2,e:"Velocity has magnitude + direction."},
+{q:"Acceleration due to gravity is approx",o:["9.8 m/s²","5 m/s²","3 m/s²","20 m/s²"],a:0,e:"g = 9.8 m/s²."},
+{q:"Unit of power is",o:["Joule","Watt","Newton","Ohm"],a:1,e:"Power = Watt."},
+{q:"If F=20N, m=5kg, a = ?",o:["4 m/s²","2 m/s²","10 m/s²","100 m/s²"],a:0,e:"a = F/m = 20/5 = 4."},
+{q:"Energy stored in a stretched spring is",o:["Kinetic","Potential","Heat","Sound"],a:1,e:"Elastic potential energy."},
+{q:"Which travels fastest?",o:["Sound","Light","Water wave","Car"],a:1,e:"Light travels fastest."},
+{q:"Frequency unit is",o:["Hertz","Watt","Joule","Metre"],a:0,e:"Frequency = Hertz (Hz)."},
+{q:"Ohm's law: V = ?",o:["IR","I/R","R/I","I²R"],a:0,e:"V = I x R."}],
+Biology:[{q:"Photosynthesis happens in",o:["Mitochondria","Chloroplast","Nucleus","Ribosome"],a:1,e:"Chloroplast contains chlorophyll."},
+{q:"Powerhouse of cell is",o:["Nucleus","Mitochondria","Vacuole","Golgi"],a:1,e:"Mitochondria produces energy."},
+{q:"Human has how many chromosomes?",o:["23","46","48","44"],a:1,e:"46 chromosomes (23 pairs)."},
+{q:"Which is a mammal?",o:["Shark","Whale","Lizard","Frog"],a:1,e:"Whale is a mammal."},
+{q:"Blood pumps from",o:["Liver","Heart","Lung","Kidney"],a:1,e:"Heart pumps blood."},
+{q:"Plants take in for photosynthesis",o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],a:1,e:"CO2 + Water + Light → Glucose."},
+{q:"DNA stands for",o:["Deoxyribonucleic Acid","Diribonucleic Acid","Deoxyribose Acid","None"],a:0,e:"Deoxyribonucleic Acid."},
+{q:"Which organ filters blood?",o:["Liver","Kidney","Heart","Spleen"],a:1,e:"Kidney filters blood."},
+{q:"Green pigment in plants is",o:["Melanin","Chlorophyll","Haemoglobin","Carotene"],a:1,e:"Chlorophyll."},
+{q:"Which is a herbivore?",o:["Lion","Goat","Dog","Snake"],a:1,e:"Goat eats plants."}],
+Chemistry:[{q:"Symbol for Sodium is",o:["S","Na","So","N"],a:1,e:"Na from Natrium."},
+{q:"H2O is",o:["Salt","Water","Acid","Base"],a:1,e:"H2O = Water."},
+{q:"pH of neutral solution is",o:["0","7","14","1"],a:1,e:"Neutral pH = 7."},
+{q:"Which is an acid?",o:["NaOH","HCl","NaCl","KOH"],a:1,e:"HCl is hydrochloric acid."},
+{q:"Atomic number of Carbon is",o:["6","12","8","4"],a:0,e:"Carbon = 6."},
+{q:"Which gas is needed for burning?",o:["Nitrogen","Oxygen","CO2","Hydrogen"],a:1,e:"Oxygen supports burning."},
+{q:"NaCl is",o:["Sugar","Salt","Water","Acid"],a:1,e:"Sodium chloride = Common salt."},
+{q:"Which is a noble gas?",o:["Oxygen","Helium","Chlorine","Nitrogen"],a:1,e:"Helium is noble gas."},
+{q:"Chemical symbol for Gold is",o:["Ag","Au","Gd","Go"],a:1,e:"Au from Aurum."},
+{q:"Acid + Base →",o:["Salt + Water","Salt only","Water only","Gas only"],a:0,e:"Neutralisation: Salt + Water."}],
+Economics:[{q:"Scarcity means",o:["Unlimited resources","Limited resources vs unlimited wants","No wants","No resources"],a:1,e:"Scarcity = limited resources."},
+{q:"Demand falls when price",o:["Falls","Rises","Stays","Disappears"],a:1,e:"Law of demand: price up, demand down."},
+{q:"Which is a factor of production?",o:["Money","Land","Price","Profit"],a:1,e:"Land, Labour, Capital, Entrepreneur."},
+{q:"Money is used as",o:["Store of value only","Medium of exchange","Luxury","Tax"],a:1,e:"Medium of exchange."},
+{q:"Unemployment means",o:["No job but willing to work","No job and not willing","Retired","Student"],a:0,e:"Willing + able but no job."},
+{q:"Inflation is",o:["Fall in prices","Rise in general prices","No change","Fall in jobs"],a:1,e:"General rise in prices."},
+{q:"Which is a direct tax?",o:["VAT","Income tax","Sales tax","Customs"],a:1,e:"Income tax is direct."},
+{q:"Market is",o:["A place only","Where buyers + sellers meet","A shop only","A bank"],a:1,e:"Anywhere buyers/sellers meet."},
+{q:"Supply rises when price",o:["Falls","Rises","Stays","Falls to zero"],a:1,e:"Law of supply."},
+{q:"GDP means",o:["Gross Domestic Product","Gross Direct Product","General Domestic Price","None"],a:0,e:"Gross Domestic Product."}],
+Government:[{q:"Democracy means",o:["Rule by one","Rule by people","Rule by army","Rule by king"],a:1,e:"Government by the people."},
+{q:"Nigeria's capital is",o:["Lagos","Abuja","Kano","Ibadan"],a:1,e:"Abuja."},
+{q:"How many arms of government?",o:["2","3","4","5"],a:1,e:"Executive, Legislature, Judiciary."},
+{q:"President is part of",o:["Judiciary","Executive","Legislature","Police"],a:1,e:"Executive."},
+{q:"Law-making body is",o:["Executive","Legislature","Judiciary","Army"],a:1,e:"Legislature makes laws."},
+{q:"Nigeria got independence in",o:["1960","1963","1970","1950"],a:0,e:"1 Oct 1960."},
+{q:"Vote is a",o:["Duty","Right","Tax","Law"],a:1,e:"Voting is a right."},
+{q:"Constitution is",o:["A novel","Supreme law of land","A newspaper","A song"],a:1,e:"Supreme law."},
+{q:"Which is a political party?",o:["INEC","APC","NLC","NANS"],a:1,e:"APC is a party."},
+{q:"Federalism means",o:["One government","Power shared centre + states","Military rule","Monarchy"],a:1,e:"Power shared."}],
+CRS:[{q:"First book of Bible is",o:["Exodus","Genesis","Matthew","Psalms"],a:1,e:"Genesis."},
+{q:"Jesus was born in",o:["Nazareth","Bethlehem","Jerusalem","Egypt"],a:1,e:"Bethlehem."},
+{q:"How many disciples did Jesus have?",o:["10","12","7","11"],a:1,e:"12 disciples."},
+{q:"Moses received 10 Commandments on",o:["Mount Sinai","Mount Zion","Mount Olives","Mount Carmel"],a:0,e:"Mount Sinai."},
+{q:"David defeated",o:["Saul","Goliath","Samson","Pharaoh"],a:1,e:"David defeated Goliath."},
+{q:"First man created was",o:["Abel","Adam","Noah","Abraham"],a:1,e:"Adam."},
+{q:"Noah built",o:["Temple","Ark","Tower","City"],a:1,e:"Ark."},
+{q:"Jesus' mother was",o:["Martha","Mary","Ruth","Esther"],a:1,e:"Mary."},
+{q:"The Last Supper was with",o:["Pharisees","Disciples","Romans","Angels"],a:1,e:"Disciples."},
+{q:"Paul was formerly called",o:["Peter","Saul","John","James"],a:1,e:"Saul."}]
+};
+var subject="Maths",mode="JAMB",cur=0,answers={},submitted=false,timeLeft=120*60,timerInt=null;
+function getParams(){var p=new URLSearchParams(location.search);if(p.get("subject")&&QUESTIONS[p.get("subject")])subject=p.get("subject")}
+function setMode(m){mode=m;document.getElementById("modeJAMB").className="mode"+(m==="JAMB"?" on":"");document.getElementById("modeWAEC").className="mode"+(m==="WAEC"?" on":"");timeLeft=(m==="JAMB"?120:60)*60;startTimer()}
+function setSubject(s,el){subject=s;cur=0;answers={};submitted=false;document.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on")});el.classList.add("on");document.getElementById("resultBox").style.display="none";render()}
+function startTimer(){clearInterval(timerInt);timerInt=setInterval(function(){timeLeft--;var m=Math.floor(timeLeft/60),s=timeLeft%60;var t=document.getElementById("timer");t.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");if(timeLeft<600)t.classList.add("warn");if(timeLeft<=0){clearInterval(timerInt);submitExam()}},1000)}
+function render(){var qs=QUESTIONS[subject];document.getElementById("examTitle").textContent=subject+" • "+mode+" Practice";document.getElementById("progBar").style.width=((Object.keys(answers).length)/qs.length*100)+"%";var q=qs[cur];var html='<div class="qcard"><small>Question '+(cur+1)+' of '+qs.length+' • '+subject+'</small><h4>'+q.q+'</h4>';q.o.forEach(function(opt,i){var cls="opt"+(answers[cur]===i?" on":"");if(submitted){if(i===q.a)cls+=" correct";else if(answers[cur]===i)cls+=" wrong"}html+='<div class="'+cls+'" onclick="pick('+i+')"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+opt+'</span></div>'});if(submitted)html+='<div class="explain"><b>Explanation:</b> '+q.e+'</div>';html+='</div>';document.getElementById("examBox").innerHTML=html;var dots="";qs.forEach(function(_,i){dots+='<div class="dot'+(i===cur?" now":"")+(answers[i]!==undefined?" done":"")+'" onclick="goQ('+i+')">'+(i+1)+'</div>'});document.getElementById("dotsBox").innerHTML=dots}
+function pick(i){if(submitted)return;answers[cur]=i;render()}
+function goQ(i){cur=i;render()}
+function nextQ(){if(cur<QUESTIONS[subject].length-1){cur++;render()}}
+function prevQ(){if(cur>0){cur--;render()}}
+function submitExam(){if(submitted)return;submitted=true;clearInterval(timerInt);var qs=QUESTIONS[subject],score=0;qs.forEach(function(q,i){if(answers[i]===q.a)score++});var pct=Math.round(score/qs.length*100);var pts=score*10;try{var old=parseInt(localStorage.getItem("cbt_points")||"0");localStorage.setItem("cbt_points",old+pts);var hist=JSON.parse(localStorage.getItem("cbt_results")||"[]");hist.unshift({subject:subject,mode:mode,score:score,total:qs.length,date:new Date().toLocaleDateString()});localStorage.setItem("cbt_results",JSON.stringify(hist.slice(0,20)));var qdone=parseInt(localStorage.getItem("cbt_qdone")||"0");localStorage.setItem("cbt_qdone",qdone+qs.length)}catch(e){}
+var msg=pct>=80?"Excellent! 300+ level":pct>=50?"Good — keep pushing":"Keep practicing — you will get there";
+document.getElementById("resultBox").innerHTML='<div class="result"><small>'+subject+' • '+mode+'</small><div class="score">'+score+' / '+qs.length+'</div><p>'+pct+'% • +'+pts+' points • '+msg+'</p><button class="btn next" onclick="reviewAll()">Review Answers</button> <button class="btn prev" style="margin-top:8px" onclick="location.href=\'./home.html\'">Back to Home</button></div>';document.getElementById("resultBox").style.display="block";window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
+function reviewAll(){cur=0;render();window.scrollTo({top:0,behavior:"smooth"})}
+try{document.getElementById("userInitial").textContent=(localStorage.getItem("cbt_name")||"S").charAt(0).toUpperCase()}catch(e){}
+getParams();document.querySelectorAll(".chip").forEach(function(c){if(c.textContent===subject)c.classList.add("on");else c.classList.remove("on")});render();startTimer();
+</script></body></html>
