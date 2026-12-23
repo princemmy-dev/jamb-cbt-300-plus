@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBT 300+ - Exam</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f6f7fb;--card:#fff;--text:#111;--mut:#64748b;--line:#eef2ee}
+[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--text:#fff;--mut:#94a3b8;--line:#334155}
+body{font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:100px}
+header{background:var(--card);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header img{height:48px;width:auto}
+.timer{background:#fee2e2;color:#dc2626;padding:8px 12px;border-radius:999px;font-weight:800;font-size:14px}
+.timer.warn{animation:pulse .8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.wrap{max-width:620px;margin:0 auto;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top small{color:var(--mut)}
+.bar{height:8px;background:#e5e7eb;border-radius:99px;margin:10px 0 14px;overflow:hidden}
+.bar div{height:100%;background:#22c55e;transition:width .4s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;animation:fade .4s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qcard h2{font-size:19px;line-height:1.5}
+.opt{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;margin-top:10px;display:flex;gap:10px;align-items:center;cursor:pointer;transition:.2s}
+.opt:active{transform:scale(.98)}
+.opt.sel{border-color:#22c55e;background:#f0fdf4;box-shadow:0 0 0 3px rgba(34,197,94,.15)}
+.opt .letter{width:32px;height:32px;border-radius:999px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.opt.sel .letter{background:#22c55e;color:#fff}
+.btn{border:0;padding:14px;border-radius:12px;font-weight:800;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-green{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff}
+.btn-white{background:var(--card);border:1px solid var(--line);color:var(--text)}
+.result{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center}
+.ring{width:130px;height:130px;border-radius:999px;background:conic-gradient(#22c55e 0%,#e5e7eb 0);display:flex;align-items:center;justify-content:center;margin:14px auto}
+.ring div{width:104px;height:104px;background:var(--card);border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-end;padding:8px 0 10px}
+.nav{font-size:11px;text-align:center;color:#64748b;cursor:pointer}
+.nav.active{color:#16a34a;font-weight:800}
+.nav .ic{height:26px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.center{width:56px;height:56px;border-radius:999px;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;margin-top:-28px;border:4px solid var(--bg)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,80px);background:#111;color:#fff;padding:12px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;transition:.35s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("cbt_theme")||"light")}catch(e){}</script>
+</head>
+<body>
+<header><img src="./logo.png" alt="CBT 300+"><div style="display:flex;gap:8px;align-items:center"><span style="background:#dcfce7;color:#166534;padding:8px 12px;border-radius:999px;font-weight:700;font-size:13px" id="subjLabel">English</span><span class="timer" id="timer">20:00</span></div></header>
+
+<div class="wrap" id="examWrap">
+<div class="top"><small id="qCount">Question 1 of 20</small><small id="scoreMini">Score: 0</small></div>
+<div class="bar"><div id="prog" style="width:5%"></div></div>
+<div class="qcard" id="qCard"><h2 id="qText">Loading question...</h2><div id="opts"></div><p id="explain" style="display:none;background:#fef9c3;padding:12px;border-radius:12px;font-size:13px;margin-top:14px"></p></div>
+<div style="display:flex;gap:10px;margin-top:14px"><button class="btn btn-white" style="flex:1" onclick="prevQ()">← Previous</button><button class="btn btn-green" style="flex:1" onclick="nextQ()" id="nextBtn">Next →</button></div>
+<div style="text-align:center;margin-top:12px"><button class="btn btn-white" onclick="submitExam()">Submit Exam</button></div>
+</div>
+
+<div class="wrap" id="resultWrap" style="display:none"><div class="result"><h2>Your Exam Score</h2><div class="ring" id="ring"><div id="pct">0%</div></div><h3 id="gradeText">Keep pushing!</h3><p id="resDetail" style="color:var(--mut);font-size:14px;margin-top:6px"></p><div id="reviewList" style="text-align:left;margin-top:16px"></div><div style="display:flex;gap:10px;margin-top:16px"><button class="btn btn-white" style="flex:1" onclick="location.reload()">Retake Exam</button><button class="btn btn-green" style="flex:1" onclick="location.href='./home.html'">Go to Home</button></div></div></div>
+
+<div class="bottom"><div class="nav" onclick="location.href='./home.html'"><div class="ic">🏠</div>Home</div><div class="nav" onclick="location.href='./library.html'"><div class="ic">📚</div>Practice</div><div class="nav active" onclick="location.href='./exam.html'"><div class="center">🎯</div></div><div class="nav" onclick="location.href='./leaderboard.html'"><div class="ic">🏆</div>Leaderboard</div><div class="nav" onclick="location.href='./profile.html'"><div class="ic">👤</div>Profile</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+try{
+var BUILT_IN=[
+{q:"Choose the word nearest in meaning to ABANDON",o:["Keep","Leave","Hold","Take"],a:1,ex:"Abandon means to leave completely."},
+{q:"Choose the opposite of BRAVE",o:["Bold","Fearful","Strong","Kind"],a:1,ex:"Opposite of brave is fearful."},
+{q:"What is 15 + 25?",o:["30","35","40","45"],a:2,ex:"15 + 25 = 40."},
+{q:"Solve: 2x + 4 = 12. Find x.",o:["2","4","6","8"],a:1,ex:"2x = 8, x = 4."},
+{q:"Which is the chemical symbol for water?",o:["CO2","O2","H2O","NaCl"],a:2,ex:"Water is H2O."},
+{q:"What is the capital of Nigeria?",o:["Lagos","Abuja","Kano","Ibadan"],a:1,ex:"Abuja is the capital."},
+{q:"Choose the correct spelling",o:["Accomodation","Accommodation","Acomodation","Accomodasion"],a:1,ex:"Correct is Accommodation."},
+{q:"If a triangle has angles 60, 60, what is the third?",o:["30","60","90","120"],a:1,ex:"180 - 120 = 60."},
+{q:"Which organ pumps blood in the human body?",o:["Liver","Lung","Heart","Kidney"],a:2,ex:"Heart pumps blood."},
+{q:"What is 10% of 200?",o:["10","20","30","40"],a:1,ex:"10/100 x 200 = 20."},
+{q:"Choose the word nearest to HAPPY",o:["Sad","Joyful","Angry","Tired"],a:1,ex:"Happy = Joyful."},
+{q:"What is the past tense of GO?",o:["Goed","Went","Gone","Going"],a:1,ex:"Go -> Went."},
+{q:"Simplify: 3x + 2x",o:["5x","6x","5","6"],a:0,ex:"3x+2x = 5x."},
+{q:"Which planet is closest to the Sun?",o:["Venus","Earth","Mercury","Mars"],a:2,ex:"Mercury is closest."},
+{q:"What is the square root of 144?",o:["10","11","12","14"],a:2,ex:"12 x 12 = 144."},
+{q:"Choose the opposite of BEGIN",o:["Start","End","Open","Continue"],a:1,ex:"Begin opposite is End."},
+{q:"How many sides does a hexagon have?",o:["5","6","7","8"],a:1,ex:"Hexagon = 6 sides."},
+{q:"What is the powerhouse of the cell?",o:["Nucleus","Mitochondria","Ribosome","Golgi"],a:1,ex:"Mitochondria."},
+{q:"If 5 pens cost 500 Naira, 1 pen costs?",o:["50","100","150","200"],a:1,ex:"500 / 5 = 100."},
+{q:"Choose the correct sentence",o:["He go to school","He goes to school","He going school","He goed school"],a:1,ex:"He goes to school."}
+];
+var QS=BUILT_IN;
+try{if(window.QUESTIONS){var sub="English";try{var u=new URLSearchParams(location.search);sub=u.get("subject")||localStorage.getItem("cbt_subject")||"English"}catch(e){}if(window.QUESTIONS[sub]&&window.QUESTIONS[sub].length>0){QS=window.QUESTIONS[sub]}}}catch(e){}
+var cur=0,answers=new Array(QS.length).fill(-1),timeLeft=1200;
+try{var u2=new URLSearchParams(location.search);var s2=u2.get("subject")||localStorage.getItem("cbt_subject")||"English";document.getElementById("subjLabel").textContent=s2}catch(e){}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
+function render(){var q=QS[cur];document.getElementById("qCount").textContent="Question "+(cur+1)+" of "+QS.length;document.getElementById("prog").style.width=((cur+1)/QS.length*100)+"%";var card=document.getElementById("qCard");card.style.animation="none";void card.offsetWidth;card.style.animation="";document.getElementById("qText").textContent=(cur+1)+". "+q.q;var opts=document.getElementById("opts");opts.innerHTML="";var letters=["A","B","C","D"];q.o.forEach(function(txt,i){var d=document.createElement("div");d.className="opt"+(answers[cur]===i?" sel":"");d.innerHTML="<span class=letter>"+letters[i]+"</span><span>"+txt+"</span>";d.onclick=function(){answers[cur]=i;render();toast("Answer saved")};opts.appendChild(d)});document.getElementById("explain").style.display="none";document.getElementById("nextBtn").textContent=cur===QS.length-1?"Finish →":"Next →";var sc=0;answers.forEach(function(a,i){if(a===QS[i].a)sc++});document.getElementById("scoreMini").textContent="Score: "+sc}
+function nextQ(){if(cur<QS.length-1){cur++;render()}else{submitExam()}}
+function prevQ(){if(cur>0){cur--;render()}}
+function submitExam(){var correct=0;answers.forEach(function(a,i){if(a===QS[i].a)correct++});var pct=Math.round(correct/QS.length*100);document.getElementById("examWrap").style.display="none";var rw=document.getElementById("resultWrap");rw.style.display="block";var ring=document.getElementById("ring");ring.style.background="conic-gradient(#22c55e "+pct+"%, #e5e7eb 0)";document.getElementById("pct").textContent=pct+"%";document.getElementById("gradeText").textContent=pct>=70?"Excellent! You are ready for 300+":pct>=50?"Good! Keep pushing":"Keep practicing - you will improve";document.getElementById("resDetail").textContent="Correct: "+correct+" | Wrong: "+(QS.length-correct)+" | Total: "+QS.length;var rl=document.getElementById("reviewList");rl.innerHTML="<h3>Review</h3>";QS.forEach(function(q,i){var user=answers[i];var ok=user===q.a;var d=document.createElement("div");d.style.cssText="border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin-top:8px";d.innerHTML="<b>Q"+(i+1)+": "+q.q+"</b><br><span style=color:"+(ok?"#16a34a":"#dc2626")+">"+(ok?"Correct ✓":"Wrong ✗")+" — Your answer: "+(user>=0?q.o[user]:"Not answered")+"</span><br><small>Correct: "+q.o[q.a]+"</small><br><small>"+(q.ex||"")+"</small>";rl.appendChild(d)});try{localStorage.setItem("cbt_last_score",pct)}catch(e){}window.scrollTo(0,0);toast("Exam submitted! Score: "+pct+"%")}
+setInterval(function(){if(timeLeft<=0)return;timeLeft--;var m=Math.floor(timeLeft/60),s=timeLeft%60;var t=document.getElementById("timer");t.textContent=(m<10?"0"+m:m)+":"+(s<10?"0"+s:s);if(timeLeft<120)t.classList.add("warn");if(timeLeft===0){toast("Time up! Submitting...");submitExam()}},1000);
+render();
+}catch(e){console.log(e)}
+</script>
+</body>
+</html>
