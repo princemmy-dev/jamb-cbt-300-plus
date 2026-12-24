@@ -1,0 +1,15 @@
+/* CBT 300+ SHARED - PC ONLY FIX - Phone design untouched 100% */
+
+/* PC / Laptop only - min-width 768px */
+@media(min-width:768px){
+.wrap,.container,.content,.page,.main{max-width:900px!important;padding-left:24px!important;padding-right:24px!important}
+header{max-width:900px!important;padding-left:24px!important;padding-right:24px!important}
+.bottom{max-width:900px!important;left:50%!important;transform:translateX(-50%)!important;border:1px solid #EEF1EF!important;border-bottom:0!important;border-radius:16px 16px 0 0!important}
+}
+
+/* Tablet only */
+@media(min-width:480px) and (max-width:767px){
+.wrap,.container,.content,.page,.main{max-width:560px!important}
+header{max-width:560px!important}
+.bottom{max-width:560px!important;left:50%!important;transform:translateX(-50%)!important}
+}
