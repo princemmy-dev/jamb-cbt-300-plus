@@ -1,0 +1,25 @@
+/* CBT 300+ - SHARED STYLE FOR ALL PAGES - Fix once, applies everywhere */
+:root{--bg:#F6F8F7;--card:#fff;--text:#111827;--mut:#6B7280;--line:#EEF1EF;--green:#16A34A;--dark:#064E3B}
+body{padding-bottom:92px!important}
+.wrap,.container,.content,.page,.main{max-width:380px;margin:0 auto;width:100%}
+header{max-width:380px;margin:0 auto;width:100%}
+
+/* Bottom Nav - Always 5, Always visible, Never cut off */
+.bottom{position:fixed!important;bottom:0;left:0;right:0;background:#fff!important;border-top:1px solid #EEF1EF;display:flex!important;justify-content:space-around!important;padding:7px 0 10px!important;z-index:100!important}
+.bottom .nav{font-size:10px!important;text-align:center!important;color:#6B7280!important;text-decoration:none!important;flex:1!important}
+.bottom .nav.active{color:#16A34A!important;font-weight:700!important}
+.bottom .nav .ic{height:22px;display:flex;align-items:center;justify-content:center}
+
+/* PC / Laptop - Flexible, spreads wide */
+@media(min-width:768px){
+.wrap,.container,.content,.page,.main{max-width:900px!important;padding-left:24px!important;padding-right:24px!important}
+header{max-width:900px!important;padding-left:24px!important;padding-right:24px!important}
+.bottom{max-width:900px!important;left:50%!important;transform:translateX(-50%)!important;border:1px solid #EEF1EF!important;border-bottom:0!important;border-radius:16px 16px 0 0!important}
+}
+
+/* Tablet */
+@media(min-width:480px) and (max-width:767px){
+.wrap,.container,.content,.page,.main{max-width:560px!important}
+header{max-width:560px!important}
+.bottom{max-width:560px!important;left:50%!important;transform:translateX(-50%)!important}
+}
