@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CBT 300+ Admin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#EEF3F0;color:#111827}
+.top{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;box-shadow:0 1px 8px rgba(0,0,0,.06);font-size:21px;font-weight:900;color:#064E3B}.top span span{color:#16A34A}
+#av{width:36px;height:36px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:15px}
+.shell{display:flex;flex-direction:column}
+nav{background:#052E22;display:flex;gap:4px;padding:10px;overflow-x:auto}
+nav button{display:flex;align-items:center;gap:10px;background:none;border:0;color:#A7C4B8;padding:12px 14px;border-radius:8px;font:600 14px system-ui;cursor:pointer;white-space:nowrap}
+nav button.on{background:rgba(163,230,53,.16);color:#fff}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+main{flex:1;padding:16px;min-width:0}h1{font-size:20px;margin-bottom:10px}
+.hello{display:flex;gap:16px;align-items:center}.hello i{flex:none;width:64px;height:64px;border-radius:50%;background:#064E3B;color:#A3E635;display:flex;align-items:center;justify-content:center;font:800 28px system-ui}
+#who{font-size:13px;color:#6B7280;margin-top:4px;overflow-wrap:anywhere}
+.box{background:#fff;border-radius:8px;padding:16px;margin-bottom:12px;font-size:14px;overflow-wrap:anywhere;box-shadow:0 1px 6px rgba(0,0,0,.07)}
+.stats,.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.charts{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.stat{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#6B7280}.stat b{display:block;font-size:28px;color:#111827;margin-top:6px}
+.dot{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--b);color:var(--c)}
+h3{font-size:14px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:80px 1fr 34px;gap:8px;align-items:center;font-size:12px;margin:10px 0}.row span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.row em{display:block;height:8px;border-radius:9px;background:#E5E7EB;overflow:hidden}.row em u{display:block;height:100%;background:#16A34A}
+.donut{width:160px;height:160px;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center}.donut div{width:110px;height:110px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:22px}.donut small{font-size:11px;font-weight:400}
+.box small{display:block;color:#6B7280;margin-top:4px}
+input,textarea{width:100%;font:16px system-ui;padding:12px;border:1px solid #D1D5DB;border-radius:8px;margin-bottom:8px}
+.btn{background:#15803D;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}.btn.red{background:#B91C1C;margin-top:8px}
+@media(min-width:768px){.shell{flex-direction:row;min-height:calc(100vh - 62px)}nav{flex-direction:column;width:210px;flex:none;padding:18px 10px}main{padding:24px}}
+</style>
+</head>
+<body>
+<header class="top"><span>CBT <span>300+</span></span><div id="av"></div></header>
+<div class="shell"><nav id="nav"></nav>
+<main><div class="box hello"><i id="big">?</i><div><b id="hi">Admin panel</b><div id="who">Checking your access…</div></div></div><h1 id="title">Admin</h1><div id="view"></div></main></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,getDocs,setDoc,deleteDoc,writeBatch,serverTimestamp,query,orderBy,limit,getCountFromServer} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyAQUGUvX55Dn4_jERqTTaKae74CuRkXgqY",authDomain:"cbt-300-plus.firebaseapp.com",projectId:"cbt-300-plus",appId:"1:749925363262:web:8d488cf23fb30a0146eb6f"});
+const auth=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const when=t=>t&&t.toDate?t.toDate().toLocaleString():"";
+const box=h=>'<div class="box">'+h+'</div>';
+const all=async(name,field,n=100)=>(await getDocs(query(collection(db,name),orderBy(field,"desc"),limit(n)))).docs;
+let me,isOwner=false;
+
+const ICON={Overview:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",Students:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6",News:"M4 10v4h4l8 5V5l-8 5zM19 9v6",Codes:"M14 8a4 4 0 1 1-3 6l-1 1H8v2H4v-3l6-6a4 4 0 0 1 4 0z",Admins:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z",Activity:"M3 12h4l3-8 4 16 3-8h4"};
+const svg=p=>'<svg class="i" viewBox="0 0 24 24"><path d="'+p+'"/></svg>';
+const tabs={
+ Overview:async()=>{
+  const users=(await getDocs(collection(db,"users"))).docs.map(d=>d.data()),news=(await getCountFromServer(collection(db,"announcements"))).data().count;
+  const day=864e5,active=users.filter(u=>u.lastSeen&&Date.now()-u.lastSeen.toDate()<7*day).length;
+  const stat=(label,n,c,b,p)=>box('<div class="stat"><div>'+label+'<b>'+n+'</b></div><span class="dot" style="--c:'+c+';--b:'+b+'">'+svg(p)+'</span></div>');
+  const bars=(title,list)=>{const max=Math.max(1,...list.map(x=>x[1]));return box('<h3>'+title+'</h3>'+(list.map(x=>'<div class="row"><span>'+esc(x[0])+'</span><em><u style="width:'+x[1]/max*100+'%"></u></em><b>'+esc(x[1])+'</b></div>').join("")||"No data yet."))};
+  let stats=stat("Students",users.length,"#0891B2","#CFFAFE",ICON.Students)+stat("Active in 7 days",active,"#4F46E5","#E0E7FF",ICON.Activity)+stat("Announcements",news,"#DB2777","#FCE7F3",ICON.News),charts="";
+  if(isOwner){const c=(await getDocs(collection(db,"codes"))).docs,used=c.filter(d=>d.data().usedBy).length,p=c.length?Math.round(used/c.length*100):0;
+   stats+=stat("Premium codes",c.length,"#B45309","#FEF3C7",ICON.Codes);
+   charts+=box('<h3>Codes used</h3><div class="donut" style="background:conic-gradient(#16A34A '+p+'%,#A3E635 0)"><div>'+p+'%<small>'+used+' of '+c.length+'</small></div></div>')}
+  const pts=u=>Number(u.points)||0,range=(a,b)=>users.filter(u=>pts(u)>=a&&pts(u)<b).length;
+  charts+=bars("Students by points",[["0–99",range(0,100)],["100–499",range(100,500)],["500–999",range(500,1000)],["1000+",range(1000,Infinity)]]);
+  charts+=bars("Top students",[...users].sort((a,b)=>pts(b)-pts(a)).slice(0,6).map(u=>[u.name||u.email,pts(u)]));
+  return '<div class="stats">'+stats+'</div><div class="charts">'+charts+'</div>'},
+ Students:async()=>(await all("users","lastSeen")).map(d=>{const u=d.data();return box('<b>'+esc(u.name)+'</b> · '+esc(u.email)+'<small>'+esc(u.points||0)+' points · '+esc(u.questions||0)+' questions · last seen '+when(u.lastSeen)+'</small>')}).join("")||box("No students yet."),
+ News:async()=>'<input id="nt" placeholder="Title"><textarea id="nb" rows="3" placeholder="Message"></textarea><button class="btn" data-do="post">Publish</button><br><br>'+(await all("announcements","at")).filter(d=>!d.data().hidden).map(d=>box('<b>'+esc(d.data().title)+'</b><br>'+esc(d.data().body)+'<small>'+esc(d.data().by)+'</small><button class="btn red" data-do="hide" data-id="'+esc(d.id)+'">Remove</button>')).join(""),
+ Codes:async()=>'<button class="btn" data-do="code">Generate Premium code</button><br><br>'+(await all("codes","at")).map(d=>box('<b>'+esc(d.id)+'</b><small>'+(d.data().usedBy?"Used by "+esc(d.data().usedBy):"Not used")+' · '+when(d.data().at)+'</small>')).join(""),
+ Admins:async()=>'<input id="ae" type="email" placeholder="New admin’s Google email"><button class="btn" data-do="add">Add admin</button><br><br>'+(await getDocs(collection(db,"admins"))).docs.map(d=>box(esc(d.id)+'<br><button class="btn red" data-do="remove" data-id="'+esc(d.id)+'">Remove admin</button>')).join(""),
+ Activity:async()=>(await all("logs","at")).map(d=>box('<b>'+esc(d.data().by)+'</b> '+esc(d.data().action)+'<small>'+when(d.data().at)+'</small>')).join("")||box("No activity yet.")
+};
+
+async function show(name){
+ $("title").textContent=name;$("view").innerHTML="Loading…";
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.textContent===name));
+ try{$("view").innerHTML=await tabs[name]()}catch(e){$("view").innerHTML=box("Could not load: "+esc(e.code||e.message))}
+}
+// saves a change together with its activity record
+function logged(batch,action){const l=doc(collection(db,"logs"));batch.set(l,{by:me,action,at:serverTimestamp()});return l.id}
+
+$("view").onclick=async e=>{
+ const b=e.target.closest("[data-do]");if(!b)return;
+ const act=b.dataset.do,id=b.dataset.id;b.disabled=true;
+ try{
+  const batch=writeBatch(db);
+  if(act==="post"){const title=$("nt").value.trim(),body=$("nb").value.trim();if(!title||!body){b.disabled=false;return alert("Enter a title and message")}
+   batch.set(doc(collection(db,"announcements")),{title,body,by:me,at:serverTimestamp(),logId:logged(batch,"published: "+title)});await batch.commit()}
+  if(act==="hide"){if(!confirm("Remove this announcement?")){b.disabled=false;return}
+   batch.update(doc(db,"announcements",id),{hidden:true,logId:logged(batch,"removed an announcement")});await batch.commit()}
+  if(act==="code"){const code="CBT-"+Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[n%32]).join("");
+   await setDoc(doc(db,"codes",code),{at:serverTimestamp(),usedBy:null})}
+  if(act==="add"){const email=$("ae").value.trim().toLowerCase();if(!email.includes("@")){b.disabled=false;return alert("Enter a valid email")}
+   await setDoc(doc(db,"admins",email),{at:serverTimestamp()})}
+  if(act==="remove"){if(!confirm("Remove "+id+"?")){b.disabled=false;return}await deleteDoc(doc(db,"admins",id))}
+  show($("title").textContent);
+ }catch(err){b.disabled=false;alert("Not saved: "+(err.code||err.message))}
+};
+
+onAuthStateChanged(auth,async user=>{
+ if(!user)return location.replace("./login.html");
+ me=user.email;
+ try{await getDocs(query(collection(db,"admins"),limit(1)));isOwner=true}catch(e){}
+ let ok=isOwner;
+ if(!ok)try{ok=(await getDoc(doc(db,"admins",me))).exists()}catch(e){}
+ if(!ok){$("who").textContent="No admin access for "+me+". Sign in with Google using an admin email.";return}
+ $("who").textContent=me+" · "+(isOwner?"Owner":"Admin");
+ $("hi").textContent=user.displayName||"Welcome";$("big").textContent=$("av").textContent=(user.displayName||me)[0].toUpperCase();
+ const names=isOwner?Object.keys(tabs):["Overview","Students","News"];
+ $("nav").innerHTML=names.map(n=>"<button>"+svg(ICON[n])+n+"</button>").join("");
+ $("nav").onclick=e=>{const b=e.target.closest("button");if(b)show(b.textContent)};
+ show("Overview");
+});
+</script>
+</body>
+</html>
