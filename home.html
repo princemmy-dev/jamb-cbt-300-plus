@@ -34,6 +34,7 @@ body:not(.premium) .pro-only,body:not(.premium) .hero .lead{display:none}
 body.premium .free-only,body.premium #adBanner{display:none}
 .locked{background:var(--card);border:1px dashed #16A34A;border-radius:14px;padding:14px;margin-top:16px;display:block;text-decoration:none;color:var(--text);font-size:13px}.locked small{display:block;color:var(--mut);margin-top:4px}
 .slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides::-webkit-scrollbar{display:none}.slides .hero{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}.dot{border:0;padding:0;cursor:pointer}
+.slides .hero{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 </style>
 <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("cbt_theme")||"light")}catch(e){}</script></head>
 <body>
@@ -136,4 +137,5 @@ box.addEventListener("touchend",start);box.addEventListener("touchcancel",start)
 start();
 })();
 </script>
+<script src="./nav.js"></script>
 </body></html>

@@ -46,4 +46,5 @@ header img{height:38px;width:auto}.h-right{display:flex;gap:8px;align-items:cent
 <script>
 function filterAlerts(cat,el){document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("on")});el.classList.add("on");var shown=0;document.querySelectorAll("#alertList .card").forEach(function(c){var ok=(cat==="all"||c.getAttribute("data-cat")===cat);c.style.display=ok?"block":"none";if(ok)shown++});document.getElementById("alertEmpty").style.display=shown?"none":"block"}
 try{document.getElementById("userInitial").textContent=(localStorage.getItem("cbt_name")||"S").charAt(0).toUpperCase();if(localStorage.getItem("cbt_premium")==="1"){var a=document.getElementById("adBanner");if(a)a.style.display="none"}}catch(e){}
-</script></body></html>
+</script><script src="./nav.js"></script>
+</body></html>

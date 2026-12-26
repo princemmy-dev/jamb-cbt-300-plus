@@ -51,4 +51,5 @@ function filterLib(){renderLib()}
 function filterCat(c,el){curCat=c;document.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});el.classList.add("on");renderLib()}
 try{document.getElementById("userInitial").textContent=(localStorage.getItem("cbt_name")||"S").charAt(0).toUpperCase();if(localStorage.getItem("cbt_premium")==="1"){var a=document.getElementById("adBanner");if(a)a.style.display="none"}}catch(e){}
 renderLib();
-</script></body></html>
+</script><script src="./nav.js"></script>
+</body></html>

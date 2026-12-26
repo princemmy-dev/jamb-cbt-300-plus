@@ -72,4 +72,5 @@ lbHtml+='<div class="lb-row you"><span style="display:flex;gap:8px;align-items:c
 document.getElementById("lbList").innerHTML=lbHtml;
 var hist=JSON.parse(localStorage.getItem("cbt_results")||"[]");if(hist.length)document.getElementById("resultsList").innerHTML=hist.map(function(r){return '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>'+r.subject+' • '+r.mode+'</span><span><b>'+r.score+'/'+r.total+'</b> • '+r.date+'</span></div>'}).join("")}catch(e){}
 </script><script type="module" src="./auth-guard.js"></script>
+<script src="./nav.js"></script>
 </body></html>

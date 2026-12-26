@@ -37,7 +37,7 @@ header img{height:38px;width:auto}.h-right{display:flex;gap:8px;align-items:cent
 <div id="examBox"></div>
 <div class="dots" id="dotsBox"></div>
 <div class="navrow"><button class="btn prev" onclick="prevQ()">Prev</button><button class="btn next" onclick="nextQ()">Next</button></div>
-<div class="navrow"><button class="btn submit" onclick="submitExam()">Submit Exam</button></div>
+<div class="navrow"><button class="btn submit" onclick="endExam()">End Exam</button></div>
 <!-- RESULT -->
 <div id="resultBox" style="display:none;margin-top:12px"></div>
 </div>
@@ -136,17 +136,38 @@ CRS:[{q:"First book of Bible is",o:["Exodus","Genesis","Matthew","Psalms"],a:1,e
 var subject="Maths",mode="JAMB",cur=0,answers={},submitted=false,timeLeft=120*60,timerInt=null;
 function getParams(){var p=new URLSearchParams(location.search);if(p.get("subject")&&QUESTIONS[p.get("subject")])subject=p.get("subject")}
 function setMode(m){mode=m;document.getElementById("modeJAMB").className="mode"+(m==="JAMB"?" on":"");document.getElementById("modeWAEC").className="mode"+(m==="WAEC"?" on":"");timeLeft=(m==="JAMB"?120:60)*60;startTimer()}
-function setSubject(s,el){subject=s;cur=0;answers={};submitted=false;document.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on")});el.classList.add("on");document.getElementById("resultBox").style.display="none";render()}
+var all={},LIMITED=false;
+var ORDER=Array.prototype.map.call(document.querySelectorAll(".chip"),function(c){return c.textContent});
+function openSubject(n){subject=n;cur=0;answers=all[n]||(all[n]={});document.querySelectorAll(".chip").forEach(function(c){var on=c.textContent===n;c.classList.toggle("on",on);if(on)c.scrollIntoView({block:"nearest",inline:"center"})});render();window.scrollTo(0,0)}
+function setSubject(n){openSubject(n)}
+function nextSubject(){var i=ORDER.indexOf(subject);if(i<ORDER.length-1)openSubject(ORDER[i+1])}
+function endExam(){if(submitted)return;var left=0;Object.keys(all).forEach(function(n){left+=QUESTIONS[n].length-Object.keys(all[n]).length});if(confirm("End the exam now?"+(left?" You have "+left+" unanswered question(s).":"")))submitExam()}
 function startTimer(){clearInterval(timerInt);timerInt=setInterval(function(){timeLeft--;var m=Math.floor(timeLeft/60),s=timeLeft%60;var t=document.getElementById("timer");t.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");if(timeLeft<600)t.classList.add("warn");if(timeLeft<=0){clearInterval(timerInt);submitExam()}},1000)}
-function render(){var qs=QUESTIONS[subject];document.getElementById("examTitle").textContent=subject+" • "+mode+" Practice";document.getElementById("progBar").style.width=((Object.keys(answers).length)/qs.length*100)+"%";var q=qs[cur];var html='<div class="qcard"><small>Question '+(cur+1)+' of '+qs.length+' • '+subject+'</small><h4>'+q.q+'</h4>';q.o.forEach(function(opt,i){var cls="opt"+(answers[cur]===i?" on":"");if(submitted){if(i===q.a)cls+=" correct";else if(answers[cur]===i)cls+=" wrong"}html+='<div class="'+cls+'" onclick="pick('+i+')"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+opt+'</span></div>'});if(submitted)html+='<div class="explain"><b>Explanation:</b> '+q.e+'</div>';html+='</div>';document.getElementById("examBox").innerHTML=html;var dots="";qs.forEach(function(_,i){dots+='<div class="dot'+(i===cur?" now":"")+(answers[i]!==undefined?" done":"")+'" onclick="goQ('+i+')">'+(i+1)+'</div>'});document.getElementById("dotsBox").innerHTML=dots}
+function render(){var qs=QUESTIONS[subject];document.getElementById("examTitle").textContent=subject+" • "+mode+" Practice";document.getElementById("progBar").style.width=((Object.keys(answers).length)/qs.length*100)+"%";var q=qs[cur];var html='<div class="qcard"><small>Question '+(cur+1)+' of '+qs.length+' • '+subject+'</small><h4>'+q.q+'</h4>';q.o.forEach(function(opt,i){var cls="opt"+(answers[cur]===i?" on":"");if(submitted){if(i===q.a)cls+=" correct";else if(answers[cur]===i)cls+=" wrong"}html+='<div class="'+cls+'" onclick="pick('+i+')"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+opt+'</span></div>'});if(submitted)html+='<div class="explain"><b>Explanation:</b> '+q.e+'</div>';html+='</div>';document.getElementById("examBox").innerHTML=html;var dots="";qs.forEach(function(_,i){dots+='<div class="dot'+(i===cur?" now":"")+(answers[i]!==undefined?" done":"")+'" onclick="goQ('+i+')">'+(i+1)+'</div>'});document.getElementById("dotsBox").innerHTML=dots;
+var last=cur===qs.length-1,finalSub=ORDER.indexOf(subject)===ORDER.length-1,nb=document.querySelector(".navrow .btn.next");
+nb.textContent=last?"Next Subject":"Next";nb.style.display=last&&finalSub?"none":"";
+document.querySelector(".btn.submit").style.display=submitted?"none":""}
 function pick(i){if(submitted)return;answers[cur]=i;render()}
 function goQ(i){cur=i;render()}
-function nextQ(){if(cur<QUESTIONS[subject].length-1){cur++;render()}}
+function nextQ(){if(cur<QUESTIONS[subject].length-1){cur++;render()}else nextSubject()}
 function prevQ(){if(cur>0){cur--;render()}}
-function submitExam(){if(submitted)return;submitted=true;clearInterval(timerInt);var qs=QUESTIONS[subject],score=0;qs.forEach(function(q,i){if(answers[i]===q.a)score++});var pct=Math.round(score/qs.length*100);var pts=score*10;try{var old=parseInt(localStorage.getItem("cbt_points")||"0");localStorage.setItem("cbt_points",old+pts);var hist=JSON.parse(localStorage.getItem("cbt_results")||"[]");hist.unshift({subject:subject,mode:mode,score:score,total:qs.length,date:new Date().toLocaleDateString()});localStorage.setItem("cbt_results",JSON.stringify(hist.slice(0,20)));var qdone=parseInt(localStorage.getItem("cbt_qdone")||"0");localStorage.setItem("cbt_qdone",qdone+qs.length)}catch(e){}
+function submitExam(){if(submitted)return;submitted=true;clearInterval(timerInt);var score=0,total=0,rows="",results=[];
+ORDER.forEach(function(n){if(!all[n])return;var qs=QUESTIONS[n],sc=0;qs.forEach(function(q,i){if(all[n][i]===q.a)sc++});score+=sc;total+=qs.length;rows+="<p>"+n+": "+sc+" / "+qs.length+"</p>";results.push({subject:n,mode:mode,score:sc,total:qs.length,date:new Date().toLocaleDateString()})});
+var pct=Math.round(score/total*100),pts=score*10;
+try{localStorage.setItem("cbt_points",parseInt(localStorage.getItem("cbt_points")||"0")+pts);var hist=JSON.parse(localStorage.getItem("cbt_results")||"[]");localStorage.setItem("cbt_results",JSON.stringify(results.concat(hist).slice(0,20)));localStorage.setItem("cbt_qdone",parseInt(localStorage.getItem("cbt_qdone")||"0")+total)}catch(e){}
 var msg=pct>=80?"Excellent! 300+ level":pct>=50?"Good — keep pushing":"Keep practicing — you will get there";
-document.getElementById("resultBox").innerHTML='<div class="result"><small>'+subject+' • '+mode+'</small><div class="score">'+score+' / '+qs.length+'</div><p>'+pct+'% • +'+pts+' points • '+msg+'</p><button class="btn next" onclick="reviewAll()">Review Answers</button> <button class="btn prev" style="margin-top:8px" onclick="location.href=\'./home.html\'">Back to Home</button></div>';document.getElementById("resultBox").style.display="block";window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
+render();
+document.getElementById("resultBox").innerHTML='<div class="result"><small>'+mode+' Practice</small><div class="score">'+score+' / '+total+'</div><p>'+pct+'% • +'+pts+' points • '+msg+'</p>'+rows+'<button class="btn next" onclick="reviewAll()">Review Answers</button> <button class="btn prev" style="margin-top:8px" onclick="location.href=\'./home.html\'">Back to Home</button></div>';
+document.getElementById("resultBox").style.display="block";document.getElementById("resultBox").scrollIntoView({behavior:"smooth"})}
 function reviewAll(){cur=0;render();window.scrollTo({top:0,behavior:"smooth"})}
 try{document.getElementById("userInitial").textContent=(localStorage.getItem("cbt_name")||"S").charAt(0).toUpperCase()}catch(e){}
-getParams();document.querySelectorAll(".chip").forEach(function(c){if(c.textContent===subject)c.classList.add("on");else c.classList.remove("on")});render();startTimer();
-</script></body></html>
+getParams();
+(function(){var p=new URLSearchParams(location.search),list=(p.get("subjects")||"").split(",").filter(function(x){return QUESTIONS[x]});
+if(list.length){ORDER=list;subject=list[0];document.querySelectorAll(".chip").forEach(function(c){if(list.indexOf(c.textContent)<0)c.style.display="none";else c.parentNode.appendChild(c)})}
+var n=+p.get("n");if(n>0)Object.keys(QUESTIONS).forEach(function(k){QUESTIONS[k]=QUESTIONS[k].slice(0,n)});
+if(p.get("mode")==="WAEC"||p.get("mode")==="JAMB"){mode=p.get("mode");document.getElementById("modeJAMB").className="mode"+(mode==="JAMB"?" on":"");document.getElementById("modeWAEC").className="mode"+(mode==="WAEC"?" on":"");timeLeft=(mode==="JAMB"?120:60)*60}
+var t=+p.get("t");if(t>0){timeLeft=t*60;document.querySelector(".modes").style.display="none"}})();
+openSubject(subject);startTimer();
+</script><script type="module" src="./auth-guard.js"></script>
+<script src="./nav.js"></script>
+</body></html>
