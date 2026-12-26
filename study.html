@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBT 300+ - Study</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--card:#fff;--line:#E5E7EB;--bg:#fff;--dot:#E5E7EB;--text:#111827;--mut:#64748B}
+[data-theme="dark"]{--card:#1E293B;--line:#334155;--bg:#0F172A;--dot:#1E293B;--text:#F8FAFC;--mut:#94A3B8}
+body{font-family:system-ui,sans-serif;background:var(--bg) radial-gradient(var(--dot) 1.5px,transparent 1.5px);background-size:16px 16px;color:var(--text);padding-bottom:90px;min-height:100vh}
+.wrap{max-width:440px;margin:0 auto;padding:22px 18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+h1{font-size:30px}header p{font-size:14px;color:var(--mut);margin-top:4px}
+.badge{flex:none;width:60px;height:60px;border-radius:50%;background:var(--card);box-shadow:0 4px 16px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;color:#16A34A}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{min-height:160px;border-radius:22px;padding:20px 10px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;text-decoration:none;color:var(--text);background:linear-gradient(145deg,color-mix(in srgb,var(--c) 9%,var(--card)),color-mix(in srgb,var(--c) 18%,var(--card)));transition:transform .15s}
+.card:active{transform:scale(.96)}
+.card b{font-size:15px;line-height:1.35}
+.card small{display:block;font-size:11px;color:var(--mut);margin-top:3px}
+.ic{width:56px;height:56px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bottom svg{width:22px;height:22px}
+</style>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("cbt_theme")||"light")}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Study</h1><p>Get everything you need to ace your exams</p></div><div class="badge"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1zv14"/></svg></div></header>
+<div class="grid" id="grid"></div>
+</div>
+<div class="bottom"></div>
+<script>
+// title, note, colour, link (empty = coming soon), icon
+var items=[
+["Practice<br>Questions","By subject","#16A34A","./test.html","M12 7v6l3 2M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9 2h6"],
+["My<br>Library","Premium","#2563EB","./library.html","M4 4h4v16H4zM10 4h4v16h-4zM16 5l4-1 1 15-4 1z"],
+["Lesson<br>Notes","","#E11D48","","M6 3h9l4 4v14H6zM9 11h7M9 15h7"],
+["Exam<br>Syllabus","","#0891B2","","M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"],
+["Novel<br>Summaries","","#9333EA","","M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12"],
+["Video<br>Lessons","","#EA580C","","M3 6h18v12H3zM10 9l5 3-5 3z"]];
+var premium=false;try{premium=localStorage.getItem("cbt_premium")==="1"}catch(e){}
+document.getElementById("grid").innerHTML=items.map(function(i){
+var link=i[3]==="./library.html"&&!premium?"./pay.html":i[3],tag=link?"a":"div";
+return "<"+tag+' class="card" style="--c:'+i[2]+'"'+(link?' href="'+link+'"':"")+"><div><b>"+i[0]+"</b><small>"+(i[1]||"Coming soon")+'</small></div><span class="ic"><svg viewBox="0 0 24 24"><path d="'+i[4]+'"/></svg></span></'+tag+">"}).join("");
+</script>
+<script src="./nav.js"></script>
+<script type="module" src="./auth-guard.js"></script>
+</body>
+</html>
