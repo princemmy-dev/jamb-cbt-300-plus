@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CBT 300+ - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}svg{pointer-events:none}:root{--bg:#F6F8F7;--card:#fff;--text:#111827;--mut:#6B7280;--line:#EEF1EF;--green:#16A34A;--dark:#064E3B}[data-theme="dark"]{--bg:#0F172A;--card:#1E293B;--text:#F8FAFC;--mut:#94A3B8;--line:#334155}
+body{font-family:'Inter',system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:88px;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.wrap>*{animation:slideUp .45s ease both}.wrap>*:nth-child(2){animation-delay:.05s}.wrap>*:nth-child(3){animation-delay:.1s}.wrap>*:nth-child(4){animation-delay:.15s}.wrap>*:nth-child(5){animation-delay:.2s}.wrap>*:nth-child(6){animation-delay:.25s}
+header{background:var(--card);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+header img{height:38px;width:auto}.h-right{display:flex;gap:8px;align-items:center}
+.bell{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;transition:.2s;text-decoration:none}.bell:active{transform:scale(.92)}.bell i{position:absolute;top:7px;right:8px;width:8px;height:8px;background:#22C55E;border-radius:99px}
+.user{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:#DCFCE7;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;position:relative;transition:.2s;text-decoration:none;overflow:hidden}.user:active{transform:scale(.92)}.user img{width:100%;height:100%;object-fit:cover}.user span{position:absolute;bottom:-2px;right:-2px;width:14px;height:14px;border-radius:99px;background:#064E3B;color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;z-index:2}
+.wrap{max-width:380px;margin:0 auto;padding:12px 14px}
+.greet{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.hero{background:#064E3B;border-radius:16px;padding:18px;color:#fff;position:relative;overflow:hidden;cursor:pointer}.hero small{color:#A3E635;font-size:12px;letter-spacing:.02em}.hero h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:8px 0 6px}.hero h1 span{color:#A3E635}.hero p{font-size:13px;opacity:.9}.hero .cap{position:absolute;right:8px;bottom:20px;opacity:.35}
+.lead{margin-top:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:center;font-size:12px}.lead b{color:#fff}.lead span{color:#A3E635;font-weight:700}
+.btn-lime{margin-top:14px;background:#A3E635;color:#064E3B;border:0;padding:11px 16px;border-radius:10px;font-weight:800;font-size:13px;display:inline-flex;gap:8px;align-items:center;cursor:pointer;transition:.2s}.btn-lime:active{transform:scale(.97)}
+.dots{display:flex;justify-content:center;gap:5px;margin:10px 0}.dot{width:6px;height:6px;border-radius:99px;background:#D1D5DB;transition:.3s}.dot.on{width:18px;background:#16A34A}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;transition:.2s}.mode:active{transform:scale(.97)}.mode.blue{background:#EFF6FF}.mode.green{background:#F0FDF4}.mode-top{display:flex;gap:9px;align-items:center}.mode .ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.mode.blue .ic{background:#DBEAFE}.mode.green .ic{background:#DCFCE7}.mode b{font-size:13px}.mode small{font-size:11px;color:var(--mut)}.mode h4{font-size:14px;margin:10px 0 2px}.mode p{font-size:11px;color:var(--mut)}.mode .go{margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:12px;color:#2563EB}.mode.green .go{color:#16A34A}
+.subhead{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px}.subhead h3{font-size:15px}.subhead a{color:#16A34A;font-weight:700;font-size:12px;text-decoration:none;cursor:pointer}
+.subj{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-behavior:smooth;scroll-snap-type:x mandatory}.subj::-webkit-scrollbar{display:none}
+.subj.expanded{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;scroll-snap-type:none}.subj.expanded .sub{flex:none;width:auto;min-width:0;padding:10px 4px}
+.sub{flex:0 0 96px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;cursor:pointer;scroll-snap-align:start;transition:.2s}.sub:active{transform:scale(.95)}.sub .thumb{width:52px;height:52px;border-radius:12px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}.sub b{font-size:12px}.sub small{font-size:11px;color:var(--mut);display:block}.sub-hidden{display:none}
+.lead-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 12px}.lead-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.lead-row:last-child{border-bottom:0}.lead-row .rank{width:22px;height:22px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}.r1{background:#FEF3C7;color:#92400E}.r2{background:#F1F5F9;color:#475569}.r3{background:#FFEDD5;color:#9A3412}.r4{background:#064E3B;color:#fff}.lead-row .av{width:28px;height:28px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;overflow:hidden}.lead-row .av img{width:100%;height:100%;object-fit:cover}.a1{background:#FEF3C7;color:#92400E}.a2{background:#E0F2FE;color:#0369A1}.a3{background:#FFE4E6;color:#9F1239}.a4{background:#064E3B;color:#fff}.lead-row b{flex:1;font-weight:600}.lead-row .pts{font-weight:800}.lead-row .pts small{color:#6B7280;font-weight:400}.lead-you{background:#F0FDF4;border-radius:8px;margin:6px 0;padding:8px 6px;border-bottom:0!important;color:#166534}.lead-you b{color:#166534}
+.ad{margin-top:8px;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:7px 10px;display:flex;align-items:center;gap:8px;cursor:pointer}.ad .tag{font-size:8px;border:1px solid #D1D5DB;border-radius:3px;padding:1px 3px;color:#6B7280}.ad span{flex:1;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ad b{font-size:11px;color:#16A34A}
+.goal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;margin-top:10px;cursor:pointer}.goal .ring{width:58px;height:58px;border-radius:99px;background:conic-gradient(#16A34A 25%,#E8ECEA 0);display:flex;align-items:center;justify-content:center;flex-shrink:0}.goal .ring div{width:44px;height:44px;background:var(--card);border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}.goal h4{font-size:13px}.goal p{font-size:11px;color:var(--mut);margin:3px 0 6px}.goal .bar{height:6px;background:#E8ECEA;border-radius:99px;overflow:hidden}.goal .bar div{height:100%;width:25%;background:#16A34A;border-radius:99px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,80px);background:#111827;color:#fff;padding:11px 16px;border-radius:999px;font-size:12px;font-weight:600;opacity:0;transition:.3s;z-index:50}.toast.show{transform:translate(-50%,0);opacity:1}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 0 8px;z-index:20}.nav{font-size:10px;text-align:center;color:#6B7280;cursor:pointer;transition:.2s;text-decoration:none}.nav.active{color:#16A34A;font-weight:700}.nav:active{transform:scale(.92)}.nav .ic{height:22px;display:flex;align-items:center;justify-content:center}
+.bottom a.nav{text-decoration:none;color:#6B7280}.bottom a.nav.active{color:#16A34A;font-weight:700}
+@media(max-width:360px){.hero h1{font-size:29px}.sub{flex-basis:88px}}
+/* profile icon or photo fills the circle; initial stays as a small badge */
+.user #headerAvatar{position:static;width:100%;height:100%;background:none;border:0;border-radius:99px;overflow:hidden}
+.user{overflow:visible}
+body:not(.premium) .pro-only,body:not(.premium) .hero .lead{display:none}
+body.premium .free-only,body.premium #adBanner{display:none}
+.locked{background:var(--card);border:1px dashed #16A34A;border-radius:14px;padding:14px;margin-top:16px;display:block;text-decoration:none;color:var(--text);font-size:13px}.locked small{display:block;color:var(--mut);margin-top:4px}
+</style>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("cbt_theme")||"light")}catch(e){}</script></head>
+<body>
+<header><img src="./logo.png" alt="CBT 300+"><div class="h-right"><a class="bell" href="./announcements.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><i></i></a><a class="user" href="./profile.html" title="My Profile"><span id="headerAvatar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span><span id="userInitial">S</span></a></div></header>
+<div class="wrap">
+<p class="greet">Lets get you to 300+ today</p>
+<div class="hero" onclick="location.href='./exam.html?subject=English'">
+<small>JAMB 2025 • CBT PRACTICE</small>
+<h1>JAMB 2025<br><span>CBT PRACTICE</span></h1>
+<p>Ready to score 300+ in JAMB</p>
+<div class="lead"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B"><path d="M6 2h12v4h4v2a5 5 0 0 1-5 5h-.5A6 6 0 0 1 13 16.9V20h4v2H7v-2h4v-3.1A6 6 0 0 1 7.5 13H7a5 5 0 0 1-5-5V6h4V2zm14 6h2a3 3 0 0 0-3-3v3h1z"/></svg><div><b>Leaderboard</b><br>Adaeze leads with <span>2840 points</span></div></div>
+<button class="btn-lime" onclick="event.stopPropagation();location.href='./exam.html?subject=English'">Start Free Practice <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<div class="cap"><svg width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"><path d="M12 4L2 8l10 4 10-4-10-4z"/><path d="M6 10v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 8v6"/></svg></div>
+</div>
+<div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot on"></span></div>
+<div class="modes">
+<div class="mode blue" onclick="location.href='./exam.html?subject=English'"><div class="mode-top"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13l2 2 4-4"/></svg></div><div><b>JAMB MODE</b><br><small>UTME</small></div></div><h4>Full CBT Practice</h4><p>120 Min</p><div class="go">Start Now <span>→</span></div></div>
+<div class="mode green" onclick="location.href='./exam.html?subject=English'"><div class="mode-top"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h8"/></svg></div><div><b>WAEC MODE</b><br><small>SSCE</small></div></div><h4>Objective Theory</h4><p>WAEC ✓</p><div class="go">Start Now <span>→</span></div></div>
+</div>
+<a class="ad free-only" href="./pay.html" style="text-decoration:none;color:inherit;margin-top:12px"><span class="tag">Ad</span><span>Unlock everything with Premium</span><b>Upgrade ›</b></a>
+<div class="subhead"><h3>Subjects</h3><a onclick="toggleSubjects()" id="subjBtn">See All ›</a></div>
+<div class="subj" id="subjRow">
+<div class="sub" onclick="location.href='./exam.html?subject=Maths'"><div class="thumb" style="background:#DBEAFE"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M4 20 10 4h2l-1 4h6M16 18l2-6 2 6M15 21h6"/><path d="M4 4l6 6M10 4l-6 6"/></svg></div><b>Maths</b></div>
+<div class="sub" onclick="location.href='./exam.html?subject=English'"><div class="thumb" style="background:#DCFCE7"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h8"/></svg></div><b>English</b></div>
+<div class="sub" onclick="location.href='./exam.html?subject=Physics'"><div class="thumb" style="background:#EDE9FE"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></div><b>Physics</b></div>
+<div class="sub" onclick="location.href='./exam.html?subject=Biology'"><div class="thumb" style="background:#DCFCE7"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2"><path d="M5 19C5 9 12 4 20 4c0 8-5 15-15 15z"/><path d="M5 19c3-5 7-8 11-9"/></svg></div><b>Biology</b></div>
+<div class="sub sub-hidden" onclick="location.href='./exam.html?subject=Chemistry'"><div class="thumb" style="background:#FFEDD5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2"><path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3L14 9V3"/></svg></div><b>Chemistry</b></div>
+<div class="sub sub-hidden" onclick="location.href='./exam.html?subject=Economics'"><div class="thumb" style="background:#FEF3C7"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><b>Economics</b></div>
+<div class="sub sub-hidden" onclick="location.href='./exam.html?subject=Government'"><div class="thumb" style="background:#FCE7F3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DB2777" stroke-width="2"><path d="M12 3l9 4H3l9-4z"/><path d="M4 7v10M20 7v10M12 11v8M2 17h20M6 21h12"/></svg></div><b>Government</b></div>
+<div class="sub sub-hidden" onclick="location.href='./exam.html?subject=CRS'"><div class="thumb" style="background:#E0E7FF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><path d="M12 2v20M5 7h14"/></svg></div><b>CRS</b></div>
+</div>
+<a class="locked free-only" href="./pay.html"><b>🔒 Premium features</b><small>Full questions, library, leaderboard rankings and no ads. Tap to upgrade.</small></a>
+<div class="subhead pro-only"><h3>Leaderboard</h3><a onclick="toggleLead()" id="leadBtn">View All ›</a></div>
+<div class="lead-card pro-only">
+<div class="lead-row"><span class="rank r1">1</span><span class="av a1">A</span><b id="lbName1">Adaeze</b><span class="pts"><span id="lbPts1">2840</span> <small>pts</small></span></div>
+<div class="lead-row"><span class="rank r2">2</span><span class="av a2">C</span><b id="lbName2">Chidi</b><span class="pts"><span id="lbPts2">2750</span> <small>pts</small></span></div>
+<div class="lead-row"><span class="rank r3">3</span><span class="av a3">F</span><b id="lbName3">Fatima</b><span class="pts"><span id="lbPts3">2680</span> <small>pts</small></span></div>
+<div class="lead-row lead-you"><span class="rank r4">4</span><span class="av a4" id="leadAvatar">Y</span><b>You</b><span class="pts"><span id="myPtsHome">0</span> <small>pts</small></span></div>
+<div id="leadMore" style="display:none"><div class="lead-row"><span class="rank r2">5</span><span class="av" style="background:#CCFBF1;color:#0F766E">E</span><b>Emeka</b><span class="pts">2300 <small>pts</small></span></div><div class="lead-row"><span class="rank r2">6</span><span class="av" style="background:#FFEDD5;color:#9A3412">T</span><b>Tunde</b><span class="pts">2100 <small>pts</small></span></div></div>
+</div>
+<div class="ad" id="adBanner" onclick="location.href='./pay.html'"><span class="tag">Ad</span><span>Go Premium to remove ads</span><b>Upgrade ›</b></div>
+<div class="goal" onclick="location.href='./exam.html?subject=English'"><div class="ring"><div>25%</div></div><div style="flex:1"><h4>Daily Practice Goal</h4><p>5 questions completed &nbsp; <b style="color:#16A34A">15 more to go</b></p><div class="bar"><div></div></div></div></div>
+</div>
+<div class="bottom">
+<a class="nav active" href="./home.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="#16A34A"><path d="M12 3l9 8h-2v10h-5v-6h-4v6H5V11H3l9-8z"/></svg></div>Home</a>
+<a class="nav" href="./leaderboard.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4c0 3 1.5 4 4 4M16 6h4c0 3-1.5 4-4 4M12 13v4M8 21h8M10 17h4v4h-4z"/></svg></div>Ranks</a>
+<a class="nav" href="./library.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></div>Library</a>
+<a class="nav" href="./pay.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18h20l-2-9-5 4L12 5 9 13 4 9l-2 9z"/></svg></div>Premium</a>
+<a class="nav" href="./profile.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>Menu</a>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
+var subjOpen=false;
+function toggleSubjects(){
+subjOpen=!subjOpen;
+document.getElementById("subjRow").classList.toggle("expanded",subjOpen);
+document.querySelectorAll("#subjRow .sub-hidden").forEach(function(el){el.style.display=subjOpen?"block":"none"});
+document.getElementById("subjBtn").textContent=subjOpen?"See Less ‹":"See All ›";
+}
+var leadOpen=false;
+function toggleLead(){leadOpen=!leadOpen;document.getElementById("leadMore").style.display=leadOpen?"block":"none";document.getElementById("leadBtn").textContent=leadOpen?"View Less ‹":"View All ›"}
+try{
+var nm=localStorage.getItem("cbt_name")||"Scholar";
+document.getElementById("userInitial").textContent=nm.charAt(0).toUpperCase();
+document.getElementById("leadAvatar").textContent=nm.charAt(0).toUpperCase();
+var av=localStorage.getItem("cbt_avatar")||null;
+if(av){document.getElementById("headerAvatar").innerHTML='<img src="'+av+'" alt="You">';document.getElementById("leadAvatar").innerHTML='<img src="'+av+'" alt="You">';}
+var myPts=parseInt(localStorage.getItem("cbt_points")||"0");document.getElementById("myPtsHome").textContent=myPts;
+try{var lb=JSON.parse(localStorage.getItem("cbt_leaderboard")||"null");if(lb&&lb.length===3){document.getElementById("lbName1").textContent=lb[0].n;document.getElementById("lbPts1").textContent=lb[0].p;document.getElementById("lbName2").textContent=lb[1].n;document.getElementById("lbPts2").textContent=lb[1].p;document.getElementById("lbName3").textContent=lb[2].n;document.getElementById("lbPts3").textContent=lb[2].p;}}catch(e){}
+if(localStorage.getItem("cbt_premium")==="1"){var a=document.getElementById("adBanner");if(a)a.style.display="none"}
+var dots=document.querySelectorAll(".dot");var di=3;setInterval(function(){dots.forEach(function(d){d.classList.remove("on")});di=(di+1)%4;dots[di].classList.add("on")},3000);
+}catch(e){}
+</script><script type="module" src="./auth-guard.js"></script>
+<script>
+// Free users who tap Ranks or Library go to the upgrade page
+(function(){
+var premium=false;try{premium=localStorage.getItem("cbt_premium")==="1"}catch(e){}
+document.body.classList.toggle("premium",premium);
+if(!premium)document.querySelectorAll('a[href="./leaderboard.html"],a[href="./library.html"]').forEach(function(a){a.href="./pay.html"});
+})();
+</script>
+</body></html>
