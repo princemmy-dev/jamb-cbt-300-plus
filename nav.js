@@ -1,0 +1,20 @@
+// One menu for every page: bottom bar on phones, left side menu on tablet and PC
+(function(){
+var bar=document.querySelector(".bottom");if(!bar)return;
+var premium=false;try{premium=localStorage.getItem("cbt_premium")==="1"}catch(e){}
+var items=[["home","Home","M3 11l9-8 9 8M5 10v11h14V10"],["study","Study","M4 5h7v15H4zM13 5h7v15h-7z"],["test","Test","M9 6h11M9 12h11M9 18h11M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"],["leaderboard","Ranks","M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 21h8M10 17h4"],["profile","Menu","M4 6h16M4 12h16M4 18h16"]];
+var page=location.pathname.split("/").pop().replace(".html","");
+var under={exam:"test",library:"study",pay:"profile",announcements:"profile"};page=under[page]||page;
+bar.innerHTML='<button class="nv-toggle" aria-label="Open menu">☰</button>'+items.map(function(i){
+var to=i[0]==="leaderboard"&&!premium?"pay":i[0];
+return '<a class="nv'+(page===i[0]?" on":"")+'" href="./'+to+'.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+i[2]+'"/></svg><span>'+i[1]+'</span></a>'}).join("");
+var st=document.createElement("style");
+st.textContent=".bottom{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:7px 0 8px;background:var(--card,#fff);border-top:1px solid var(--line,#eee);z-index:30}"
++".nv{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#6B7280;text-decoration:none}.nv svg{pointer-events:none}.nv.on{color:#16A34A;font-weight:700}.nv-toggle{display:none}"
++"@media(min-width:768px){body{padding-left:76px!important;padding-bottom:0!important}.wrap{max-width:760px!important}"
++".bottom{top:0;right:auto;width:76px;flex-direction:column;justify-content:flex-start;gap:8px;padding:12px 8px;border-top:0;border-right:1px solid var(--line,#eee);transition:width .25s ease}"
++".nv{padding:10px 6px;border-radius:10px}.nv:hover,.nv.on{background:rgba(22,163,74,.1)}.nv-toggle{display:block;background:none;border:0;font-size:22px;cursor:pointer;color:inherit;padding:6px}"
++".bottom.open{width:25vw;box-shadow:8px 0 24px rgba(0,0,0,.12)}.bottom.open .nv{flex-direction:row;gap:12px;font-size:15px;padding:12px}}";
+document.head.appendChild(st);
+bar.querySelector(".nv-toggle").onclick=function(){bar.classList.toggle("open")};
+})();
