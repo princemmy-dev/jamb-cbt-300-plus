@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#064E3B">
+<title>CBT 300+</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:radial-gradient(circle at 50% 38%,#0B7A45,#064E3B 65%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden}
+.logoWrap{width:128px;height:128px;background:#fff;border-radius:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px rgba(0,0,0,.25);animation:pop .7s ease-out both}
+/* shows only the cap from logo.png */
+.cap{width:92px;height:48px;background:url("./logo.png") -73px -66px / 241px 241px no-repeat}
+h1{font-size:40px;font-weight:900;letter-spacing:-.02em;margin-top:22px;animation:fadeUp .6s .3s both}
+h1 span{color:#A3E635}
+.tag{font-size:13px;font-weight:600;opacity:.9;margin-top:8px;letter-spacing:.06em;animation:fadeUp .6s .5s both}
+.barWrap{width:180px;height:5px;background:rgba(255,255,255,.2);border-radius:99px;margin-top:40px;overflow:hidden}
+.bar{height:100%;width:0;background:#A3E635;animation:load 2.2s .3s ease forwards}
+.loadText{font-size:12px;opacity:.75;margin-top:12px}
+.foot{position:absolute;bottom:18px;font-size:11px;opacity:.6}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes load{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.logoWrap,h1,.tag{animation:none}}
+</style>
+</head>
+<body>
+<div class="logoWrap"><div class="cap" role="img" aria-label="Graduation cap"></div></div>
+<h1>CBT <span>300+</span></h1>
+<p class="tag">SCORE 300+ FASTER • JAMB + WAEC</p>
+<div class="barWrap"><div class="bar"></div></div>
+<p class="loadText" id="loadText">Loading your practice...</p>
+<p class="foot">CBT 300+ • Prince Ogwiji • v1.0</p>
+<script>
+var texts=["Loading your practice...","Preparing questions...","Almost ready..."];
+var i=0;
+var iv=setInterval(function(){i++;if(i<texts.length)document.getElementById("loadText").textContent=texts[i]},700);
+setTimeout(function(){
+  clearInterval(iv);
+  var next="./login.html";
+  try{
+    if(localStorage.getItem("cbt_logged_in")==="1"||localStorage.getItem("cbt_name"))next="./home.html";
+  }catch(e){}
+  location.replace(next);
+},2600);
+</script>
+</body>
+</html>
