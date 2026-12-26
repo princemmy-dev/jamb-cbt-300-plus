@@ -98,4 +98,5 @@ try{var lb=JSON.parse(localStorage.getItem("cbt_leaderboard")||"null");if(lb&&lb
 if(localStorage.getItem("cbt_premium")==="1"){var a=document.getElementById("adBanner");if(a)a.style.display="none"}
 var dots=document.querySelectorAll(".dot");var di=3;setInterval(function(){dots.forEach(function(d){d.classList.remove("on")});di=(di+1)%4;dots[di].classList.add("on")},3000);
 }catch(e){}
-</script></body></html>
+</script><script type="module" src="./auth-guard.js"></script>
+</body></html>
