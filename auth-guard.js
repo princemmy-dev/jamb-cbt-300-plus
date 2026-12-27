@@ -81,3 +81,30 @@ async function banners(){
 
 // faster repeat visits
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+
+// Profile photo: kept in the database so it survives reloads, logout and new devices
+const isPhoto=p=>typeof p==="string"&&p.startsWith("data:image/jpeg;base64,");
+const readPhoto=()=>{try{return localStorage.getItem("cbt_avatar")}catch(e){return null}};
+function paintPhoto(p){
+  if(!isPhoto(p))return;
+  ["headerAvatar","bigAvatar","leadAvatar"].forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    const img=new Image();img.src=p;img.alt="You";img.style.cssText="width:100%;height:100%;object-fit:cover;border-radius:50%";
+    if(id==="headerAvatar")el.style.cssText="position:static;width:100%;height:100%;background:none;border:0;padding:0";
+    el.replaceChildren(img);
+  });
+}
+paintPhoto(readPhoto());
+onAuthStateChanged(auth,async user=>{
+  if(!user)return;
+  const ref=doc(db,"users",user.uid),save=p=>setDoc(ref,{photo:p},{merge:true}).catch(()=>{});
+  document.getElementById("photoInput")?.addEventListener("change",()=>setTimeout(()=>{const p=readPhoto();if(isPhoto(p)){save(p);paintPhoto(p)}},1500));
+  const remove=window.removePhoto;
+  if(remove)window.removePhoto=()=>{remove();save("")};
+  try{
+    const cloud=(await getDoc(ref)).data()?.photo,local=readPhoto();
+    if(isPhoto(cloud)){localStorage.setItem("cbt_avatar",cloud);paintPhoto(cloud)}
+    else if(cloud===""){localStorage.removeItem("cbt_avatar")}
+    else if(isPhoto(local))save(local);
+  }catch(e){}
+});

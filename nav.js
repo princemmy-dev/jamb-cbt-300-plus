@@ -4,7 +4,7 @@ var bar=document.querySelector(".bottom");if(!bar)return;
 var premium=false;try{premium=localStorage.getItem("cbt_premium")==="1"}catch(e){}
 var items=[["home","Home","M3 11l9-8 9 8M5 10v11h14V10"],["study","Study","M4 5h7v15H4zM13 5h7v15h-7z"],["test","Test","M9 6h11M9 12h11M9 18h11M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"],["leaderboard","Ranks","M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 21h8M10 17h4"],["profile","Menu","M4 6h16M4 12h16M4 18h16"]];
 var page=location.pathname.split("/").pop().replace(".html","");
-var under={exam:"test",library:"study",pay:"profile",announcements:"profile"};page=under[page]||page;
+var under={exam:"test",library:"study",pay:"none",announcements:"profile"};page=under[page]||page;
 bar.innerHTML='<button class="nv-toggle" aria-label="Open menu">☰</button>'+items.map(function(i){
 var to=i[0]==="leaderboard"&&!premium?"pay":i[0];
 return '<a class="nv'+(page===i[0]?" on":"")+'" href="./'+to+'.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+i[2]+'"/></svg><span>'+i[1]+'</span></a>'}).join("");
