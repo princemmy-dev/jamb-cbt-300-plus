@@ -9,7 +9,8 @@ bar.innerHTML='<button class="nv-toggle" aria-label="Open menu">☰</button>'+it
 var to=i[0]==="leaderboard"&&!premium?"pay":i[0];
 return '<a class="nv'+(page===i[0]?" on":"")+'" href="./'+to+'.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+i[2]+'"/></svg><span>'+i[1]+'</span></a>'}).join("");
 var st=document.createElement("style");
-st.textContent=".bottom{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:7px 0 8px;background:var(--card,#fff);border-top:1px solid var(--line,#eee);z-index:30}"
+st.textContent="@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.15s}html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}"
++".bottom{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:7px 0 8px;background:var(--card,#fff);border-top:1px solid var(--line,#eee);z-index:30}"
 +".nv{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#6B7280;text-decoration:none}.nv svg{pointer-events:none}.nv.on{color:#16A34A;font-weight:700}.nv-toggle{display:none}"
 +"@media(min-width:768px){body{padding-left:76px!important;padding-bottom:0!important}.wrap{max-width:760px!important}"
 +".bottom{top:0;right:auto;width:76px;flex-direction:column;justify-content:flex-start;gap:8px;padding:12px 8px;border-top:0;border-right:1px solid var(--line,#eee);transition:width .25s ease}"

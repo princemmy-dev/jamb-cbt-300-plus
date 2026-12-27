@@ -1,6 +1,8 @@
 // Keeps a copy of app files on the phone so pages open fast; updates in the background
-const NAME="cbt-v1";
-self.addEventListener("install",()=>self.skipWaiting());
+const NAME="cbt-v2";
+const PAGES=["home","study","test","exam","leaderboard","profile","library","pay","announcements","login"].map(p=>"./"+p+".html").concat("./nav.js","./auth-guard.js","./logo.png");
+// save the main screens right away
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(NAME).then(c=>Promise.allSettled(PAGES.map(p=>c.add(p)))))});
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{
   const r=e.request,u=new URL(r.url);
