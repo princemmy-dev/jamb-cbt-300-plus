@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CBT 300+ - Home</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="theme-color" content="#064E3B"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CBT 300+ - Home</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box;margin:0;padding:0}svg{pointer-events:none}:root{--bg:#F6F8F7;--card:#fff;--text:#111827;--mut:#6B7280;--line:#EEF1EF;--green:#16A34A;--dark:#064E3B}[data-theme="dark"]{--bg:#0F172A;--card:#1E293B;--text:#F8FAFC;--mut:#94A3B8;--line:#334155}
 body{font-family:'Inter',system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:88px;animation:fadeIn .4s ease}
@@ -129,7 +129,7 @@ if(!premium)document.querySelectorAll('a[href="./leaderboard.html"],a[href="./li
 var box=document.getElementById("slides"),dots=document.querySelectorAll(".dot"),timer;
 function now(){return Math.round(box.scrollLeft/(box.clientWidth+10))}
 function go(n){box.scrollTo({left:n*(box.clientWidth+10),behavior:"smooth"})}
-function start(){clearInterval(timer);timer=setInterval(function(){go((now()+1)%dots.length)},4000)}
+function start(){clearInterval(timer);timer=setInterval(function(){go((now()+1)%Math.max(1,box.children.length))},4000)}
 box.addEventListener("scroll",function(){var n=now();dots.forEach(function(d,i){d.classList.toggle("on",i===n)})});
 dots.forEach(function(d,i){d.onclick=function(){go(i);start()}});
 box.addEventListener("touchstart",function(){clearInterval(timer)},{passive:true});

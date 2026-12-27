@@ -1,16 +1,27 @@
 // Splits pasted, Word or CSV text into separate questions
 export function parseText(text){
-  const list=[];let q=null;
-  const start=t=>{q={q:t,o:[],a:-1};list.push(q)};
-  for(const line of text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean)){
-    let m;
-    if(m=line.match(/^(?:ans|answer)\s*[:.\-]\s*\(?([A-E])\b/i)){if(q)q.a=m[1].toUpperCase().charCodeAt(0)-65}
-    else if(q&&(m=line.match(/^\(?([A-Ea-e])[.)]\s*(.+)$/))) q.o.push(m[2]);
-    else if(m=line.match(/^(?:Q(?:uestion)?\s*)?\d{1,3}\s*[.)]\s*(.+)$/i)) start(m[1]);
-    else if(!q||q.o.length||q.a>-1) start(line);
-    else q.q+=" "+line;
+  const list=[];let q=null,keyMode=false;
+  const num=c=>c.toUpperCase().charCodeAt(0)-65;
+  const flush=()=>{if(q&&q.extra.length){if(!q.o.length&&q.a>-1&&q.extra.length>=2)q.o=q.extra;else q.q+=" "+q.extra.join(" ");q.extra=[]}};
+  const start=(t,n)=>{flush();q={q:t,o:[],a:-1,n,extra:[]};list.push(q)};
+  const option=t=>{if(/\*\s*$/.test(t)){q.a=q.o.length;t=t.replace(/\s*\*\s*$/,"")}q.o.push(t)};
+  const lines=[];
+  for(const raw of text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean)){
+    // several options on one line: A. x  B. y  C. z
+    if(/(^|\s)\(?A[.)]\s.*\s\(?B[.)]\s/i.test(raw))lines.push(...raw.split(/\s+(?=\(?[A-Ea-e][.)]\s)/));else lines.push(raw);
   }
-  return list;
+  for(const line of lines){
+    let m;
+    if(/^(answers?|answer key|marking (scheme|guide))\s*:?$/i.test(line)){flush();keyMode=true;continue}
+    if(keyMode){for(const k of line.matchAll(/(\d{1,3})\s*[.):\-]?\s*\(?([A-E])\b/gi)){const t=list.find(x=>x.n===+k[1])||list[+k[1]-1];if(t)t.a=num(k[2])}continue}
+    if(m=line.match(/^(?:correct\s+)?(?:ans|answer)\s*[:.\-]\s*\(?([A-E])\b/i)){if(q){q.a=num(m[1]);flush()}}
+    else if(q&&(m=line.match(/^\(?([A-Ea-e])[.)]\s*(.+)$/))){flush();option(m[2])}
+    else if(m=line.match(/^(?:Q(?:uestion)?\s*)?(\d{1,3})\s*[.)]\s*(.+)$/i))start(m[2],+m[1]);
+    else if(!q||q.o.length||q.a>-1)start(line);
+    else q.extra.push(line);
+  }
+  flush();
+  return list.map(({q,o,a})=>({q,o,a}));
 }
 // Columns: Question, A, B, C, D, Answer
 export function parseCSV(text){

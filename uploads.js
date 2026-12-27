@@ -12,13 +12,16 @@ export function uploads({db,fs,esc,box,logged,getMe,$}){
   const select=(id,opts)=>'<select id="'+id+'">'+opts.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>').join("")+'</select>';
 
   async function render(){
-    let h='<div class="pills">'+["Questions","Books","Syllabus","Lesson notes","Videos"].map(k=>'<button data-up="kind" class="'+(k===kind?"on":"")+'">'+k+'</button>').join("")+'</div>';
+    let h='<div class="pills">'+["Questions","Banners","Books","Syllabus","Lesson notes","Videos"].map(k=>'<button data-up="kind" class="'+(k===kind?"on":"")+'">'+k+'</button>').join("")+'</div>';
     if(kind==="Questions"){
       const extra=(await list("subjects")).map(d=>d.data().name);
       const subs=[...new Set(["English","Maths","Physics","Chemistry","Biology","Economics","Government","CRS",...extra])].map(s=>[s,s]);
       h+=select("ex",[["JAMB","JAMB"],["WAEC","WAEC"]])+select("sub",subs)+input("ns","New subject name")+btn("subject","Add subject")
        +'<input type="file" id="file" accept=".txt,.csv,.docx">'+area("raw","Or paste questions here")+btn("split","Split into questions")+'<div id="preview"></div>';
       h+=(await list("questions")).map(d=>item("questions",d,d.data().exam+" · "+d.data().subject,d.data().items.length+" questions")).join("");
+    }else if(kind==="Banners"){
+      h+=box('<h3>New homepage banner</h3>Picture, best at 1200 × 600<input type="file" id="pic" accept="image/*">Opens<select id="link"><option value="./announcements.html">Announcements</option><option value="./test.html">Test</option><option value="./study.html">Study</option><option value="./pay.html">Premium</option></select>'+btn("banner","Publish banner"));
+      h+=(await list("banners")).map(d=>box('<img src="'+esc(d.data().image)+'" style="width:100%;border-radius:10px" alt="Banner"><button class="btn red" data-up="remove" data-col="banners" data-id="'+esc(d.id)+'">Remove</button>')).join("");
     }else if(kind==="Books"){
       const books=await list("books"),chs=await list("chapters");
       h+=box('<h3>New book</h3>'+input("bt","Book title")+'Cover picture<input type="file" id="cover" accept="image/*">'+btn("book","Add book"));
@@ -41,6 +44,8 @@ export function uploads({db,fs,esc,box,logged,getMe,$}){
   const need=(...v)=>{if(v.some(x=>!x))throw new Error("Fill in every field")};
   const shrink=file=>new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=300;c.height=Math.min(450,300*img.height/img.width);c.getContext("2d").drawImage(img,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.75))};img.onerror=()=>no(new Error("Could not read that picture"));img.src=URL.createObjectURL(file)});
 
+  // crops to 2:1 and shrinks so it fits in the free database
+  const wide=file=>new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=1200;c.height=600;const k=Math.max(1200/img.width,600/img.height);c.getContext("2d").drawImage(img,(1200-img.width*k)/2,(600-img.height*k)/2,img.width*k,img.height*k);ok(c.toDataURL("image/jpeg",.8))};img.onerror=()=>no(new Error("Could not read that picture"));img.src=URL.createObjectURL(file)});
   async function click(b,refresh){
     const act=b.dataset.up;
     if(act==="kind"){kind=b.textContent;draft=[];return refresh()}
@@ -54,6 +59,7 @@ export function uploads({db,fs,esc,box,logged,getMe,$}){
     }
     if(act==="savequestions"){if(JSON.stringify(draft).length>900000)throw new Error("Too many at once. Upload in smaller parts.");
       await save("questions",{exam:val("ex"),subject:val("sub"),items:draft},"uploaded "+draft.length+" "+val("sub")+" questions");draft=[]}
+    if(act==="banner"){const f=$("pic").files[0];need(f);await save("banners",{image:await wide(f),link:val("link")},"published a banner")}
     if(act==="subject"){need(val("ns"));await save("subjects",{name:val("ns")},"added subject "+val("ns"))}
     if(act==="book"){const f=$("cover").files[0];need(val("bt"),f);await save("books",{title:val("bt"),cover:await shrink(f)},"added book "+val("bt"))}
     if(act==="chapter"){need(val("ct"),val("cb"));await save("chapters",{bookId:val("bk"),title:val("ct"),body:val("cb")},"added chapter "+val("ct"))}

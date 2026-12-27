@@ -24,6 +24,7 @@ onAuthStateChanged(auth,user=>{
     localStorage.setItem("cbt_name",user.displayName||user.email.split("@")[0]);
     localStorage.setItem("cbt_email",user.email);
     premiumAndCodes(user);
+    banners();
     // shows this student on the admin page
     if(!window.beat)window.beat=setInterval(()=>setDoc(doc(db,"users",user.uid),{lastSeen:serverTimestamp()},{merge:true}).catch(()=>{}),240000);
     setDoc(doc(db,"users",user.uid),{name:user.displayName||"",email:user.email,points:+localStorage.getItem("cbt_points")||0,questions:+localStorage.getItem("cbt_qdone")||0,lastSeen:serverTimestamp()},{merge:true}).catch(()=>{});
@@ -67,3 +68,13 @@ window.unlockPremium=async()=>{
     setPremium(true);say("Premium unlocked");setTimeout(()=>location.href="./home.html",1200);
   }catch(e){say("That code is not valid for this account, or was already used")}
 };
+
+// Banners published in Admin replace the built-in homepage slides
+async function banners(){
+  const box=document.getElementById("slides");if(!box)return;
+  let items=[];
+  try{items=(await getDocs(collection(db,"banners"))).docs.map(d=>d.data()).filter(b=>!b.hidden&&b.image.startsWith("data:image/jpeg;base64,")).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0))}catch(e){return}
+  if(!items.length)return;
+  box.replaceChildren(...items.map(b=>{const a=document.createElement("a"),img=document.createElement("img");a.className="hero";a.href=b.link;a.style.padding="0";img.src=b.image;img.alt="Announcement";img.style.cssText="width:100%;aspect-ratio:2/1;object-fit:cover;display:block";a.append(img);return a}));
+  document.querySelectorAll(".dot").forEach((d,i)=>d.style.display=i<items.length&&items.length>1?"":"none");
+}
