@@ -1,0 +1,16 @@
+// Keeps a copy of app files on the phone so pages open fast; updates in the background
+const NAME="cbt-v1";
+self.addEventListener("install",()=>self.skipWaiting());
+self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
+self.addEventListener("fetch",e=>{
+  const r=e.request,u=new URL(r.url);
+  const ours=u.origin===location.origin||u.href.startsWith("https://www.gstatic.com/firebasejs/")||u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com";
+  if(r.method!=="GET"||!ours)return;
+  const page=r.mode==="navigate"; // exam links differ only after "?"
+  e.respondWith(caches.open(NAME).then(async cache=>{
+    const saved=await cache.match(r,{ignoreSearch:page});
+    const fresh=fetch(r).then(res=>{if(res.ok||res.type==="opaque")cache.put(page?u.origin+u.pathname:r,res.clone());return res});
+    if(saved){e.waitUntil(fresh.catch(()=>{}));return saved}
+    return fresh;
+  }));
+});

@@ -78,3 +78,6 @@ async function banners(){
   box.replaceChildren(...items.map(b=>{const a=document.createElement("a"),img=document.createElement("img");a.className="hero";a.href=b.link;a.style.padding="0";img.src=b.image;img.alt="Announcement";img.style.cssText="width:100%;aspect-ratio:2/1;object-fit:cover;display:block";a.append(img);return a}));
   document.querySelectorAll(".dot").forEach((d,i)=>d.style.display=i<items.length&&items.length>1?"":"none");
 }
+
+// faster repeat visits
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});

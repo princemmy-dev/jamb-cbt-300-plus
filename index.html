@@ -16,7 +16,7 @@ h1{font-size:40px;font-weight:900;letter-spacing:-.02em;margin-top:22px;animatio
 h1 span{color:#A3E635}
 .tag{font-size:13px;font-weight:600;opacity:.9;margin-top:8px;letter-spacing:.06em;animation:fadeUp .6s .5s both}
 .barWrap{width:180px;height:5px;background:rgba(255,255,255,.2);border-radius:99px;margin-top:40px;overflow:hidden}
-.bar{height:100%;width:0;background:#A3E635;animation:load 2.2s .3s ease forwards}
+.bar{height:100%;width:0;background:#A3E635;animation:load 1s .1s ease forwards}
 .loadText{font-size:12px;opacity:.75;margin-top:12px}
 .foot{position:absolute;bottom:18px;font-size:11px;opacity:.6}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
@@ -43,7 +43,8 @@ setTimeout(function(){
     if(localStorage.getItem("cbt_logged_in")==="1"||localStorage.getItem("cbt_name"))next="./home.html";
   }catch(e){}
   location.replace(next);
-},2600);
+},1200);
 </script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");</script>
 </body>
 </html>
