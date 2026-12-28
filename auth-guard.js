@@ -1,6 +1,6 @@
 // Sends visitors who are not signed in to the login page, and handles logout
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,setDoc,getDoc,getDocs,collection,query,where,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,setDoc,getDoc,getDocs,collection,query,where,orderBy,limit,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const app=initializeApp({
@@ -27,6 +27,7 @@ onAuthStateChanged(auth,user=>{
     banners();
     examContent(user);
     videos();
+    import("./live.js").then(m=>m.default({db,user,fs:{collection,doc,getDoc,getDocs,setDoc,query,orderBy,limit}})).catch(()=>{});
     helpDesk(user);
     // shows this student on the admin page
     if(!window.beat)window.beat=setInterval(()=>setDoc(doc(db,"users",user.uid),{lastSeen:serverTimestamp()},{merge:true}).catch(()=>{}),240000);

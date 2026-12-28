@@ -44,14 +44,13 @@ body.premium .free-only,body.premium #adBanner{display:none}
 <div>
 <div class="slides" id="slides">
 <div class="hero" onclick="location.href='./exam.html?subject=English'">
-<small>JAMB 2025 • CBT PRACTICE</small>
-<h1>JAMB 2025<br><span>CBT PRACTICE</span></h1>
+<small>JAMB 2027 • CBT PRACTICE</small>
+<h1>JAMB 2027<br><span>CBT PRACTICE</span></h1>
 <p>Ready to score 300+ in JAMB</p>
-<div class="lead"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B"><path d="M6 2h12v4h4v2a5 5 0 0 1-5 5h-.5A6 6 0 0 1 13 16.9V20h4v2H7v-2h4v-3.1A6 6 0 0 1 7.5 13H7a5 5 0 0 1-5-5V6h4V2zm14 6h2a3 3 0 0 0-3-3v3h1z"/></svg><div><b>Leaderboard</b><br>Adaeze leads with <span>2840 points</span></div></div>
 <button class="btn-lime" onclick="event.stopPropagation();location.href='./exam.html?subject=English'">Start Free Practice <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <div class="cap"><svg width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"><path d="M12 4L2 8l10 4 10-4-10-4z"/><path d="M6 10v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 8v6"/></svg></div>
 </div>
-<div class="hero" onclick="location.href='./exam.html?subject=English'"><small>NEW</small><h1>JAMB Mock<br><span>is Live</span></h1><p>New 120-min UTME mock added. Try it now.</p></div>
+<div class="hero" onclick="location.href='./test.html'"><small>PRACTICE</small><h1>Set up<br><span>your test</span></h1><p>Choose your subjects and time.</p></div>
 <div class="hero" onclick="location.href='./announcements.html'"><small>ANNOUNCEMENTS</small><h1>Stay<br><span>Updated</span></h1><p>Tap to see all announcements.</p></div>
 </div>
 <div class="dots"><button class="dot on" aria-label="Slide 1"></button><button class="dot" aria-label="Slide 2"></button><button class="dot" aria-label="Slide 3"></button></div>
@@ -73,16 +72,12 @@ body.premium .free-only,body.premium #adBanner{display:none}
 <div class="sub sub-hidden" onclick="location.href='./exam.html?subject=CRS'"><div class="thumb" style="background:#E0E7FF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><path d="M12 2v20M5 7h14"/></svg></div><b>CRS</b></div>
 </div>
 <a class="locked free-only" href="./pay.html"><b>🔒 Premium features</b><small>Full questions, library, leaderboard rankings and no ads. Tap to upgrade.</small></a>
-<div class="subhead pro-only"><h3>Leaderboard</h3><a onclick="toggleLead()" id="leadBtn">View All ›</a></div>
+<div class="subhead pro-only"><h3>Leaderboard</h3><a href="./leaderboard.html">View All ›</a></div>
 <div class="lead-card pro-only">
-<div class="lead-row"><span class="rank r1">1</span><span class="av a1">A</span><b id="lbName1">Adaeze</b><span class="pts"><span id="lbPts1">2840</span> <small>pts</small></span></div>
-<div class="lead-row"><span class="rank r2">2</span><span class="av a2">C</span><b id="lbName2">Chidi</b><span class="pts"><span id="lbPts2">2750</span> <small>pts</small></span></div>
-<div class="lead-row"><span class="rank r3">3</span><span class="av a3">F</span><b id="lbName3">Fatima</b><span class="pts"><span id="lbPts3">2680</span> <small>pts</small></span></div>
-<div class="lead-row lead-you"><span class="rank r4">4</span><span class="av a4" id="leadAvatar">Y</span><b>You</b><span class="pts"><span id="myPtsHome">0</span> <small>pts</small></span></div>
-<div id="leadMore" style="display:none"><div class="lead-row"><span class="rank r2">5</span><span class="av" style="background:#CCFBF1;color:#0F766E">E</span><b>Emeka</b><span class="pts">2300 <small>pts</small></span></div><div class="lead-row"><span class="rank r2">6</span><span class="av" style="background:#FFEDD5;color:#9A3412">T</span><b>Tunde</b><span class="pts">2100 <small>pts</small></span></div></div>
+<div id="ranks" data-top="5"></div>
 </div>
 <div class="ad" id="adBanner" onclick="location.href='./pay.html'"><span class="tag">Ad</span><span>Go Premium to remove ads</span><b>Upgrade ›</b></div>
-<div class="goal" onclick="location.href='./exam.html?subject=English'"><div class="ring"><div>25%</div></div><div style="flex:1"><h4>Daily Practice Goal</h4><p>5 questions completed &nbsp; <b style="color:#16A34A">15 more to go</b></p><div class="bar"><div></div></div></div></div>
+<div class="goal" id="goalBox" onclick="location.href='./test.html'"></div>
 </div>
 <div class="bottom">
 <a class="nav active" href="./home.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="#16A34A"><path d="M12 3l9 8h-2v10h-5v-6h-4v6H5V11H3l9-8z"/></svg></div>Home</a>
@@ -106,11 +101,8 @@ function toggleLead(){leadOpen=!leadOpen;document.getElementById("leadMore").sty
 try{
 var nm=localStorage.getItem("cbt_name")||"Scholar";
 document.getElementById("userInitial").textContent=nm.charAt(0).toUpperCase();
-document.getElementById("leadAvatar").textContent=nm.charAt(0).toUpperCase();
 var av=localStorage.getItem("cbt_avatar")||null;
-if(av){document.getElementById("headerAvatar").innerHTML='<img src="'+av+'" alt="You">';document.getElementById("leadAvatar").innerHTML='<img src="'+av+'" alt="You">';}
-var myPts=parseInt(localStorage.getItem("cbt_points")||"0");document.getElementById("myPtsHome").textContent=myPts;
-try{var lb=JSON.parse(localStorage.getItem("cbt_leaderboard")||"null");if(lb&&lb.length===3){document.getElementById("lbName1").textContent=lb[0].n;document.getElementById("lbPts1").textContent=lb[0].p;document.getElementById("lbName2").textContent=lb[1].n;document.getElementById("lbPts2").textContent=lb[1].p;document.getElementById("lbName3").textContent=lb[2].n;document.getElementById("lbPts3").textContent=lb[2].p;}}catch(e){}
+if(av){document.getElementById("headerAvatar").innerHTML='<img src="'+av+'" alt="You">';}
 if(localStorage.getItem("cbt_premium")==="1"){var a=document.getElementById("adBanner");if(a)a.style.display="none"}
 
 }catch(e){}

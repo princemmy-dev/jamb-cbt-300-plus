@@ -24,18 +24,7 @@ header img{height:38px;width:auto}.h-right{display:flex;gap:8px;align-items:cent
 <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("cbt_theme")||"light")}catch(e){}</script></head>
 <body>
 <header><img src="./logo.png" alt="CBT 300+"><div class="h-right"><div class="bell" onclick="location.href='./announcements.html'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><i></i></div><div class="user" onclick="location.href='./profile.html'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg><span id="userInitial">S</span></div></div></header>
-<div class="wrap">
-<div class="title">Alerts</div><div class="sub">Announcements & updates for you</div>
-<div class="tabs"><div class="tab on" onclick="filterAlerts('all',this)">All</div><div class="tab" onclick="filterAlerts('exam',this)">Exam</div><div class="tab" onclick="filterAlerts('premium',this)">Premium</div></div>
-<!-- AD - SMALL 1 LINE - free only -->
-<div class="ad" id="adBanner" onclick="location.href='./pay.html'"><span class="tag">Ad</span><span>Go Premium to remove ads</span><b>Upgrade ›</b></div>
-<div id="alertList">
-<div class="card new" data-cat="exam" onclick="location.href='./exam.html?subject=English'"><div class="card-top"><div class="ic" style="background:#DBEAFE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13l2 2 4-4"/></svg></div><div style="flex:1"><h4>JAMB Mock is Live</h4><p>New 120-min UTME mock added. Try it now and climb the Leaderboard.</p><small>Today • 2 min ago</small></div><span class="dot-new"></span></div></div>
-<div class="card new" data-cat="premium" onclick="location.href='./pay.html'"><div class="card-top"><div class="ic" style="background:#FEF3C7"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><path d="M2 18h20l-2-9-5 4L12 5 9 13 4 9l-2 9z"/></svg></div><div style="flex:1"><h4>Premium — No Ads + All Explanations</h4><p>Unlock all subjects, full explanations and no ads. Upgrade in 1 minute.</p><small>Today • 1 hr ago</small></div><span class="dot-new"></span></div></div>
-<div class="card" data-cat="exam" onclick="location.href='./library.html'"><div class="card-top"><div class="ic" style="background:#DCFCE7"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h8"/></svg></div><div style="flex:1"><h4>New in Library: Physics Notes</h4><p>Physics — Motion + Forces notes added. Open Library to read.</p><small>Yesterday</small></div></div></div>
-</div>
-<div class="empty" id="alertEmpty" style="display:none"><div class="big"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><b style="font-size:13px;color:var(--text)">No alerts here</b><p style="font-size:12px;margin-top:4px">Check back later for new announcements.</p></div>
-</div>
+<div class="wrap"><h2>Alerts</h2><br><div id="live-alerts"><p id="loading">Loading…</p></div></div>
 <div class="bottom">
 <div class="nav" onclick="location.href='./home.html'"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-2v10h-5v-6h-4v6H5V11H3l9-8z"/></svg></div>Home</div>
 <div class="nav active" onclick="location.href='./announcements.html'"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>Alerts</div>
@@ -43,9 +32,6 @@ header img{height:38px;width:auto}.h-right{display:flex;gap:8px;align-items:cent
 <div class="nav" onclick="location.href='./pay.html'"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18h20l-2-9-5 4L12 5 9 13 4 9l-2 9z"/></svg></div>Premium</div>
 <div class="nav" onclick="location.href='./profile.html'"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>Menu</div>
 </div>
-<script>
-function filterAlerts(cat,el){document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("on")});el.classList.add("on");var shown=0;document.querySelectorAll("#alertList .card").forEach(function(c){var ok=(cat==="all"||c.getAttribute("data-cat")===cat);c.style.display=ok?"block":"none";if(ok)shown++});document.getElementById("alertEmpty").style.display=shown?"none":"block"}
-try{document.getElementById("userInitial").textContent=(localStorage.getItem("cbt_name")||"S").charAt(0).toUpperCase();if(localStorage.getItem("cbt_premium")==="1"){var a=document.getElementById("adBanner");if(a)a.style.display="none"}}catch(e){}
-</script><script src="./nav.js"></script>
+<script src="./nav.js"></script>
 <script type="module" src="./auth-guard.js"></script>
 </body></html>
