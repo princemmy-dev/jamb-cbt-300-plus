@@ -1,8 +1,8 @@
 // Keeps a copy of app files on the phone so pages open fast; updates in the background
-const NAME="cbt-v8";
+const NAME="cbt-v9";
 const PAGES=["home","study","videos","help","test","exam","leaderboard","profile","library","pay","announcements","login"].map(p=>"./"+p+".html").concat("./nav.js","./live.js","./auth-guard.js","./logo.png");
 // save the main screens right away
-self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(NAME).then(c=>Promise.allSettled(PAGES.map(p=>c.add(p)))))});
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(NAME).then(c=>Promise.allSettled(PAGES.map(p=>c.add(new Request(p,{cache:"no-cache"}))))))});
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{
   const r=e.request,u=new URL(r.url);
@@ -11,7 +11,7 @@ self.addEventListener("fetch",e=>{
   const page=r.mode==="navigate"; // exam links differ only after "?"
   e.respondWith(caches.open(NAME).then(async cache=>{
     const saved=await cache.match(r,{ignoreSearch:page});
-    const fresh=fetch(r).then(res=>{if(res.ok||res.type==="opaque")cache.put(page?u.origin+u.pathname:r,res.clone());return res});
+    const fresh=fetch(u.origin===location.origin?new Request(r.url,{cache:"no-cache",credentials:"same-origin"}):r).then(res=>{if(res.ok||res.type==="opaque")cache.put(page?u.origin+u.pathname:r,res.clone());return res});
     // own files: newest first, saved copy only when offline or slow
     if(u.origin!==location.origin){if(saved){e.waitUntil(fresh.catch(()=>{}));return saved}return fresh}
     if(!saved)return fresh;
