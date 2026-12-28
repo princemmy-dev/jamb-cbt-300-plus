@@ -8,11 +8,14 @@ body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);pad
 <body><div class="wrap"><h1>Test</h1><p class="s">Set up your CBT practice.</p>
 <h3>Exam</h3><div class="chips" id="exam"><button class="on">JAMB</button><button>WAEC</button></div>
 <h3>Subjects</h3><p class="s" id="rule"></p><div class="chips" id="subs"></div>
-<h3>Questions per subject</h3><select id="n"><option value="5">5</option><option value="10" selected>10</option></select>
-<h3>Time</h3><select id="t"><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="120" selected>120 minutes</option></select>
+<h3>Time</h3><select id="t"></select><p class="s" id="tnote"></p>
 <button class="go" id="go">Start Exam</button><p id="msg" role="alert"></p>
 <script>
 var $=function(i){return document.getElementById(i)},exam="JAMB",picked=["English"];
+var prem=false;try{prem=localStorage.getItem("cbt_premium")==="1"}catch(e){}
+$("t").innerHTML=(prem?[30,60,90,120]:[10,20]).map(function(m){return "<option value="+m+">"+m+" minutes</option>"}).join("");
+$("t").selectedIndex=$("t").options.length-1;
+$("tnote").textContent=prem?"":"Free: 10 questions per subject. Premium gives more questions and longer times.";
 function draw(){
 $("rule").textContent=exam==="JAMB"?"English plus 3 others.":"Pick any subjects.";
 $("subs").innerHTML="";
@@ -22,11 +25,11 @@ b.onclick=function(){var i=picked.indexOf(s);$("msg").textContent="";
 if(exam==="JAMB"&&s==="English")return;
 if(i>-1)picked.splice(i,1);else if(exam==="JAMB"&&picked.length===4)$("msg").textContent="JAMB takes 4 subjects. Remove one first.";else picked.push(s);draw()};
 $("subs").appendChild(b)})}
-Array.prototype.forEach.call($("exam").children,function(b){b.onclick=function(){exam=b.textContent;Array.prototype.forEach.call($("exam").children,function(x){x.className=x===b?"on":""});picked=["English"];$("t").value=exam==="JAMB"?"120":"60";$("msg").textContent="";draw()}});
+Array.prototype.forEach.call($("exam").children,function(b){b.onclick=function(){exam=b.textContent;Array.prototype.forEach.call($("exam").children,function(x){x.className=x===b?"on":""});picked=["English"];$("msg").textContent="";draw()}});
 $("go").onclick=function(){
 if(exam==="JAMB"&&picked.length!==4){$("msg").textContent="Choose "+(4-picked.length)+" more subject(s).";return}
 if(!picked.length){$("msg").textContent="Choose at least one subject.";return}
-location.href="./exam.html?mode="+exam+"&subject="+picked[0]+"&subjects="+picked.join(",")+"&n="+$("n").value+"&t="+$("t").value};
+location.href="./exam.html?mode="+exam+"&subject="+picked[0]+"&subjects="+picked.join(",")+"&t="+$("t").value};
 draw();
 </script></div><div class="bottom"></div>
 <script src="./nav.js"></script><script type="module" src="./auth-guard.js"></script></body></html>

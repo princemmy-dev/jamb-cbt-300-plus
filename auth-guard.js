@@ -25,6 +25,8 @@ onAuthStateChanged(auth,user=>{
     localStorage.setItem("cbt_email",user.email);
     premiumAndCodes(user);
     banners();
+    examContent(user);
+    videos();
     // shows this student on the admin page
     if(!window.beat)window.beat=setInterval(()=>setDoc(doc(db,"users",user.uid),{lastSeen:serverTimestamp()},{merge:true}).catch(()=>{}),240000);
     setDoc(doc(db,"users",user.uid),{name:user.displayName||"",email:user.email,points:+localStorage.getItem("cbt_points")||0,questions:+localStorage.getItem("cbt_qdone")||0,lastSeen:serverTimestamp()},{merge:true}).catch(()=>{});
@@ -108,3 +110,31 @@ onAuthStateChanged(auth,async user=>{
     else if(isPhoto(local))save(local);
   }catch(e){}
 });
+
+// Gives the exam page the uploaded questions and the newest settings for its exam
+async function examContent(user){
+  if(!window.startExam)return;
+  try{
+    const live=async q=>(await getDocs(q)).docs.map(d=>d.data()).filter(d=>!d.hidden);
+    const sets=await live(collection(db,"questions"));
+    const saved=(await live(query(collection(db,"materials"),where("type","==","Exam settings")))).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0));
+    const exam=new URLSearchParams(location.search).get("mode")==="WAEC"?"WAEC":"JAMB";
+    let prem;try{prem=(await getDoc(doc(db,"premium",user.uid))).exists()}catch(e){}
+    window.startExam(sets,saved.find(d=>d.exam===exam),prem);
+  }catch(e){window.startExam()}
+}
+
+// Video lessons play inside the app
+async function videos(){
+  const box=document.getElementById("videos");if(!box)return;
+  try{
+    const list=(await getDocs(query(collection(db,"materials"),where("type","==","Videos")))).docs.map(d=>d.data()).filter(v=>!v.hidden).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0));
+    const cards=list.map(v=>{
+      const id=(v.body.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/)||[])[1];if(!id)return null;
+      const card=document.createElement("div"),frame=document.createElement("iframe"),title=document.createElement("b"),sub=document.createElement("small");
+      card.className="video";frame.referrerPolicy="strict-origin-when-cross-origin";frame.src="https://www.youtube-nocookie.com/embed/"+id+"?playsinline=1&rel=0";
+      frame.allow="encrypted-media; picture-in-picture; fullscreen";frame.allowFullscreen=true;frame.loading="lazy";frame.title=v.title;
+      title.textContent=v.title;sub.textContent=v.subject;card.append(frame,title,sub);return card}).filter(Boolean);
+    if(cards.length)box.replaceChildren(...cards);else box.textContent="No video lessons yet.";
+  }catch(e){box.textContent="Could not load videos. Check your internet."}
+}

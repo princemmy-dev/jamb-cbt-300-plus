@@ -38,7 +38,7 @@ var items=[
 ["Lesson<br>Notes","","#E11D48","","M6 3h9l4 4v14H6zM9 11h7M9 15h7"],
 ["Exam<br>Syllabus","","#0891B2","","M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"],
 ["Novel<br>Summaries","","#9333EA","","M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12"],
-["Video<br>Lessons","","#EA580C","","M3 6h18v12H3zM10 9l5 3-5 3z"]];
+["Video<br>Lessons","Watch in app","#EA580C","./videos.html","M3 6h18v12H3zM10 9l5 3-5 3z"]];
 var premium=false;try{premium=localStorage.getItem("cbt_premium")==="1"}catch(e){}
 document.getElementById("grid").innerHTML=items.map(function(i){
 var link=i[3]==="./library.html"&&!premium?"./pay.html":i[3],tag=link?"a":"div";

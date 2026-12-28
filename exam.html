@@ -164,10 +164,34 @@ try{document.getElementById("userInitial").textContent=(localStorage.getItem("cb
 getParams();
 (function(){var p=new URLSearchParams(location.search),list=(p.get("subjects")||"").split(",").filter(function(x){return QUESTIONS[x]});
 if(list.length){ORDER=list;subject=list[0];document.querySelectorAll(".chip").forEach(function(c){if(list.indexOf(c.textContent)<0)c.style.display="none";else c.parentNode.appendChild(c)})}
-var n=+p.get("n");if(n>0)Object.keys(QUESTIONS).forEach(function(k){QUESTIONS[k]=QUESTIONS[k].slice(0,n)});
 if(p.get("mode")==="WAEC"||p.get("mode")==="JAMB"){mode=p.get("mode");document.getElementById("modeJAMB").className="mode"+(mode==="JAMB"?" on":"");document.getElementById("modeWAEC").className="mode"+(mode==="WAEC"?" on":"");timeLeft=(mode==="JAMB"?120:60)*60}
-var t=+p.get("t");if(t>0){timeLeft=t*60;document.querySelector(".modes").style.display="none"}})();
-openSubject(subject);startTimer();
+})();
+// uploaded questions and admin settings arrive from auth-guard.js
+var started=false;
+function startExam(sets,settings,prem){
+  if(started)return;started=true;
+  var esc=function(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
+  var mine={};
+  (sets||[]).filter(function(d){return d.exam===mode}).forEach(function(d){
+    (d.items||[]).forEach(function(q){(mine[d.subject]=mine[d.subject]||[]).push({q:esc(q.q),o:q.o.map(esc),a:q.a,e:q.e?esc(q.e):"No explanation yet."})})});
+  var c=settings||{},jamb=mode==="JAMB";
+  if(prem===undefined){try{prem=localStorage.getItem("cbt_premium")==="1"}catch(e){prem=false}}
+  Object.keys(QUESTIONS).forEach(function(k){
+    var list=mine[k]||QUESTIONS[k];
+    for(var i=list.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=list[i];list[i]=list[j];list[j]=t}
+    var n=!prem?10:k==="English"?(c.english||(jamb?60:50)):(c.count||(jamb?40:50));
+    list=list.slice(0,n);
+    // never open on the same question as last time
+    try{var key="cbt_first_"+mode+k;if(list.length>1&&list[0].q===localStorage.getItem(key))list.push(list.shift());if(list[0])localStorage.setItem(key,list[0].q)}catch(e){}
+    QUESTIONS[k]=list});
+  var allowed=prem?[30,60,90,120]:[10,20],t=+new URLSearchParams(location.search).get("t");
+  if(allowed.indexOf(t)<0)t=prem?(jamb?120:60):20;
+  timeLeft=t*60;document.getElementById("timer").textContent=t+":00";
+  openSubject(subject);startTimer();
+}
+function setMode(m){if(m===mode)return;var p=new URLSearchParams(location.search);p.set("mode",m);location.search=p}
+document.getElementById("examBox").textContent="Loading questions...";
+setTimeout(function(){startExam()},8000);
 </script><script type="module" src="./auth-guard.js"></script>
 <script src="./nav.js"></script>
 </body></html>
