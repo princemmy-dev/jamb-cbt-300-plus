@@ -160,3 +160,19 @@ async function helpDesk(user){
   };
   load();
 }
+
+// In-app pop-ups instead of the browser's "site says" boxes
+function ask(message,choice=true){
+  return new Promise(done=>{
+    const wrap=document.createElement("div"),card=document.createElement("div"),text=document.createElement("p"),row=document.createElement("div");
+    wrap.style.cssText="position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:24px";
+    card.setAttribute("role","dialog");card.style.cssText="background:var(--card,#fff);color:var(--text,#111827);border-radius:18px;padding:22px;width:100%;max-width:340px;text-align:center;font:15px system-ui";
+    text.textContent=message;text.style.margin="0 0 18px";
+    const button=(label,value,main)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.style.cssText="padding:12px 20px;margin:0 4px;border-radius:10px;font:700 14px system-ui;cursor:pointer;border:1px solid "+(main?"#15803D":"#D1D5DB")+";background:"+(main?"#15803D":"transparent")+";color:"+(main?"#fff":"inherit");b.onclick=e=>{e.stopPropagation();wrap.remove();done(value)};row.append(b)};
+    if(choice)button("Cancel",false);
+    button("OK",true,true);
+    card.append(text,row);wrap.append(card);document.body.append(wrap);
+  });
+}
+window.ask=ask;
+window.alert=message=>{ask(String(message),false)};
