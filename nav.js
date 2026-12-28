@@ -4,12 +4,13 @@ var bar=document.querySelector(".bottom");if(!bar)return;
 var premium=false;try{premium=localStorage.getItem("cbt_premium")==="1"}catch(e){}
 var items=[["home","Home","M3 11l9-8 9 8M5 10v11h14V10"],["study","Study","M4 5h7v15H4zM13 5h7v15h-7z"],["test","Test","M9 6h11M9 12h11M9 18h11M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"],["leaderboard","Ranks","M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 21h8M10 17h4"],["profile","Menu","M4 6h16M4 12h16M4 18h16"]];
 var page=location.pathname.split("/").pop().replace(".html","");
-var under={exam:"test",library:"study",videos:"study",pay:"none",announcements:"profile"};page=under[page]||page;
+var under={exam:"test",library:"study",videos:"study",help:"profile",pay:"none",announcements:"profile"};page=under[page]||page;
 bar.innerHTML='<button class="nv-toggle" aria-label="Open menu">☰</button>'+items.map(function(i){
 var to=i[0]==="leaderboard"&&!premium?"pay":i[0];
 return '<a class="nv'+(page===i[0]?" on":"")+'" href="./'+to+'.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+i[2]+'"/></svg><span>'+i[1]+'</span></a>'}).join("");
 var st=document.createElement("style");
-st.textContent="@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.15s}html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}"
+st.textContent="body{background:var(--bg,#fff) radial-gradient(#DDE3E0 1.5px,transparent 1.5px) 0 0/16px 16px!important}[data-theme=dark] body{background-image:radial-gradient(#1E293B 1.5px,transparent 1.5px)!important}"
++"@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.15s}html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}"
 +".bottom{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:7px 0 8px;background:var(--card,#fff);border-top:1px solid var(--line,#eee);z-index:30}"
 +".nv{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#6B7280;text-decoration:none}.nv svg{pointer-events:none}.nv.on{color:#16A34A;font-weight:700}.nv-toggle{display:none}"
 +"@media(min-width:768px){body{padding-left:76px!important;padding-bottom:0!important}.wrap{max-width:760px!important}"

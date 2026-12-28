@@ -27,6 +27,7 @@ onAuthStateChanged(auth,user=>{
     banners();
     examContent(user);
     videos();
+    helpDesk(user);
     // shows this student on the admin page
     if(!window.beat)window.beat=setInterval(()=>setDoc(doc(db,"users",user.uid),{lastSeen:serverTimestamp()},{merge:true}).catch(()=>{}),240000);
     setDoc(doc(db,"users",user.uid),{name:user.displayName||"",email:user.email,points:+localStorage.getItem("cbt_points")||0,questions:+localStorage.getItem("cbt_qdone")||0,lastSeen:serverTimestamp()},{merge:true}).catch(()=>{});
@@ -137,4 +138,24 @@ async function videos(){
       title.textContent=v.title;sub.textContent=v.subject;card.append(frame,title,sub);return card}).filter(Boolean);
     if(cards.length)box.replaceChildren(...cards);else box.textContent="No video lessons yet.";
   }catch(e){box.textContent="Could not load videos. Check your internet."}
+}
+
+// Help page: send a message to the admins and read their replies
+async function helpDesk(user){
+  const box=document.getElementById("tickets"),send=document.getElementById("helpSend");if(!box)return;
+  const load=async()=>{
+    try{
+      const list=(await getDocs(query(collection(db,"tickets"),where("uid","==",user.uid)))).docs.map(d=>d.data()).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0));
+      box.replaceChildren(...list.map(t=>{const c=document.createElement("div"),m=document.createElement("b"),r=document.createElement("small");c.className="video";m.textContent=t.message;r.textContent=t.reply?"Admin: "+t.reply:"Waiting for a reply";c.append(m,r);return c}));
+      if(!list.length)box.textContent="No messages yet.";
+    }catch(e){box.textContent="Could not load your messages."}
+  };
+  send.onclick=async()=>{
+    const input=document.getElementById("helpText"),message=input.value.trim();if(!message)return;
+    send.disabled=true;
+    try{await setDoc(doc(collection(db,"tickets")),{uid:user.uid,name:user.displayName||"",email:user.email,message,reply:"",at:serverTimestamp()});input.value="";await load()}
+    catch(e){alert("Not sent. Check your internet and try again.")}
+    send.disabled=false;
+  };
+  load();
 }
