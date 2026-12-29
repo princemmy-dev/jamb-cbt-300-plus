@@ -27,6 +27,7 @@ onAuthStateChanged(auth,user=>{
     banners();
     examContent(user);
     videos();
+    guide();
     theory(user);
     import("./live.js").then(m=>m.default({db,user,fs:{collection,doc,getDoc,getDocs,setDoc,query,orderBy,limit}})).catch(()=>{});
     helpDesk(user);
@@ -52,6 +53,13 @@ async function premiumAndCodes(user){
   let mine=[];
   try{mine=(await getDocs(query(collection(db,"notifications"),where("to","==",user.uid)))).docs.map(d=>d.data())}catch(e){return}
   if(!mine.length)return;
+  // no code card for Premium students, or once the code has been used
+  try{
+    if((await getDoc(doc(db,"premium",user.uid))).exists())return;
+    const latest=mine.slice().sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0))[0];
+    const saved=await getDoc(doc(db,"codes",latest.code));
+    if(!saved.exists()||saved.data().usedBy)return;
+  }catch(e){return}
   const code=mine.sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0))[0].code;
   const input=document.getElementById("codeInput");if(input)input.value=code;
   const wrap=document.querySelector(".wrap");
@@ -83,6 +91,9 @@ async function banners(){
     let items=(await live(collection(db,"banners"))).filter(x=>x.image.startsWith("data:image/jpeg;base64,")).sort(newest).map(x=>({image:x.image,link:x.link}));
     const set=(await live(query(collection(db,"materials"),where("type","==","Banner settings")))).sort(newest)[0];
     if(set)items=items.slice(0,set.count);
+    (await live(query(collection(db,"materials"),where("type","==","Event"))))
+      .map(m=>({type:"event",title:m.title,color:m.color,image:m.image||"",end:new Date(m.date+"T"+(m.time||"00:00")).getTime()}))
+      .filter(m=>m.end>Date.now()-864e5).sort((x,y)=>x.end-y.end).slice(0,3).forEach(m=>items.push(m));
     const text=JSON.stringify(items);
     if(text===localStorage.getItem("cbt_banners"))return;
     window.showBanners(items);
@@ -274,3 +285,30 @@ onAuthStateChanged(auth,async user=>{
     localStorage.setItem("cbt_saved",Date.now());
   }catch(e){}
 });
+
+// Subject combinations and institutions, as uploaded by admin
+async function guide(){
+  const box=document.getElementById("guide"),search=document.getElementById("gsearch");if(!box)return;
+  const combo=new URLSearchParams(location.search).get("view")!=="school";
+  document.getElementById("gtitle").textContent=combo?"Subject Combination":"Institution Choice";
+  try{
+    const items=(await getDocs(query(collection(db,"materials"),where("type","==",combo?"Combination":"Institution")))).docs.map(d=>d.data()).filter(d=>!d.hidden).flatMap(d=>d.items||[]).sort((a,b)=>a.course.localeCompare(b.course));
+    const el=(tag,text)=>{const x=document.createElement(tag);x.textContent=text||"";return x};
+    const fix=s=>/use of english|^english/i.test(s)?"English":/^math/i.test(s)?"Maths":s;
+    const draw=()=>{
+      const q=search.value.trim().toLowerCase();
+      const list=items.filter(i=>(i.course+" "+(i.school||"")).toLowerCase().includes(q));
+      box.replaceChildren(...list.map(i=>{
+        const card=el("div");card.className="video";card.append(el("b",i.course));
+        if(combo){
+          const subs=i.subjects.map(fix),button=el("button","Practise these subjects");button.className="send";
+          button.onclick=()=>location.href="./exam.html?mode=JAMB&subject="+encodeURIComponent(subs[0])+"&subjects="+encodeURIComponent(subs.join(","));
+          card.append(el("p",i.subjects.join(", ")),button);
+        }else card.append(el("p",i.school),el("p","Cut-off: "+i.cutoff),el("small",i.requirements));
+        return card}));
+      if(!list.length)box.textContent=items.length?"No match. Try another spelling.":"Nothing has been added yet.";
+      else box.append(el("small","Confirm with the JAMB brochure and the school before you apply."));
+    };
+    search.oninput=draw;draw();
+  }catch(e){box.textContent="Could not load. Check your internet."}
+}

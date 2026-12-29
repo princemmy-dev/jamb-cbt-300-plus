@@ -28,21 +28,6 @@ export default async function({db,fs,user}){
   if($("goalBox")){const p=Math.min(100,Math.round(today/20*100));
     $("goalBox").innerHTML='<div style="flex:1"><h4>Daily Practice Goal</h4><p>'+today+' of 20 questions today</p><div class="bar"><div style="width:'+p+'%"></div></div></div><b>'+p+'%</b>'}
 
-  if($("countdown")){
-    try{
-      const events=(await rows(collection(db,"materials"))).filter(m=>m.type==="Event").map(m=>({...m,end:new Date(m.date+"T"+(m.time||"00:00")).getTime()})).filter(m=>m.end>Date.now()-864e5).sort((a,b)=>a.end-b.end).slice(0,3);
-      const two=n=>String(n).padStart(2,"0");
-      $("countdown").replaceChildren(...events.map(m=>{
-        const card=document.createElement("div");
-        card.style.cssText="border-radius:16px;padding:14px;margin-bottom:10px;color:#fff;text-align:center;background:"+(/^#[0-9a-f]{6}$/i.test(m.color)?m.color:"#064E3B");
-        if(String(m.image).startsWith("data:image/jpeg;base64,"))card.style.background='linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url("'+m.image+'") center/cover';
-        card.innerHTML='<b>'+esc(m.title)+'</b><div style="display:flex;justify-content:center;gap:8px;margin-top:10px"></div>';
-        const clock=card.lastChild;
-        const tick=()=>{const s=Math.max(0,Math.floor((m.end-Date.now())/1000));
-          clock.innerHTML=[[Math.floor(s/86400),"Days"],[two(Math.floor(s/3600)%24),"Hrs"],[two(Math.floor(s/60)%60),"Min"],[two(s%60),"Sec"]].map(x=>'<span style="min-width:58px;background:rgba(0,0,0,.3);border-radius:10px;padding:8px 4px"><b style="display:block;font:800 22px system-ui;font-variant-numeric:tabular-nums">'+x[0]+'</b><small>'+x[1]+'</small></span>').join("")};
-        tick();setInterval(tick,1000);return card}));
-    }catch(e){}
-  }
   if($("ranks")){
     try{
       const want=+$("ranks").dataset.top||50;
@@ -68,7 +53,7 @@ export default async function({db,fs,user}){
   }
   if($("live-alerts")){
     try{const list=(await rows(collection(db,"announcements"))).sort(newest);
-      $("live-alerts").insertAdjacentHTML("beforeend",list.map(a=>box('<b>'+esc(a.title)+'</b><p>'+esc(a.body)+'</p>')).join("")||box("No announcements yet."));
+      $("live-alerts").insertAdjacentHTML("beforeend",list.map(a=>box('<b>'+esc(a.title)+'</b><p style="white-space:pre-wrap">'+esc(a.body)+'</p>')).join("")||box("No announcements yet."));
     }catch(e){}
     $("loading")?.remove();
   }
@@ -87,7 +72,7 @@ export default async function({db,fs,user}){
         const [books,chapters]=await Promise.all(["books","chapters"].map(n=>rows(collection(db,n))));
         const list=books.filter(b=>(b.shelf||"library")===view);
         const home=()=>page(title,...(list.length?list.map(b=>{const x=el("button",null,()=>open(b));if(String(b.cover).startsWith("data:image/jpeg;base64,")){const i=el("img");i.src=b.cover;i.alt="";i.style.cssText="width:70px;border-radius:8px;margin-right:12px;vertical-align:middle";x.append(i)}x.append(b.title);return x}):[el("p","No books yet.")]));
-        const open=b=>{const ch=chapters.filter(c=>c.bookId===b.id).sort((x,y)=>newest(y,x));
+        const open=b=>{const ch=chapters.filter(c=>c.bookId===b.id).sort((x,y)=>(x.n||0)-(y.n||0)||newest(y,x));
           const read=i=>page(ch[i].title,el("button","‹ Chapters",()=>open(b)),text(ch[i].body),...(i>0?[el("button","Previous chapter",()=>read(i-1))]:[]),...(i<ch.length-1?[el("button","Next chapter ›",()=>read(i+1))]:[]));
           page(b.title,el("button","‹ Books",home),...(ch.length?ch.map((c,i)=>el("button",(i+1)+". "+c.title,()=>read(i))):[el("p","No chapters yet.")]))};
         home();
