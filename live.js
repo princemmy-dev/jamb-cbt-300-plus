@@ -30,8 +30,17 @@ export default async function({db,fs,user}){
 
   if($("countdown")){
     try{
-      const events=(await rows(collection(db,"materials"))).filter(m=>m.type==="Event").map(m=>({...m,left:new Date(m.date+"T00:00")-Date.now()})).filter(m=>m.left>-864e5).sort((a,b)=>a.left-b.left).slice(0,3);
-      $("countdown").innerHTML=events.map(m=>{const d=Math.ceil(m.left/864e5);return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#064E3B;color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px"><div><b>'+esc(m.title)+'</b><br><small>'+esc(new Date(m.date+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}))+'</small></div><div style="text-align:center;color:#A3E635;font:800 24px system-ui">'+(d>0?d:"Today")+(d>0?'<br><small style="font-size:11px">day'+(d>1?"s":"")+' left</small>':"")+'</div></div>'}).join("");
+      const events=(await rows(collection(db,"materials"))).filter(m=>m.type==="Event").map(m=>({...m,end:new Date(m.date+"T"+(m.time||"00:00")).getTime()})).filter(m=>m.end>Date.now()-864e5).sort((a,b)=>a.end-b.end).slice(0,3);
+      const two=n=>String(n).padStart(2,"0");
+      $("countdown").replaceChildren(...events.map(m=>{
+        const card=document.createElement("div");
+        card.style.cssText="border-radius:16px;padding:14px;margin-bottom:10px;color:#fff;text-align:center;background:"+(/^#[0-9a-f]{6}$/i.test(m.color)?m.color:"#064E3B");
+        if(String(m.image).startsWith("data:image/jpeg;base64,"))card.style.background='linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url("'+m.image+'") center/cover';
+        card.innerHTML='<b>'+esc(m.title)+'</b><div style="display:flex;justify-content:center;gap:8px;margin-top:10px"></div>';
+        const clock=card.lastChild;
+        const tick=()=>{const s=Math.max(0,Math.floor((m.end-Date.now())/1000));
+          clock.innerHTML=[[Math.floor(s/86400),"Days"],[two(Math.floor(s/3600)%24),"Hrs"],[two(Math.floor(s/60)%60),"Min"],[two(s%60),"Sec"]].map(x=>'<span style="min-width:58px;background:rgba(0,0,0,.3);border-radius:10px;padding:8px 4px"><b style="display:block;font:800 22px system-ui;font-variant-numeric:tabular-nums">'+x[0]+'</b><small>'+x[1]+'</small></span>').join("")};
+        tick();setInterval(tick,1000);return card}));
     }catch(e){}
   }
   if($("ranks")){

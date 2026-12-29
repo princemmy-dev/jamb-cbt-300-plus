@@ -42,18 +42,24 @@ body.premium .free-only,body.premium #adBanner{display:none}
 <div class="wrap">
 <p class="greet">Lets get you to 300+ today</p>
 <div>
-<div class="slides" id="slides">
-<div class="hero" onclick="location.href='./exam.html?subject=English'">
-<small>JAMB 2027 • CBT PRACTICE</small>
-<h1>JAMB 2027<br><span>CBT PRACTICE</span></h1>
-<p>Ready to score 300+ in JAMB</p>
-<button class="btn-lime" onclick="event.stopPropagation();location.href='./exam.html?subject=English'">Start Free Practice <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-<div class="cap"><svg width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"><path d="M12 4L2 8l10 4 10-4-10-4z"/><path d="M6 10v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 8v6"/></svg></div>
-</div>
-<div class="hero" onclick="location.href='./test.html'"><small>PRACTICE</small><h1>Set up<br><span>your test</span></h1><p>Choose your subjects and time.</p></div>
-<div class="hero" onclick="location.href='./announcements.html'"><small>ANNOUNCEMENTS</small><h1>Stay<br><span>Updated</span></h1><p>Tap to see all announcements.</p></div>
-</div>
-<div class="dots"><button class="dot on" aria-label="Slide 1"></button><button class="dot" aria-label="Slide 2"></button><button class="dot" aria-label="Slide 3"></button></div>
+<div class="slides" id="slides"></div>
+<div class="dots" id="dots"></div>
+<script>
+// Banners come only from Admin. The saved copy shows at once, so nothing old flashes.
+var bannerTimer;
+function showBanners(items){
+  var box=document.getElementById("slides"),bar=document.getElementById("dots");
+  function step(){return box.clientWidth+10}
+  function go(n){box.scrollTo({left:n*step(),behavior:"smooth"})}
+  function play(){clearInterval(bannerTimer);if(items.length>1)bannerTimer=setInterval(function(){go((Math.round(box.scrollLeft/step())+1)%items.length)},4000)}
+  box.replaceChildren.apply(box,items.map(function(b){var a=document.createElement("a"),img=document.createElement("img");a.className="hero";a.href=b.link;a.style.padding="0";img.src=b.image;img.alt="Banner";img.style.cssText="width:100%;aspect-ratio:2/1;object-fit:cover;display:block";a.appendChild(img);return a}));
+  bar.replaceChildren.apply(bar,(items.length>1?items:[]).map(function(b,i){var d=document.createElement("button");d.className=i?"dot":"dot on";d.setAttribute("aria-label","Slide "+(i+1));d.onclick=function(){go(i);play()};return d}));
+  box.onscroll=function(){var n=Math.round(box.scrollLeft/step());[].forEach.call(bar.children,function(d,i){d.classList.toggle("on",i===n)})};
+  box.ontouchstart=function(){clearInterval(bannerTimer)};box.ontouchend=play;
+  play();
+}
+try{showBanners(JSON.parse(localStorage.getItem("cbt_banners")||"[]"))}catch(e){}
+</script>
 </div>
 <div id="countdown"></div>
 <div class="modes">
@@ -121,20 +127,6 @@ if(localStorage.getItem("cbt_premium")==="1"){var a=document.getElementById("adB
 var premium=false;try{premium=localStorage.getItem("cbt_premium")==="1"}catch(e){}
 document.body.classList.toggle("premium",premium);
 if(!premium)document.querySelectorAll('a[href="./leaderboard.html"],a[href="./library.html"]').forEach(function(a){a.href="./pay.html"});
-})();
-</script>
-<script>
-// Announcement slider: swipe or tap a dot; it also moves by itself
-(function(){
-var box=document.getElementById("slides"),dots=document.querySelectorAll(".dot"),timer;
-function now(){return Math.round(box.scrollLeft/(box.clientWidth+10))}
-function go(n){box.scrollTo({left:n*(box.clientWidth+10),behavior:"smooth"})}
-function start(){clearInterval(timer);timer=setInterval(function(){go((now()+1)%Math.max(1,box.children.length))},4000)}
-box.addEventListener("scroll",function(){var n=now();dots.forEach(function(d,i){d.classList.toggle("on",i===n)})});
-dots.forEach(function(d,i){d.onclick=function(){go(i);start()}});
-box.addEventListener("touchstart",function(){clearInterval(timer)},{passive:true});
-box.addEventListener("touchend",start);box.addEventListener("touchcancel",start);
-start();
 })();
 </script>
 <script src="./nav.js"></script>

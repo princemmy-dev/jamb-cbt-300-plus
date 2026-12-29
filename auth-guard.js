@@ -76,23 +76,18 @@ window.unlockPremium=async()=>{
 
 // Banners published in Admin replace the built-in homepage slides
 async function banners(){
-  const box=document.getElementById("slides");if(!box)return;
-  let items=[];
-  try{items=(await getDocs(collection(db,"banners"))).docs.map(d=>d.data()).filter(b=>!b.hidden&&b.image.startsWith("data:image/jpeg;base64,")).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0))}catch(e){return}
+  if(!window.showBanners)return;
   try{
-    const set=(await getDocs(query(collection(db,"materials"),where("type","==","Banner settings")))).docs.map(d=>d.data()).filter(d=>!d.hidden).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0))[0];
+    const live=async q=>(await getDocs(q)).docs.map(d=>d.data()).filter(d=>!d.hidden);
+    const newest=(x,y)=>(y.at?.seconds||0)-(x.at?.seconds||0);
+    let items=(await live(collection(db,"banners"))).filter(x=>x.image.startsWith("data:image/jpeg;base64,")).sort(newest).map(x=>({image:x.image,link:x.link}));
+    const set=(await live(query(collection(db,"materials"),where("type","==","Banner settings")))).sort(newest)[0];
     if(set)items=items.slice(0,set.count);
+    const text=JSON.stringify(items);
+    if(text===localStorage.getItem("cbt_banners"))return;
+    window.showBanners(items);
+    localStorage.setItem("cbt_banners",text);
   }catch(e){}
-  if(!items.length)return;
-  // one dot per banner
-  const bar=document.querySelector(".dot")?.parentNode;
-  if(bar){
-    const step=()=>box.clientWidth+10;
-    bar.replaceChildren(...items.map((b,i)=>{const d=document.createElement("button");d.className=i?"dot":"dot on";d.ariaLabel="Slide "+(i+1);d.onclick=()=>box.scrollTo({left:i*step(),behavior:"smooth"});return d}));
-    bar.style.flexWrap="wrap";
-    box.addEventListener("scroll",()=>{const n=Math.round(box.scrollLeft/step());[...bar.children].forEach((d,i)=>d.classList.toggle("on",i===n))});
-  }
-  box.replaceChildren(...items.map(b=>{const a=document.createElement("a"),img=document.createElement("img");a.className="hero";a.href=b.link;a.style.padding="0";img.src=b.image;img.alt="Announcement";img.style.cssText="width:100%;aspect-ratio:2/1;object-fit:cover;display:block";a.append(img);return a}));
 }
 
 // faster repeat visits
