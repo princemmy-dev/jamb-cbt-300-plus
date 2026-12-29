@@ -10,6 +10,7 @@ body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);pad
 <h3>Subjects</h3><p class="s" id="rule"></p><div class="chips" id="subs"></div>
 <h3>Time</h3><select id="t"></select><p class="s" id="tnote"></p>
 <button class="go" id="go">Start Exam</button><p id="msg" role="alert"></p>
+<a class="card" style="display:block;margin-top:14px" href="./theory.html">WAEC Theory &amp; Practical<small>Model answers and self-scoring</small></a>
 <script>
 var $=function(i){return document.getElementById(i)},exam="JAMB",picked=["English"];
 var prem=false;try{prem=localStorage.getItem("cbt_premium")==="1"}catch(e){}

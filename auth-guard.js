@@ -27,6 +27,7 @@ onAuthStateChanged(auth,user=>{
     banners();
     examContent(user);
     videos();
+    theory(user);
     import("./live.js").then(m=>m.default({db,user,fs:{collection,doc,getDoc,getDocs,setDoc,query,orderBy,limit}})).catch(()=>{});
     helpDesk(user);
     // shows this student on the admin page
@@ -176,3 +177,34 @@ function ask(message,choice=true){
 }
 window.ask=ask;
 window.alert=message=>{ask(String(message),false)};
+
+// WAEC theory and practical: write, reveal the model answer, score yourself
+async function theory(user){
+  const box=document.getElementById("theory");if(!box)return;
+  try{
+    let prem=false;try{prem=(await getDoc(doc(db,"premium",user.uid))).exists()}catch(e){}
+    const get=async type=>(await getDocs(query(collection(db,"materials"),where("type","==",type)))).docs.map(d=>d.data()).filter(d=>!d.hidden);
+    const sets=[...await get("Theory"),...await get("Practical")];
+    if(!sets.length){box.textContent="No theory or practical questions yet.";return}
+    const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text)x.textContent=text;if(cls)x.className=cls;return x};
+    const pick=el("select"),area=el("div");
+    const names=[...new Set(sets.map(s=>s.type+": "+s.subject))];
+    names.forEach(n=>pick.append(el("option",n)));
+    const show=()=>{
+      let items=sets.filter(s=>s.type+": "+s.subject===pick.value).flatMap(s=>s.items);
+      const total=items.length;if(!prem)items=items.slice(0,10);
+      area.replaceChildren(...items.map((q,i)=>{
+        const card=el("div",null,"video"),write=el("textarea"),button=el("button","Show model answer","send"),answer=el("div");
+        card.append(el("b",(i+1)+". "+q.q));
+        if(q.image&&q.image.startsWith("data:image/jpeg;base64,")){const img=el("img");img.src=q.image;img.alt="Diagram";img.style.width="100%";card.append(img)}
+        write.rows=5;write.placeholder="Write your answer";
+        button.onclick=()=>{
+          answer.replaceChildren(el("b","Model answer"),el("p",q.answer));
+          if(q.marking)answer.append(el("b","Marking points"),el("p",q.marking),el("small","Tick each point in your answer to score yourself."));
+          button.remove()};
+        card.append(write,button,answer);return card}));
+      if(total>items.length)area.append(el("p","Upgrade to Premium to see all "+total+" questions."));
+    };
+    pick.onchange=show;box.replaceChildren(pick,area);show();
+  }catch(e){box.textContent="Could not load. Check your internet."}
+}

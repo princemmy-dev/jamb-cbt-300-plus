@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="theme-color" content="#064E3B">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBT 300+ - WAEC Theory</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--card:#fff;--line:#E5E7EB;--bg:#fff;--dot:#E5E7EB;--text:#111827;--mut:#64748B}
+[data-theme="dark"]{--card:#1E293B;--line:#334155;--bg:#0F172A;--dot:#1E293B;--text:#F8FAFC;--mut:#94A3B8}
+body{font-family:system-ui,sans-serif;background:var(--bg) radial-gradient(var(--dot) 1.5px,transparent 1.5px);background-size:16px 16px;color:var(--text);padding-bottom:90px;min-height:100vh}
+.wrap{max-width:440px;margin:0 auto;padding:22px 18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+h1{font-size:30px}header p{font-size:14px;color:var(--mut);margin-top:4px}
+.badge{flex:none;width:60px;height:60px;border-radius:50%;background:var(--card);box-shadow:0 4px 16px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;color:#16A34A}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{min-height:160px;border-radius:22px;padding:20px 10px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;text-decoration:none;color:var(--text);background:linear-gradient(145deg,color-mix(in srgb,var(--c) 9%,var(--card)),color-mix(in srgb,var(--c) 18%,var(--card)));transition:transform .15s}
+.card:active{transform:scale(.96)}
+.card b{font-size:15px;line-height:1.35}
+.card small{display:block;font-size:11px;color:var(--mut);margin-top:3px}
+.ic{width:56px;height:56px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bottom svg{width:22px;height:22px}
+.video{background:var(--card);border-radius:16px;padding:10px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.08)}.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-bottom:8px}.video b,.video small{display:block}.video small{color:var(--mut)}
+textarea{width:100%;font:16px system-ui;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text)}.send{width:100%;margin:8px 0 18px;padding:13px;border:0;border-radius:12px;background:#15803D;color:#fff;font-weight:700}
+.video{white-space:pre-wrap}select{width:100%;font:16px system-ui;padding:12px;border-radius:12px;margin-bottom:14px}textarea{margin-top:10px}
+</style>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("cbt_theme")||"light")}catch(e){}</script>
+</head>
+<body>
+<div class="wrap"><header><div><h1>Theory and Practical</h1><p>WAEC practice with model answers</p></div></header>
+<div id="theory">Loading...</div></div>
+<div class="bottom"></div>
+<script src="./nav.js"></script>
+<script type="module" src="./auth-guard.js"></script>
+</body>
+</html>
