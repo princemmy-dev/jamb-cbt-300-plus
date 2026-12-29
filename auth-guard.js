@@ -1,6 +1,6 @@
 // Sends visitors who are not signed in to the login page, and handles logout
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,setDoc,getDoc,getDocs,collection,query,where,orderBy,limit,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,setDoc,getDoc,getDocs,collection,query,where,orderBy,limit,writeBatch,serverTimestamp,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const app=initializeApp({
@@ -208,3 +208,51 @@ async function theory(user){
     pick.onchange=show;box.replaceChildren(pick,area);show();
   }catch(e){box.textContent="Could not load. Check your internet."}
 }
+
+// Header: same photo and initial on every page, and a bell dot only for unread items
+const bell=document.querySelector("header .bell");
+onAuthStateChanged(auth,async user=>{
+  if(!user)return;
+  const icon=document.querySelector("header .user"),name=user.displayName||user.email;
+  const header=photo=>{
+    if(!icon)return;
+    const pic=document.createElement("span"),letter=document.createElement("span");
+    letter.id="userInitial";letter.textContent=name[0].toUpperCase();
+    pic.id="headerAvatar";pic.style.cssText="position:static;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;overflow:hidden";
+    if(isPhoto(photo)){const img=new Image();img.src=photo;img.alt="You";img.style.cssText="width:100%;height:100%;object-fit:cover";pic.append(img)}
+    else pic.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg>';
+    icon.style.overflow="visible";icon.replaceChildren(pic,letter);
+  };
+  header(readPhoto());
+  getDoc(doc(db,"users",user.uid)).then(d=>{const p=d.data()?.photo;if(isPhoto(p))header(p)}).catch(()=>{});
+
+  const key="cbt_seen_"+user.uid,onAlerts=location.pathname.endsWith("announcements.html");
+  const seen=()=>+localStorage.getItem(key)||0;
+  let dot=bell&&(bell.querySelector("i")||bell.appendChild(document.createElement("i")));
+  if(dot){bell.style.position="relative";dot.style.cssText="position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#22C55E;display:none"}
+  const latest={};
+  const update=()=>{
+    const newest=Math.max(0,...Object.values(latest));
+    if(onAlerts&&newest)localStorage.setItem(key,newest);
+    if(dot)dot.style.display=newest>seen()?"block":"none";
+  };
+  const notify=async(title,body,id)=>{
+    if(!("Notification" in window)||Notification.permission!=="granted")return;
+    const reg=await navigator.serviceWorker?.ready;
+    reg?.showNotification(title,{body,tag:id,icon:"./icon-192.png"});
+  };
+  const watch=(name,source,show)=>{
+    let first=true;
+    onSnapshot(source,snap=>{
+      latest[name]=Math.max(0,...snap.docs.map(d=>d.data()).filter(d=>!d.hidden).map(d=>d.at?.seconds||0));
+      snap.docChanges().forEach(c=>{const d=c.doc.data();
+        // alert the phone for items that arrived since the last look
+        if(c.type==="added"&&!d.hidden&&(d.at?.seconds||0)>seen()&&(!first||seen()))show(d,c.doc.id)});
+      first=false;update();
+    },()=>{});
+  };
+  watch("news",collection(db,"announcements"),(d,id)=>notify(d.title,d.body,id));
+  watch("mine",query(collection(db,"notifications"),where("to","==",user.uid)),(d,id)=>notify("Your Premium code","Open CBT 300+ to activate it.",id));
+});
+// the phone asks for permission when the student taps the bell
+bell?.addEventListener("click",()=>{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()});
