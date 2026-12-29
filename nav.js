@@ -18,6 +18,9 @@ st.textContent=".bell i{display:none}.ad .tag{flex:none}button,.mode{-webkit-use
 +".bottom{top:0;right:auto;width:76px;flex-direction:column;justify-content:flex-start;gap:8px;padding:12px 8px;border-top:0;border-right:1px solid var(--line,#eee);transition:width .25s ease}"
 +".nv{padding:10px 6px;border-radius:10px}.nv:hover,.nv.on{background:rgba(22,163,74,.1)}.nv-toggle{display:block;background:none;border:0;font-size:22px;cursor:pointer;color:inherit;padding:6px}"
 +".bottom.open{width:25vw;box-shadow:8px 0 24px rgba(0,0,0,.12)}.bottom.open .nv{flex-direction:row;gap:12px;font-size:15px;padding:12px}}";
+st.textContent+="header img{width:104px!important;height:44px!important;object-fit:cover;object-position:50% 42%}.nv-logo{display:none}"
++"@media(min-width:1024px){body{padding-left:224px!important}.wrap{max-width:900px!important}header>img{visibility:hidden}.bottom,.bottom.open{width:224px!important;box-shadow:none}.bottom .nv-toggle{display:none}.bottom .nv,.bottom.open .nv{flex-direction:row;justify-content:flex-start;gap:14px;font-size:15px;padding:13px 16px}.nv-logo{display:block;width:150px;height:64px;margin:4px auto 14px;background:url('./logo.png') -12px -47px/172px 172px no-repeat}}";
 document.head.appendChild(st);
+var logo=document.createElement("div");logo.className="nv-logo";logo.setAttribute("aria-label","CBT 300+");bar.prepend(logo);
 bar.querySelector(".nv-toggle").onclick=function(){bar.classList.toggle("open")};
 })();

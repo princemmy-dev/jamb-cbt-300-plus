@@ -28,10 +28,33 @@ export default async function({db,fs,user}){
   if($("goalBox")){const p=Math.min(100,Math.round(today/20*100));
     $("goalBox").innerHTML='<div style="flex:1"><h4>Daily Practice Goal</h4><p>'+today+' of 20 questions today</p><div class="bar"><div style="width:'+p+'%"></div></div></div><b>'+p+'%</b>'}
 
+  if($("countdown")){
+    try{
+      const events=(await rows(collection(db,"materials"))).filter(m=>m.type==="Event").map(m=>({...m,left:new Date(m.date+"T00:00")-Date.now()})).filter(m=>m.left>-864e5).sort((a,b)=>a.left-b.left).slice(0,3);
+      $("countdown").innerHTML=events.map(m=>{const d=Math.ceil(m.left/864e5);return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#064E3B;color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px"><div><b>'+esc(m.title)+'</b><br><small>'+esc(new Date(m.date+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}))+'</small></div><div style="text-align:center;color:#A3E635;font:800 24px system-ui">'+(d>0?d:"Today")+(d>0?'<br><small style="font-size:11px">day'+(d>1?"s":"")+' left</small>':"")+'</div></div>'}).join("");
+    }catch(e){}
+  }
   if($("ranks")){
     try{
-      const top=await rows(query(collection(db,"ranks"),orderBy("points","desc"),limit(+$("ranks").dataset.top||50)));
-      $("ranks").innerHTML=top.filter(r=>r.points>0).map((r,i)=>box((i<3?'<svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:8px" fill="'+['#F5B700','#9CA3AF','#CD7F32'][i]+'"><path d="M7 3h10v2h4v2a5 5 0 0 1-4.5 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.5 12 5 5 0 0 1 3 7V5h4zM5 7a3 3 0 0 0 2 2.8V7zm14 0h-2v2.8A3 3 0 0 0 19 7z"/></svg>':'')+'<b>'+(i+1)+'. '+esc(r.name)+(r.id===user.uid?" (you)":"")+'</b><span style="float:right">'+esc(r.points)+' pts</span>')).join("")||box("No rankings yet. Finish an exam to appear here.");
+      const want=+$("ranks").dataset.top||50;
+      const top=(await rows(query(collection(db,"ranks"),orderBy("points","desc"),limit(50)))).filter(r=>r.points>0);
+      const colour=["#F5B700","#9CA3AF","#CD7F32"];
+      const cup=i=>'<svg width="30" height="30" viewBox="0 0 24 24" fill="'+colour[i]+'"><path d="M7 3h10v2h4v2a5 5 0 0 1-4.5 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.5 12 5 5 0 0 1 3 7V5h4zM5 7a3 3 0 0 0 2 2.8V7zm14 0h-2v2.8A3 3 0 0 0 19 7z"/></svg>';
+      const face=r=>'<span style="display:inline-flex;width:42px;height:42px;border-radius:50%;background:#DCFCE7;color:#166534;align-items:center;justify-content:center;font-weight:800">'+esc(String(r.name||"?")[0].toUpperCase())+'</span>';
+      const row=(r,i)=>'<div style="display:flex;align-items:center;gap:12px;background:var(--card,#fff);border:'+(r.id===user.uid?"2px solid #16A34A":"1px solid var(--line,#e5e7eb)")+';border-radius:14px;padding:10px 14px;margin-bottom:8px"><b style="width:26px">'+(i<3?cup(i):i+1)+'</b>'+face(r)+'<b style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(r.name)+'</b><b style="color:#15803D">'+esc(r.points)+'</b></div>';
+      const full=want>=50,me=top.findIndex(r=>r.id===user.uid);
+      let h="";
+      if(full&&top.length){
+        h='<div style="display:flex;align-items:flex-end;gap:8px;background:linear-gradient(160deg,#0B7A45,#022C22);border-radius:20px;padding:18px 10px 0;margin-bottom:14px;color:#fff;text-align:center">'
+          +[1,0,2].filter(i=>top[i]).map(i=>'<div style="flex:1;min-width:0">'+face(top[i])+'<div style="font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(top[i].name)+'</div><small>'+esc(top[i].points)+' pts</small><div style="height:'+[96,72,56][i]+'px;margin-top:6px;border-radius:12px 12px 0 0;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center">'+cup(i)+'</div></div>').join("")+'</div>';
+      }
+      h+=top.slice(full?3:0,want).map((r,i)=>row(r,i+(full?3:0))).join("")||(top.length?"":box("No rankings yet. Finish an exam to appear here."));
+      $("ranks").innerHTML=h;
+      if(full&&me>-1&&get("cbt_premium")==="1"){
+        const b=document.createElement("button");b.textContent="Share my position (#"+(me+1)+")";b.style.cssText="width:100%;padding:14px;border:0;border-radius:12px;background:#15803D;color:#fff;font-weight:800;margin-top:6px";
+        b.onclick=()=>import("./share.js").then(m=>m.shareCard("#"+(me+1),"My leaderboard position, "+top[me].points+" points","I am number "+(me+1)+" on the CBT 300+ leaderboard"));
+        $("ranks").append(b);
+      }
     }catch(e){$("ranks").innerHTML=box("Rankings are not available right now.")}
   }
   if($("live-alerts")){

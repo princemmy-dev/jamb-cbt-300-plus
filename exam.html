@@ -181,18 +181,22 @@ if(p.get("mode")==="WAEC"||p.get("mode")==="JAMB"){mode=p.get("mode");document.g
 })();
 // uploaded questions and admin settings arrive from auth-guard.js
 var started=false;
-// shares a score card picture; the phone lists WhatsApp, Facebook, Instagram, X and others
 function shareScore(){
-  if(!navigator.onLine)return alert("Connect to the internet to share.");
-  var c=document.createElement("canvas");c.width=c.height=1080;var g=c.getContext("2d");
-  g.fillStyle="#064E3B";g.fillRect(0,0,1080,1080);g.textAlign="center";g.fillStyle="#fff";g.font="bold 80px sans-serif";g.fillText("CBT 300+",540,230);
-  g.fillStyle="#A3E635";g.font="bold 170px sans-serif";g.fillText(window.shareText.match(/\d+ \/ \d+/)[0],540,580);g.fillStyle="#fff";g.font="48px sans-serif";g.fillText("My "+mode+" practice score",540,760);
-  c.toBlob(function(blob){
-    var data={text:window.shareText},file=new File([blob],"cbt300-score.png",{type:"image/png"});
-    if(navigator.canShare&&navigator.canShare({files:[file]}))data.files=[file];
-    if(navigator.share)navigator.share(data).catch(function(){});else window.open("https://wa.me/?text="+encodeURIComponent(window.shareText));
-  });
+  var score=window.shareText.match(/\d+ \/ \d+/)[0];
+  import("./share.js").then(function(m){m.shareCard(score,"My "+mode+" practice score",window.shareText)});
 }
+// time warnings at 10, 5, 2, 1 minutes and 30 seconds
+var lastLeft=null;
+setInterval(function(){
+  if(!started||submitted)return;
+  [[600,"10 minutes"],[300,"5 minutes"],[120,"2 minutes"],[60,"1 minute"],[30,"30 seconds"]].forEach(function(w){
+    if(lastLeft===null||lastLeft<=w[0]||timeLeft>w[0])return;
+    var m=document.createElement("div");m.setAttribute("role","alert");m.textContent="⏰ "+w[1]+" left";
+    m.style.cssText="position:fixed;top:90px;left:50%;transform:translateX(-50%);z-index:200;background:"+(w[0]<=60?"#B91C1C":"#B45309")+";color:#fff;font-weight:800;padding:14px 22px;border-radius:99px;white-space:nowrap";
+    document.body.appendChild(m);setTimeout(function(){m.remove()},5000);if(navigator.vibrate)navigator.vibrate(300);
+  });
+  lastLeft=timeLeft;
+},500);
 function startExam(sets,settings,prem){
   if(started)return;started=true;
   var esc=function(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;")};

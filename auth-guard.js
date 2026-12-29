@@ -79,6 +79,10 @@ async function banners(){
   const box=document.getElementById("slides");if(!box)return;
   let items=[];
   try{items=(await getDocs(collection(db,"banners"))).docs.map(d=>d.data()).filter(b=>!b.hidden&&b.image.startsWith("data:image/jpeg;base64,")).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0))}catch(e){return}
+  try{
+    const set=(await getDocs(query(collection(db,"materials"),where("type","==","Banner settings")))).docs.map(d=>d.data()).filter(d=>!d.hidden).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0))[0];
+    if(set)items=items.slice(0,set.count);
+  }catch(e){}
   if(!items.length)return;
   // one dot per banner
   const bar=document.querySelector(".dot")?.parentNode;

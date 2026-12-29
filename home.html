@@ -55,6 +55,7 @@ body.premium .free-only,body.premium #adBanner{display:none}
 </div>
 <div class="dots"><button class="dot on" aria-label="Slide 1"></button><button class="dot" aria-label="Slide 2"></button><button class="dot" aria-label="Slide 3"></button></div>
 </div>
+<div id="countdown"></div>
 <div class="modes">
 <div class="mode blue" onclick="location.href='./test.html?exam=JAMB'"><div class="mode-top"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13l2 2 4-4"/></svg></div><div><b>JAMB MODE</b><br><small>UTME</small></div></div><h4>Full CBT Practice</h4><p>120 Min</p><div class="go">Start Now <span>→</span></div></div>
 <div class="mode green" onclick="location.href='./test.html?exam=WAEC'"><div class="mode-top"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h8"/></svg></div><div><b>WAEC MODE</b><br><small>SSCE</small></div></div><h4>Objective Theory</h4><p>WAEC ✓</p><div class="go">Start Now <span>→</span></div></div>
@@ -90,6 +91,13 @@ body.premium .free-only,body.premium #adBanner{display:none}
 <script>
 function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
 var subjOpen=false;
+// subjects added in admin join the list
+function addSubjects(names){
+var row=document.getElementById("subjRow"),have=[].map.call(row.querySelectorAll(".sub b"),function(b){return b.textContent.toLowerCase()});
+names.forEach(function(n){if(have.indexOf(n.toLowerCase())>-1)return;have.push(n.toLowerCase());
+var d=document.createElement("div");d.className="sub sub-hidden";d.style.display=subjOpen?"block":"none";d.onclick=function(){location.href="./exam.html?subject="+encodeURIComponent(n)};
+var t=document.createElement("div");t.className="thumb";t.style.background="#DCFCE7";t.style.color="#166534";t.style.fontSize="24px";t.style.fontWeight="800";t.textContent=n.charAt(0).toUpperCase();
+var b=document.createElement("b");b.textContent=n;d.append(t,b);row.appendChild(d)})}
 function toggleSubjects(){
 subjOpen=!subjOpen;
 document.getElementById("subjRow").classList.toggle("expanded",subjOpen);
