@@ -1,6 +1,6 @@
 // Sends visitors who are not signed in to the login page, and handles logout
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,setDoc,getDoc,getDocs,collection,query,where,orderBy,limit,writeBatch,serverTimestamp,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,setDoc,getDoc,getDocs,collection,query,where,orderBy,limit,writeBatch,serverTimestamp,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const app=initializeApp({
@@ -9,7 +9,7 @@ const app=initializeApp({
   projectId:"cbt-300-plus",
   appId:"1:749925363262:web:8d488cf23fb30a0146eb6f"
 });
-const auth=getAuth(app),db=getFirestore(app);
+const auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
 
 const forget=keys=>{try{keys.forEach(k=>localStorage.removeItem(k))}catch(e){}};
 
@@ -80,8 +80,15 @@ async function banners(){
   let items=[];
   try{items=(await getDocs(collection(db,"banners"))).docs.map(d=>d.data()).filter(b=>!b.hidden&&b.image.startsWith("data:image/jpeg;base64,")).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0))}catch(e){return}
   if(!items.length)return;
+  // one dot per banner
+  const bar=document.querySelector(".dot")?.parentNode;
+  if(bar){
+    const step=()=>box.clientWidth+10;
+    bar.replaceChildren(...items.map((b,i)=>{const d=document.createElement("button");d.className=i?"dot":"dot on";d.ariaLabel="Slide "+(i+1);d.onclick=()=>box.scrollTo({left:i*step(),behavior:"smooth"});return d}));
+    bar.style.flexWrap="wrap";
+    box.addEventListener("scroll",()=>{const n=Math.round(box.scrollLeft/step());[...bar.children].forEach((d,i)=>d.classList.toggle("on",i===n))});
+  }
   box.replaceChildren(...items.map(b=>{const a=document.createElement("a"),img=document.createElement("img");a.className="hero";a.href=b.link;a.style.padding="0";img.src=b.image;img.alt="Announcement";img.style.cssText="width:100%;aspect-ratio:2/1;object-fit:cover;display:block";a.append(img);return a}));
-  document.querySelectorAll(".dot").forEach((d,i)=>d.style.display=i<items.length&&items.length>1?"":"none");
 }
 
 // faster repeat visits
@@ -256,3 +263,15 @@ onAuthStateChanged(auth,async user=>{
 });
 // the phone asks for permission when the student taps the bell
 bell?.addEventListener("click",()=>{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()});
+
+// Save content on the phone while online so the app works offline later
+onAuthStateChanged(auth,async user=>{
+  if(!user)return;
+  if(window.addSubjects)getDocs(collection(db,"subjects")).then(s=>window.addSubjects(s.docs.map(d=>d.data()).filter(d=>!d.hidden).map(d=>d.name))).catch(()=>{});
+  if(!navigator.onLine||Date.now()-(+localStorage.getItem("cbt_saved")||0)<36e5)return;
+  try{
+    await Promise.all(["questions","materials","books","chapters","subjects","announcements","banners"].map(n=>getDocs(collection(db,n))));
+    await getDoc(doc(db,"premium",user.uid));
+    localStorage.setItem("cbt_saved",Date.now());
+  }catch(e){}
+});

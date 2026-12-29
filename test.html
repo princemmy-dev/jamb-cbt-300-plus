@@ -17,10 +17,12 @@ var prem=false;try{prem=localStorage.getItem("cbt_premium")==="1"}catch(e){}
 $("t").innerHTML=(prem?[30,60,90,120]:[10,20]).map(function(m){return "<option value="+m+">"+m+" minutes</option>"}).join("");
 $("t").selectedIndex=$("t").options.length-1;
 $("tnote").textContent=prem?"":"Free: 10 questions per subject. Premium gives more questions and longer times.";
+var SUBJECTS=["English","Maths","Physics","Chemistry","Biology","Economics","Government","CRS"];
+function addSubjects(list){list.forEach(function(s){if(SUBJECTS.indexOf(s)<0)SUBJECTS.push(s)});draw()}
 function draw(){
 $("rule").textContent=exam==="JAMB"?"English plus 3 others.":"Pick any subjects.";
 $("subs").innerHTML="";
-["English","Maths","Physics","Chemistry","Biology","Economics","Government","CRS"].forEach(function(s){
+SUBJECTS.forEach(function(s){
 var b=document.createElement("button");b.textContent=s;b.className=picked.indexOf(s)>-1?"on":"";
 b.onclick=function(){var i=picked.indexOf(s);$("msg").textContent="";
 if(exam==="JAMB"&&s==="English")return;
@@ -32,5 +34,6 @@ if(exam==="JAMB"&&picked.length!==4){$("msg").textContent="Choose "+(4-picked.le
 if(!picked.length){$("msg").textContent="Choose at least one subject.";return}
 location.href="./exam.html?mode="+exam+"&subject="+picked[0]+"&subjects="+picked.join(",")+"&t="+$("t").value};
 draw();
+if(new URLSearchParams(location.search).get("exam")==="WAEC")$("exam").children[1].click();
 </script></div><div class="bottom"></div>
 <script src="./nav.js"></script><script type="module" src="./auth-guard.js"></script></body></html>

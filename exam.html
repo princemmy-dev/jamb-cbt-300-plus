@@ -163,10 +163,15 @@ function submitExam(){if(submitted)return;submitted=true;clearInterval(timerInt)
 counted().forEach(function(n){var qs=QUESTIONS[n],sc=0;qs.forEach(function(q,i){if((all[n]||{})[i]===q.a)sc++});score+=sc;total+=qs.length;rows+="<p>"+n+": "+sc+" / "+qs.length+"</p>";results.push({subject:n,mode:mode,score:sc,total:qs.length,date:new Date().toLocaleDateString()})});
 var pct=Math.round(score/total*100),pts=score*10;
 try{localStorage.setItem("cbt_points",parseInt(localStorage.getItem("cbt_points")||"0")+pts);var hist=JSON.parse(localStorage.getItem("cbt_results")||"[]");localStorage.setItem("cbt_results",JSON.stringify(results.concat(hist).slice(0,20)));localStorage.setItem("cbt_qdone",parseInt(localStorage.getItem("cbt_qdone")||"0")+total)}catch(e){}
+var shown=score+" / "+total;
+if(mode==="JAMB"){var took=ORDER.length<=4?ORDER:counted().slice(0,4),agg=0;rows="";took.forEach(function(n){var right=0;QUESTIONS[n].forEach(function(q,i){if((all[n]||{})[i]===q.a)right++});var m=QUESTIONS[n].length?Math.round(right/QUESTIONS[n].length*100):0;agg+=m;rows+="<p>"+n+": "+m+" / 100</p>"});shown=agg+" / 400";pct=Math.round(agg/4)}
+window.shareText="I scored "+shown+" in "+mode+" practice on CBT 300+";
 var msg=pct>=80?"Excellent! 300+ level":pct>=50?"Good — keep pushing":"Keep practicing — you will get there";
 render();
-document.getElementById("resultBox").innerHTML='<div class="result"><small>'+mode+' Practice</small><div class="score">'+score+' / '+total+'</div><p>'+pct+'% • +'+pts+' points • '+msg+'</p>'+rows+'<button class="btn next" onclick="reviewAll()">Review Answers</button> <button class="btn prev" style="margin-top:8px" onclick="location.href=\'./home.html\'">Back to Home</button></div>';
-document.getElementById("resultBox").style.display="block";document.getElementById("resultBox").scrollIntoView({behavior:"smooth"})}
+document.getElementById("resultBox").innerHTML='<div class="result"><small>'+mode+' Practice</small><div class="score">'+shown+'</div><p>'+pct+'% • +'+pts+' points • '+msg+'</p>'+rows+'<button class="btn next" onclick="reviewAll()">Review Answers</button> <button class="btn prev" style="margin-top:8px" onclick="location.href=\'./home.html\'">Back to Home</button></div>';
+document.getElementById("resultBox").style.display="block";
+var prem=false;try{prem=localStorage.getItem("cbt_premium")==="1"}catch(e){}
+if(prem){var sb=document.createElement("button");sb.className="btn next";sb.textContent="Share my score";sb.style.marginTop="8px";sb.onclick=shareScore;document.querySelector("#resultBox .result").appendChild(sb)}document.getElementById("resultBox").scrollIntoView({behavior:"smooth"})}
 function reviewAll(){cur=0;render();window.scrollTo({top:0,behavior:"smooth"})}
 try{document.getElementById("userInitial").textContent=(localStorage.getItem("cbt_name")||"S").charAt(0).toUpperCase()}catch(e){}
 getParams();
@@ -176,6 +181,18 @@ if(p.get("mode")==="WAEC"||p.get("mode")==="JAMB"){mode=p.get("mode");document.g
 })();
 // uploaded questions and admin settings arrive from auth-guard.js
 var started=false;
+// shares a score card picture; the phone lists WhatsApp, Facebook, Instagram, X and others
+function shareScore(){
+  if(!navigator.onLine)return alert("Connect to the internet to share.");
+  var c=document.createElement("canvas");c.width=c.height=1080;var g=c.getContext("2d");
+  g.fillStyle="#064E3B";g.fillRect(0,0,1080,1080);g.textAlign="center";g.fillStyle="#fff";g.font="bold 80px sans-serif";g.fillText("CBT 300+",540,230);
+  g.fillStyle="#A3E635";g.font="bold 170px sans-serif";g.fillText(window.shareText.match(/\d+ \/ \d+/)[0],540,580);g.fillStyle="#fff";g.font="48px sans-serif";g.fillText("My "+mode+" practice score",540,760);
+  c.toBlob(function(blob){
+    var data={text:window.shareText},file=new File([blob],"cbt300-score.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]}))data.files=[file];
+    if(navigator.share)navigator.share(data).catch(function(){});else window.open("https://wa.me/?text="+encodeURIComponent(window.shareText));
+  });
+}
 function startExam(sets,settings,prem){
   if(started)return;started=true;
   var esc=function(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
@@ -183,6 +200,13 @@ function startExam(sets,settings,prem){
   (sets||[]).filter(function(d){return d.exam===mode}).forEach(function(d){
     (d.items||[]).forEach(function(q){(mine[d.subject]=mine[d.subject]||[]).push({q:esc(q.q),o:q.o.map(esc),a:q.a,e:q.e?esc(q.e):"No explanation yet."})})});
   var c=settings||{},jamb=mode==="JAMB";
+  // subjects added in admin get their own button
+  Object.keys(mine).forEach(function(k){if(!QUESTIONS[k])QUESTIONS[k]=[]});
+  var want=(new URLSearchParams(location.search).get("subjects")||"").split(",").filter(function(k){return QUESTIONS[k]});
+  ORDER=want.length?want:Object.keys(QUESTIONS).filter(function(k){return (mine[k]||QUESTIONS[k]).length});
+  var bar=document.querySelector(".chip").parentNode,asked=want[0]||new URLSearchParams(location.search).get("subject");
+  subject=ORDER.indexOf(asked)>-1?asked:ORDER[0];
+  bar.replaceChildren.apply(bar,ORDER.map(function(k){var b=document.createElement("button");b.className="chip";b.textContent=k;b.onclick=function(){openSubject(k)};return b}));
   if(prem===undefined){try{prem=localStorage.getItem("cbt_premium")==="1"}catch(e){prem=false}}
   Object.keys(QUESTIONS).forEach(function(k){
     var list=mine[k]||QUESTIONS[k];

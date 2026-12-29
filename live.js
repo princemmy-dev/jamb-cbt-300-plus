@@ -31,7 +31,7 @@ export default async function({db,fs,user}){
   if($("ranks")){
     try{
       const top=await rows(query(collection(db,"ranks"),orderBy("points","desc"),limit(+$("ranks").dataset.top||50)));
-      $("ranks").innerHTML=top.filter(r=>r.points>0).map((r,i)=>box('<b>'+(i+1)+'. '+esc(r.name)+(r.id===user.uid?" (you)":"")+'</b><span style="float:right">'+esc(r.points)+' pts</span>')).join("")||box("No rankings yet. Finish an exam to appear here.");
+      $("ranks").innerHTML=top.filter(r=>r.points>0).map((r,i)=>box((i<3?'<svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:8px" fill="'+['#F5B700','#9CA3AF','#CD7F32'][i]+'"><path d="M7 3h10v2h4v2a5 5 0 0 1-4.5 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.5 12 5 5 0 0 1 3 7V5h4zM5 7a3 3 0 0 0 2 2.8V7zm14 0h-2v2.8A3 3 0 0 0 19 7z"/></svg>':'')+'<b>'+(i+1)+'. '+esc(r.name)+(r.id===user.uid?" (you)":"")+'</b><span style="float:right">'+esc(r.points)+' pts</span>')).join("")||box("No rankings yet. Finish an exam to appear here.");
     }catch(e){$("ranks").innerHTML=box("Rankings are not available right now.")}
   }
   if($("live-alerts")){
@@ -41,12 +41,25 @@ export default async function({db,fs,user}){
     $("loading")?.remove();
   }
   if($("live-library")){
+    const root=$("live-library"),view=new URLSearchParams(location.search).get("view")||"library";
+    const title={library:"My Library",summary:"Novel Summaries"}[view]||view;
+    const el=(tag,text,click)=>{const x=document.createElement(tag);if(text)x.textContent=text;if(click){x.onclick=click;x.style.cssText="display:block;width:100%;text-align:left;padding:14px;margin-bottom:10px;border-radius:14px;border:1px solid var(--line,#e5e7eb);background:var(--card,#fff);color:inherit;font:600 14px system-ui;cursor:pointer"}return x};
+    const page=(heading,...items)=>{const body=el("div");body.style.paddingBottom="20px";body.append(el("h2",heading),el("br"),...items);root.replaceChildren(body);scrollTo(0,0)};
+    const text=t=>{const p=el("p",t);p.style.cssText="white-space:pre-wrap;line-height:1.7;margin-bottom:18px";return p};
     try{
-      const [books,chapters,materials]=await Promise.all(["books","chapters","materials"].map(n=>rows(collection(db,n))));
-      const read=(title,body)=>'<details style="margin-top:8px"><summary>'+esc(title)+'</summary><p style="white-space:pre-wrap;margin-top:6px">'+esc(body)+'</p></details>';
-      const h=books.map(b=>box((String(b.cover).startsWith("data:image/jpeg;base64,")?'<img src="'+esc(b.cover)+'" alt="" style="width:90px;border-radius:8px;display:block">':'')+'<b>'+esc(b.title)+'</b>'+chapters.filter(c=>c.bookId===b.id).sort((x,y)=>newest(y,x)).map(c=>read(c.title,c.body)).join(""))).join("")
-        +materials.filter(m=>m.type==="Syllabus"||m.type==="Lesson notes").sort(newest).map(m=>box('<small>'+esc(m.type)+' · '+esc(m.subject)+'</small>'+read(m.title,m.body))).join("");
-      $("live-library").innerHTML='<h2>Library</h2><br>'+(h||box("Nothing has been added yet."));
-    }catch(e){$("live-library").textContent="Could not load the library."}
+      if(view==="Syllabus"||view==="Lesson notes"){
+        const list=(await rows(collection(db,"materials"))).filter(m=>m.type===view).sort(newest);
+        const home=()=>page(title,...(list.length?list.map(m=>el("button",m.subject+": "+m.title,()=>page(m.title,el("button","‹ Back",home),text(m.body)))):[el("p","Nothing has been added yet.")]));
+        home();
+      }else{
+        const [books,chapters]=await Promise.all(["books","chapters"].map(n=>rows(collection(db,n))));
+        const list=books.filter(b=>(b.shelf||"library")===view);
+        const home=()=>page(title,...(list.length?list.map(b=>{const x=el("button",null,()=>open(b));if(String(b.cover).startsWith("data:image/jpeg;base64,")){const i=el("img");i.src=b.cover;i.alt="";i.style.cssText="width:70px;border-radius:8px;margin-right:12px;vertical-align:middle";x.append(i)}x.append(b.title);return x}):[el("p","No books yet.")]));
+        const open=b=>{const ch=chapters.filter(c=>c.bookId===b.id).sort((x,y)=>newest(y,x));
+          const read=i=>page(ch[i].title,el("button","‹ Chapters",()=>open(b)),text(ch[i].body),...(i>0?[el("button","Previous chapter",()=>read(i-1))]:[]),...(i<ch.length-1?[el("button","Next chapter ›",()=>read(i+1))]:[]));
+          page(b.title,el("button","‹ Books",home),...(ch.length?ch.map((c,i)=>el("button",(i+1)+". "+c.title,()=>read(i))):[el("p","No chapters yet.")]))};
+        home();
+      }
+    }catch(e){root.textContent="Could not load. Connect to the internet once, then try again."}
   }
 }
