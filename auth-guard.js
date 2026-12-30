@@ -277,7 +277,8 @@ bell?.addEventListener("click",()=>{if("Notification" in window&&Notification.pe
 // Save content on the phone while online so the app works offline later
 onAuthStateChanged(auth,async user=>{
   if(!user)return;
-  if(window.addSubjects)getDocs(collection(db,"subjects")).then(s=>window.addSubjects(s.docs.map(d=>d.data()).filter(d=>!d.hidden).map(d=>d.name))).catch(()=>{});
+  // an added subject shows only once it has questions
+  if(window.addSubjects)Promise.all(["subjects","questions"].map(n=>getDocs(collection(db,n)).then(s=>s.docs.map(d=>d.data()).filter(d=>!d.hidden)))).then(([subjects,sets])=>window.addSubjects(subjects.map(s=>s.name).filter(n=>sets.some(q=>q.subject===n&&q.items?.length)))).catch(()=>{});
   if(!navigator.onLine||Date.now()-(+localStorage.getItem("cbt_saved")||0)<36e5)return;
   try{
     await Promise.all(["questions","materials","books","chapters","subjects","announcements","banners"].map(n=>getDocs(collection(db,n))));
