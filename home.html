@@ -90,7 +90,8 @@ function showBanners(all){
   box.ontouchstart=function(){clearInterval(bannerTimer)};box.ontouchend=play;
   play();
 }
-try{showBanners(JSON.parse(localStorage.getItem("cbt_banners")||"[]"))}catch(e){}
+// wait for the whole page, because the countdown area sits further down
+document.addEventListener("DOMContentLoaded",function(){try{showBanners(JSON.parse(localStorage.getItem("cbt_banners")||"[]"))}catch(e){}});
 </script>
 </div>
 <div id="countdown"></div>
