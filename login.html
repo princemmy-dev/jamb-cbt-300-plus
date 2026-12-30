@@ -170,5 +170,17 @@ $("switchBtn").onclick=()=>setMode(mode==="create"?"login":"create");
 $("email").value=read("cbt_email")||"";
 setMode(read("cbt_email")?"login":"create");
 </script>
+<script>
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");
+// shows an Install button when the phone says the app can be installed
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();
+  if(document.getElementById("installBtn"))return;
+  var b=document.createElement("button");b.id="installBtn";b.type="button";b.textContent="Install CBT 300+ app";
+  b.style.cssText="display:block;width:100%;max-width:380px;margin:16px auto 0;padding:14px;border:2px solid #15803D;border-radius:12px;background:#fff;color:#15803D;font:700 15px system-ui";
+  b.onclick=function(){e.prompt();b.remove()};
+  (document.querySelector(".wrap")||document.body).appendChild(b);
+});
+</script>
 </body>
 </html>
