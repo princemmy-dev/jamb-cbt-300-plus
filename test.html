@@ -15,6 +15,10 @@ body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);pad
 var $=function(i){return document.getElementById(i)},exam="JAMB",picked=["English"];
 var prem=false;try{prem=localStorage.getItem("cbt_premium")==="1"}catch(e){}
 $("t").innerHTML=(prem?[30,60,90,120]:[10,20]).map(function(m){return "<option value="+m+">"+m+" minutes</option>"}).join("");
+// tap a chip instead of opening the phone's list
+setTimeout(function(){var s=$("t"),row=document.createElement("div");row.className="chips";s.style.display="none";
+[].forEach.call(s.options,function(o){var b=document.createElement("button");b.type="button";b.textContent=o.value+" min";b.onclick=function(){s.value=o.value;[].forEach.call(row.children,function(x){x.className=x===b?"on":""})};if(o.value===s.value)b.className="on";row.appendChild(b)});
+s.parentNode.insertBefore(row,s)},0);
 $("t").selectedIndex=$("t").options.length-1;
 $("tnote").textContent=prem?"":"Free: 10 questions per subject. Premium gives more questions and longer times.";
 var SUBJECTS=["English","Maths","Physics","Chemistry","Biology","Economics","Government","CRS"];

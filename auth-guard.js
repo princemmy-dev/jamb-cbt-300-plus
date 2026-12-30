@@ -1,7 +1,7 @@
 import {getDocsFromCache} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 // Sends visitors who are not signed in to the login page, and handles logout
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,setDoc,getDoc,getDocs,collection,query,where,orderBy,limit,writeBatch,serverTimestamp,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,setDoc,getDoc,getDocs as serverDocs,collection,query,where,orderBy,limit,writeBatch,serverTimestamp,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const app=initializeApp({
@@ -314,4 +314,10 @@ async function guide(){
     };
     search.oninput=draw;draw();
   }catch(e){box.textContent="Could not load. Check your internet."}
+}
+
+// saved content first, so pages do not wait for the network; it refreshes quietly
+async function getDocs(q){
+  try{const c=await getDocsFromCache(q);if(!c.empty){serverDocs(q).catch(()=>{});return c}}catch(e){}
+  return serverDocs(q);
 }

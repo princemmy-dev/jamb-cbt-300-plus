@@ -27,12 +27,12 @@ bar.querySelector(".nv-toggle").onclick=function(){bar.classList.toggle("open")}
 
 // every "Loading..." message becomes a bouncing graduation cap in the middle of the screen
 (function(){
-var css=document.createElement("style");css.textContent=".spin{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:90;display:flex;flex-direction:column;align-items:center;pointer-events:none}"
-+".spin svg{width:74px;height:74px;animation:hop 1.1s cubic-bezier(.45,0,.55,1) infinite}.spin i{display:block;width:44px;height:7px;border-radius:50%;background:rgba(6,78,59,.25);animation:shade 1.1s ease-in-out infinite}"
-+".spin p{display:flex;gap:6px;margin:12px 0 0}.spin b{width:8px;height:8px;border-radius:50%;background:#16A34A;animation:dot 1s ease-in-out infinite}.spin b:nth-child(2){animation-delay:.15s}.spin b:nth-child(3){animation-delay:.3s}"
-+"@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(-12deg)}}@keyframes shade{50%{transform:scale(.55);opacity:.4}}@keyframes dot{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}";
+var css=document.createElement("style");css.textContent=".spin{position:fixed;top:50%;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;z-index:90;pointer-events:none}"
++".spin s{position:absolute;inset:0;border-radius:50%;border:5px solid rgba(22,163,74,.18);border-top-color:#16A34A;animation:turn .8s linear infinite;will-change:transform}"
++".spin svg{position:absolute;left:20px;top:20px;width:44px;height:44px}@keyframes turn{to{transform:rotate(360deg)}}"
++".video{background:var(--card,#fff)!important;border:1px solid var(--line,#E5E7EB);border-radius:16px!important;padding:16px!important;line-height:1.6;margin-bottom:12px}.video b{font-size:15px}.video .send{margin:10px 0 0}#guide>small{display:block;text-align:center;color:#6B7280;margin-top:8px}";
 document.head.appendChild(css);
-var art='<svg viewBox="0 0 64 64"><path d="M32 12 2 25l30 13 30-13z" fill="#0B7A45"/><path d="M15 34v11c0 5 8 9 17 9s17-4 17-9V34L32 42z" fill="#16A34A"/><path d="M56 28v18" stroke="#A3E635" stroke-width="3"/><circle cx="56" cy="49" r="4" fill="#A3E635"/></svg><i></i><p><b></b><b></b><b></b></p>';
+var art='<s></s><svg viewBox="0 0 64 64"><path d="M32 12 2 25l30 13 30-13z" fill="#0B7A45"/><path d="M15 34v11c0 5 8 9 17 9s17-4 17-9V34L32 42z" fill="#16A34A"/></svg>';
 function swap(){document.querySelectorAll("div,p").forEach(function(el){if(el.children.length||!/^Loading[^]{0,20}(\.\.\.|\u2026)$/.test(el.textContent.trim()))return;var s=document.createElement("div");s.className="spin";s.setAttribute("role","status");s.setAttribute("aria-label","Loading");s.innerHTML=art;el.replaceChildren(s)})}
 swap();new MutationObserver(swap).observe(document.body,{childList:true,subtree:true});
 })();
