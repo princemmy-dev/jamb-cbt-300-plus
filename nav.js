@@ -24,3 +24,10 @@ document.head.appendChild(st);
 var logo=document.createElement("div");logo.className="nv-logo";logo.setAttribute("aria-label","CBT 300+");bar.prepend(logo);
 bar.querySelector(".nv-toggle").onclick=function(){bar.classList.toggle("open")};
 })();
+
+// every "Loading..." message becomes a spinning circle
+(function(){
+var css=document.createElement("style");css.textContent=".spin{width:38px;height:38px;margin:26px auto;border-radius:50%;border:4px solid rgba(22,163,74,.2);border-top-color:#16A34A;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}";document.head.appendChild(css);
+function swap(){document.querySelectorAll("div,p").forEach(function(el){if(el.children.length||!/^Loading[^]{0,20}(\.\.\.|\u2026)$/.test(el.textContent.trim()))return;var s=document.createElement("div");s.className="spin";s.setAttribute("role","status");s.setAttribute("aria-label","Loading");el.replaceChildren(s)})}
+swap();new MutationObserver(swap).observe(document.body,{childList:true,subtree:true});
+})();

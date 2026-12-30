@@ -53,7 +53,7 @@ export default async function({db,fs,user}){
   }
   if($("live-alerts")){
     try{const list=(await rows(collection(db,"announcements"))).sort(newest);
-      $("live-alerts").insertAdjacentHTML("beforeend",list.map(a=>box('<b>'+esc(a.title)+'</b><p style="white-space:pre-wrap">'+esc(a.body)+'</p>')).join("")||box("No announcements yet."));
+      $("live-alerts").insertAdjacentHTML("beforeend",list.map(a=>box('<details><summary style="font-weight:700;font-size:14px;cursor:pointer">'+esc(a.title)+'</summary><p style="white-space:pre-wrap;margin-top:10px">'+esc(a.body)+'</p></details>')).join("")||box("No announcements yet."));
     }catch(e){}
     $("loading")?.remove();
   }
