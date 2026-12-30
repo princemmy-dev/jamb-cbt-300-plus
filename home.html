@@ -65,7 +65,7 @@ function showEvents(list){
 // a countdown is one more 2:1 slide
 function eventSlide(e){
   var a=document.createElement("div"),title=document.createElement("b"),clock=document.createElement("div");
-  a.style.cssText="flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;border-radius:16px;aspect-ratio:3/1;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;color:#fff";
+  a.style.cssText="flex:0 0 100%;min-width:0;scroll-snap-align:start;box-sizing:border-box;border-radius:16px;aspect-ratio:3/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;color:#fff";
   a.style.background=/^data:image\/jpeg;base64,/.test(e.image)?'linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.55)),url("'+e.image+'") center/cover':(/^#[0-9a-f]{6}$/i.test(e.color)?e.color:"#064E3B");
   title.textContent=e.title;title.style.cssText="font-size:17px;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.6)";
   clock.setAttribute("data-end",e.end);clock.style.cssText="display:flex;gap:6px";
@@ -74,7 +74,7 @@ function eventSlide(e){
 function tickClock(el){
   var s=Math.max(0,Math.floor((el.getAttribute("data-end")-Date.now())/1000));
   function two(n){return (n<10?"0":"")+n}
-  el.innerHTML=[[Math.floor(s/86400),"Days"],[two(Math.floor(s/3600)%24),"Hrs"],[two(Math.floor(s/60)%60),"Min"],[two(s%60),"Sec"]].map(function(x){return '<span style="min-width:54px;text-align:center;background:rgba(0,0,0,.45);border-radius:10px;padding:6px 4px"><b style="display:block;font:800 20px system-ui;font-variant-numeric:tabular-nums">'+x[0]+'</b><small>'+x[1]+'</small></span>'}).join("");
+  el.innerHTML=[[Math.floor(s/86400),"Days"],[two(Math.floor(s/3600)%24),"Hrs"],[two(Math.floor(s/60)%60),"Min"],[two(s%60),"Sec"]].map(function(x){return '<span style="min-width:52px;text-align:center;background:rgba(0,0,0,.45);border-radius:10px;padding:6px 4px"><b style="display:block;font:800 20px system-ui;font-variant-numeric:tabular-nums">'+x[0]+'</b><small>'+x[1]+'</small></span>'}).join("");
 }
 setInterval(function(){document.querySelectorAll("[data-end]").forEach(tickClock)},1000);
 function showBanners(all){
