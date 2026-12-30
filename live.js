@@ -1,3 +1,4 @@
+import {getDocsFromCache} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 // Fills the student pages with real data from the database
 export default async function({db,fs,user}){
   const {collection,doc,getDoc,getDocs,setDoc,query,orderBy,limit}=fs;
@@ -5,7 +6,8 @@ export default async function({db,fs,user}){
   const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
   const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
   const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-  const rows=async q=>(await getDocs(q)).docs.map(d=>({id:d.id,...d.data()})).filter(d=>!d.hidden);
+  const fast=async q=>{try{const c=await getDocsFromCache(q);if(!c.empty){getDocs(q).catch(()=>{});return c}}catch(e){}return getDocs(q)};
+  const rows=async q=>(await fast(q)).docs.map(d=>({id:d.id,...d.data()})).filter(d=>!d.hidden);
   const newest=(a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0);
   const box=h=>'<div style="background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:14px;padding:14px;margin-bottom:10px;font-size:13px;overflow-wrap:anywhere">'+h+'</div>';
 

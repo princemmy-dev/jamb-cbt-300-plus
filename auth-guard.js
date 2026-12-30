@@ -1,3 +1,4 @@
+import {getDocsFromCache} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 // Sends visitors who are not signed in to the login page, and handles logout
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,setDoc,getDoc,getDocs,collection,query,where,orderBy,limit,writeBatch,serverTimestamp,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -135,7 +136,8 @@ onAuthStateChanged(auth,async user=>{
 async function examContent(user){
   if(!window.startExam)return;
   try{
-    const live=async q=>(await getDocs(q)).docs.map(d=>d.data()).filter(d=>!d.hidden);
+    const fast=async q=>{try{const c=await getDocsFromCache(q);if(!c.empty){getDocs(q).catch(()=>{});return c}}catch(e){}return getDocs(q)};
+    const live=async q=>(await fast(q)).docs.map(d=>d.data()).filter(d=>!d.hidden);
     const sets=await live(collection(db,"questions"));
     const saved=(await live(query(collection(db,"materials"),where("type","==","Exam settings")))).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0));
     const exam=new URLSearchParams(location.search).get("mode")==="WAEC"?"WAEC":"JAMB";
