@@ -1,3 +1,4 @@
+import {reader} from "./reader.js";
 import {getDocsFromCache} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 // Fills the student pages with real data from the database
 export default async function({db,fs,user}){
@@ -68,7 +69,7 @@ export default async function({db,fs,user}){
         :step?"display:block;width:100%;padding:14px;margin-bottom:10px;border:0;border-radius:14px;background:#15803D;color:#fff;font:700 14px system-ui;cursor:pointer"
         :"display:block;width:100%;text-align:left;padding:16px;margin-bottom:10px;border-radius:16px;border:1px solid var(--line,#e5e7eb);border-left:5px solid #16A34A;background:var(--card,#fff);color:inherit;font:600 14px/1.45 system-ui;box-shadow:0 3px 10px rgba(0,0,0,.05);cursor:pointer"}return x};
     const page=(heading,...items)=>{const body=el("div");body.style.paddingBottom="20px";const h=el("h2",heading);h.style.cssText="font-size:21px;line-height:1.3;margin-bottom:14px";body.append(h,...items);root.replaceChildren(body);scrollTo(0,0)};
-    const text=t=>{const p=el("div",t);p.style.cssText="white-space:pre-wrap;font:16px/1.75 system-ui;background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:18px;padding:18px;margin-bottom:16px;overflow-wrap:anywhere";return p};
+    const text=reader;
     try{
       if(view==="Syllabus"||view==="Lesson notes"){
         const list=(await rows(collection(db,"materials"))).filter(m=>m.type===view).sort(newest);

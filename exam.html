@@ -155,6 +155,23 @@ function render(){var qs=QUESTIONS[subject];document.getElementById("examTitle")
 var last=cur===qs.length-1,finalSub=ORDER.indexOf(subject)===ORDER.length-1,nb=document.querySelector(".navrow .btn.next");
 nb.textContent=last?"Next Subject":"Next";nb.style.display=last&&finalSub?"none":"";
 document.querySelector(".btn.submit").style.display=submitted?"none":""}
+// question numbers sit under the buttons
+document.addEventListener("DOMContentLoaded",function(){var end=document.querySelector(".btn.submit"),dots=document.getElementById("dotsBox");if(end&&dots){end.after(dots);dots.style.marginTop="16px"}});
+// JAMB-style keys: A to D answer, N or right arrow next, P or left arrow previous, S submit, then Y or R
+document.addEventListener("keydown",function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  var k=e.key.toLowerCase(),box=document.querySelector("[role=dialog]");
+  if(box){var b=box.querySelectorAll("button");if(k==="y"){e.preventDefault();b[b.length-1].click()}else if(k==="r"||k==="n"||k==="escape"){e.preventDefault();b[0].click()}return}
+  if(typeof started!=="undefined"&&!started)return;
+  var total=QUESTIONS[subject].length&&QUESTIONS[subject][cur].o.length,n="abcde".indexOf(k);
+  if(k.length===1&&n>-1&&n<total)pick(n);
+  else if(k==="arrowdown"||k==="arrowup"){var at=answers[cur];pick(at===undefined?(k==="arrowdown"?0:total-1):(at+(k==="arrowdown"?1:total-1))%total)}
+  else if(k==="n"||k==="arrowright")nextQ();
+  else if(k==="p"||k==="arrowleft")prevQ();
+  else if(k==="s")endExam();
+  else return;
+  e.preventDefault();
+});
 function pick(i){if(submitted)return;answers[cur]=i;render()}
 function goQ(i){cur=i;render()}
 function nextQ(){if(cur<QUESTIONS[subject].length-1){cur++;render()}else nextSubject()}

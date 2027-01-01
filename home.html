@@ -131,11 +131,18 @@ document.addEventListener("DOMContentLoaded",function(){try{showBanners(JSON.par
 function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
 var subjOpen=false;
 // subjects added in admin join the list
+// a drawing for each added subject; a book for any other
+function subjectIcon(n){
+var k=n.toLowerCase(),map=[["further","M4 4h16L12 12l8 8H4"],["account","M6 3h12v18H6zM9 7h6M9 12h1M14 12h1M9 16h1M14 16h1"],["french","M5 21V4M5 4h14l-3 4 3 4H5"],["literature","M20 3C10 5 7 11 5 21M20 3c0 9-5 12-11 12"],["music","M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0"],["art","M12 3a9 9 0 1 0 0 18c3 0 0-4 3-4h3c5 0 2-14-6-14zM8 10h.1M12 7h.1M16 10h.1"],["irs","M15 3a9 9 0 1 0 6 13 8 8 0 0 1-6-13z"],["islam","M15 3a9 9 0 1 0 6 13 8 8 0 0 1-6-13z"],["geograph","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c4 5 4 13 0 18-4-5-4-13 0-18"],["computer","M4 5h16v11H4zM2 20h20"],["agric","M12 21V10M12 12C6 12 5 8 5 5c5 0 7 3 7 7zM12 10c0-4 2-7 7-7 0 4-2 7-7 7z"],["commerce","M3 5h3l2 11h10l3-8H7M9 20h.1M18 20h.1"],["history","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l4 2"],["civic","M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"],["hausa","M4 4h16v12H9l-5 4zM8 9h8M8 12h5"],["igbo","M4 4h16v12H9l-5 4zM8 9h8M8 12h5"],["yoruba","M4 4h16v12H9l-5 4zM8 9h8M8 12h5"],["arabic","M4 4h16v12H9l-5 4zM8 9h8M8 12h5"]];
+var d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM8 7h8M8 11h6";
+for(var i=0;i<map.length;i++)if(k.indexOf(map[i][0])>-1){d=map[i][1];break}
+return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+}
 function addSubjects(names){
 var row=document.getElementById("subjRow"),have=[].map.call(row.querySelectorAll(".sub b"),function(b){return b.textContent.toLowerCase()});
 names.forEach(function(n){if(have.indexOf(n.toLowerCase())>-1)return;have.push(n.toLowerCase());
 var d=document.createElement("div");d.className="sub sub-hidden";d.style.display=subjOpen?"block":"none";d.onclick=function(){location.href="./exam.html?subject="+encodeURIComponent(n)};
-var t=document.createElement("div");t.className="thumb";t.style.background="#DCFCE7";t.style.color="#166534";t.style.fontSize="24px";t.style.fontWeight="800";t.textContent=n.charAt(0).toUpperCase();
+var t=document.createElement("div");t.className="thumb";t.style.background="#DCFCE7";t.style.color="#166534";t.innerHTML=subjectIcon(n);
 var b=document.createElement("b");b.textContent=n;d.append(t,b);row.appendChild(d)})}
 function toggleSubjects(){
 subjOpen=!subjOpen;
