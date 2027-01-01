@@ -2,6 +2,10 @@
 export function reader(source){
   const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
   const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const svg=d=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="'+d+'"/></svg>';
+  const SUN="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19";
+  const PAPER="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7",MOON="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z";
+  const PLAY=svg("M7 4l13 8-13 8z")+" Listen",STOP=svg("M6 6h12v12H6z")+" Stop";
   const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text)x.textContent=text;return x};
   if(!document.getElementById("rdcss")){
     const css=el("style");css.id="rdcss";
@@ -18,16 +22,16 @@ export function reader(source){
   const card=el("article","rd"),bar=el("div","rd-bar"),body=el("div","rd-body");
   let size=+get("cbt_rd_size",17);
   const apply=()=>{body.style.fontSize=size+"px";card.dataset.t=get("cbt_rd_theme","light")};
-  const button=(label,name,fn)=>{const b=el("button",null,label);b.type="button";b.setAttribute("aria-label",name);b.onclick=fn;bar.append(b);return b};
+  const button=(label,name,fn)=>{const b=el("button");b.innerHTML=label;b.type="button";b.setAttribute("aria-label",name);b.onclick=fn;bar.append(b);return b};
   const resize=n=>{size=Math.min(26,Math.max(14,size+n));set("cbt_rd_size",size);apply()};
   button("A−","Smaller text",()=>resize(-1));button("A+","Bigger text",()=>resize(1));
-  [["☀️","light"],["📜","sepia"],["🌙","night"]].forEach(([icon,name])=>button(icon,name+" page",()=>{set("cbt_rd_theme",name);apply()}));
+  [[SUN,"light"],[PAPER,"sepia"],[MOON,"night"]].forEach(([icon,name])=>button(svg(icon),name+" page",()=>{set("cbt_rd_theme",name);apply()}));
   if(window.speechSynthesis){
     speechSynthesis.cancel();
-    const listen=button("▶ Listen","Read aloud",()=>{
-      if(speechSynthesis.speaking){speechSynthesis.cancel();listen.textContent="▶ Listen";return}
-      const parts=source.split(/\n+/).filter(p=>p.trim());listen.textContent="■ Stop";
-      parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(i===parts.length-1)u.onend=()=>listen.textContent="▶ Listen";speechSynthesis.speak(u)});
+    const listen=button(PLAY,"Read aloud",()=>{
+      if(speechSynthesis.speaking){speechSynthesis.cancel();listen.innerHTML=PLAY;return}
+      const parts=source.split(/\n+/).filter(p=>p.trim());listen.innerHTML=STOP;
+      parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(i===parts.length-1)u.onend=()=>listen.innerHTML=PLAY;speechSynthesis.speak(u)});
     });
     addEventListener("pagehide",()=>speechSynthesis.cancel());
   }
