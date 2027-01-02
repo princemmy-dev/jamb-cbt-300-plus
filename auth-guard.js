@@ -321,3 +321,29 @@ async function getDocs(q){
   try{const c=await getDocsFromCache(q);if(!c.empty){serverDocs(q).catch(()=>{});return c}}catch(e){}
   return serverDocs(q);
 }
+
+// Push notifications that arrive even when the app is closed
+const VAPID="BLVEsI22gvoWDvH1xay7aIAA3rMhNFJHR0HkIVO8QASx_sZN34Jf-MOIyKz9yaoFoiAygOpiXT3W-MllT41MH1s";
+async function pushToken(){
+  if(!("Notification" in window)||!("serviceWorker" in navigator))throw new Error("This phone does not support notifications");
+  if(Notification.permission==="default")await Notification.requestPermission();
+  if(Notification.permission!=="granted")throw new Error("Allow notifications for this app in your phone settings");
+  const {getMessaging,getToken}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js");
+  return getToken(getMessaging(app),{vapidKey:VAPID,serviceWorkerRegistration:await navigator.serviceWorker.ready});
+}
+// keep the phone registered, and register when the bell is tapped
+if("Notification" in window&&Notification.permission==="granted")pushToken().catch(()=>{});
+bell?.addEventListener("click",()=>pushToken().catch(()=>{}));
+// Menu page: turn notifications on and copy this phone's test code
+onAuthStateChanged(auth,user=>{
+  const rows=location.pathname.endsWith("profile.html")&&document.getElementById("themeToggle")?.closest(".section");
+  if(!user||!rows||document.getElementById("pushRow"))return;
+  const row=document.createElement("div");row.className="row";row.id="pushRow";row.textContent="Turn on phone notifications";
+  row.onclick=async()=>{
+    try{
+      const token=await pushToken();
+      if(await window.ask("Notifications are on. Copy this phone's test code?"))await navigator.clipboard.writeText(token);
+    }catch(e){alert(e.message)}
+  };
+  rows.prepend(row);
+});
